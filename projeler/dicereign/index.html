@@ -59,7 +59,7 @@
   .tiles input { accent-color: var(--c); width: 160px; }
 
   /* steps */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: st; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: st; }
   .step { position: relative; padding: 30px; border-radius: 24px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
   .step::before { counter-increment: st; content: counter(st); position: absolute; right: -6px; top: -30px; font: 900 150px/1 "Cinzel", serif; color: rgba(255,207,74,.07); transition: transform .6s var(--spring), color .3s; }
   .step:hover::before { transform: translateY(14px) rotate(-6deg); color: rgba(255,207,74,.16); }
@@ -84,6 +84,15 @@
   .leader h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 20px; letter-spacing: 0; margin: 10px 0 6px; }
   .leader p { margin: 0; font-size: 14px; color: #5a4524; }
 
+  .navy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 0; }
+  .navy figure { margin: 0; padding: 18px 12px 14px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(56,140,220,.16), transparent 75%), var(--bg-2); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; min-height: 170px; }
+  .navy.troops figure { background: linear-gradient(180deg, rgba(120,190,90,.14), transparent 75%), var(--bg-2); }
+  .navy img { max-width: 100%; height: auto; max-height: 120px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); transition: transform .5s var(--spring); }
+  .navy figure:hover img { transform: translateY(-6px) rotate(-2deg); }
+  .navy figcaption { font-weight: 700; font-size: 14.5px; display: flex; flex-direction: column; gap: 2px; }
+  .navy small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .navy-note { margin: 26px 0 14px; color: var(--ink-2); }
+  @media (max-width: 760px) { .navy { grid-template-columns: repeat(3, 1fr); } .navy figure { min-height: 130px; } }
   .market { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .price { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); }
   .price b { font-family: var(--display); font-size: 18px; }
@@ -91,7 +100,7 @@
   .coin { white-space: nowrap; font: 800 18px/1 var(--display); color: var(--c); }
   .coin::before { content: "🪙 "; }
 
-  @media (max-width: 1020px) { .roll { grid-template-columns: 1fr; } .seasons, .leaders { grid-template-columns: repeat(2, 1fr); } .market { grid-template-columns: 1fr; } .dice-stage { height: 440px; } .shots img { width: 190px; } }
+  @media (max-width: 1020px) { .steps { grid-template-columns: repeat(2, 1fr); } .roll { grid-template-columns: 1fr; } .seasons, .leaders { grid-template-columns: repeat(2, 1fr); } .market { grid-template-columns: 1fr; } .dice-stage { height: 440px; } .shots img { width: 190px; } }
   @media (max-width: 640px) { .steps, .seasons, .leaders { grid-template-columns: 1fr; } .shots img { width: 150px; } .shots img:nth-child(1) { transform: translateX(-90px) rotate(-10deg) scale(.88); } .shots img:nth-child(3) { transform: translateX(90px) rotate(10deg) scale(.88); } .dice-stage { height: 360px; } }
 </style>
 <!-- seo -->
@@ -143,12 +152,38 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Nasıl oynanır</span><span lang="en">How to play</span></p>
-      <h2 class="h-l split"><span lang="tr">Üç adımda bir tur</span><span lang="en">A turn in three steps</span></h2>
+      <h2 class="h-l split"><span lang="tr">Dört adımda bir tur</span><span lang="en">A turn in four steps</span></h2>
     </div>
     <div class="steps" data-stagger=".1">
       <div class="step reveal"><div class="em">🎲</div><h3><span lang="tr">Zar at</span><span lang="en">Roll</span></h3><p><span lang="tr">İki zar at; her 5 karen için +2 asker daha gelir.</span><span lang="en">Roll two dice, plus 2 soldiers for every 5 tiles you hold.</span></p></div>
       <div class="step reveal"><div class="em">🛡️</div><h3><span lang="tr">Yerleştir</span><span lang="en">Place</span></h3><p><span lang="tr">Askerleri kendi karelerine dağıt: +1, +5 ya da tümü. Yanlış mı koydun? Geri al.</span><span lang="en">Spread soldiers over your tiles: +1, +5 or all. Misplaced? Undo.</span></p></div>
       <div class="step reveal"><div class="em">⚔️</div><h3><span lang="tr">Saldır</span><span lang="en">Attack</span></h3><p><span lang="tr">2+ askerli karenden komşuya saldır; rozet kazanma ihtimalini gösterir. Her zar turunda büyük atan kazanır, eşitlikte savunan.</span><span lang="en">Attack a neighbour from a tile with 2+ soldiers; a badge shows your odds. Each roll the higher die wins, ties go to the defender.</span></p></div>
+      <div class="step reveal"><div class="em">⛵</div><h3><span lang="tr">Sevk et</span><span lang="en">Ship out</span></h3><p><span lang="tr">Saldırılardan sonra bir kez asker sevk edebilirsin; sevkiyat turu bitirir. İstemezsen turu bitir.</span><span lang="en">After attacking you may send troops once; the shipment ends your turn. Or just end the turn.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="deniz" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow reveal"><span lang="tr">Deniz kuvvetleri</span><span lang="en">Naval forces</span></p>
+      <h2 class="h-l split"><span lang="tr">Adalar artık uzak değil</span><span lang="en">The islands aren't far any more</span></h2>
+      <p class="reveal"><span lang="tr">Limanından komşu denize asker indir; 3 yakıtlı bir filo olur. Her deniz karesi 1 yakıt harcar, tur başında filoya verdiğin puanlar asker değil yakıt olur. Filo komşu kıyıya çıkarma yapar (çıkarma 1 askere mal olur), düşman filosuna saldırır; yenilen filo batar. Kendi limanına giren filo askerlerini karaya çıkarır, karşılaşan filolar birleşir. Ele geçirilen balıkçı limanı sahibinin renginde askeri limana dönüşür.</span><span lang="en">Send soldiers from a port onto the sea next to it and they become a fleet with 3 fuel. Each sea tile costs 1 fuel, and points you give a fleet at the start of a turn become fuel, not soldiers. A fleet can land on a neighbouring coast (a landing costs 1 soldier) or attack an enemy fleet; a beaten fleet sinks. A fleet entering your own port brings its soldiers ashore, and fleets that meet merge. A captured fishing port becomes a military port in its owner's colours.</span></p>
+    </div>
+    <div class="navy reveal">
+      <figure><img src="img/naval/ship_PLAYER_patrol_e.webp" alt=""><figcaption><span lang="tr">Hücumbotu</span><span lang="en">Patrol boat</span><small>1–2</small></figcaption></figure>
+      <figure><img src="img/naval/ship_PLAYER_corvette_e.webp" alt=""><figcaption><span lang="tr">Korvet</span><span lang="en">Corvette</span><small>3–5</small></figcaption></figure>
+      <figure><img src="img/naval/ship_PLAYER_destroyer_e.webp" alt=""><figcaption><span lang="tr">Muhrip</span><span lang="en">Destroyer</span><small>6–11</small></figcaption></figure>
+      <figure><img src="img/naval/ship_PLAYER_cruiser_e.webp" alt=""><figcaption><span lang="tr">Kruvazör</span><span lang="en">Cruiser</span><small>12–19</small></figcaption></figure>
+      <figure><img src="img/naval/ship_PLAYER_carrier_e.webp" alt=""><figcaption><span lang="tr">Uçak gemisi</span><span lang="en">Aircraft carrier</span><small>20+</small></figcaption></figure>
+    </div>
+    <p class="reveal navy-note"><span lang="tr">Gemi filonun büyüklüğünü gösterir ve gittiği, saldırdığı yöne döner. Karada da ordu büyüdükçe figür değişir:</span><span lang="en">The ship shows the fleet's size and turns to face where it sails and attacks. On land, too, the figure changes as an army grows:</span></p>
+    <div class="navy troops reveal">
+      <figure><img src="img/naval/troop_PLAYER_1.webp" alt=""><figcaption><span lang="tr">Asker</span><span lang="en">Soldier</span><small>1</small></figcaption></figure>
+      <figure><img src="img/naval/troop_PLAYER_3.webp" alt=""><figcaption><span lang="tr">Bölük</span><span lang="en">Squad</span><small>3–5</small></figcaption></figure>
+      <figure><img src="img/naval/troop_PLAYER_aa.webp" alt=""><figcaption><span lang="tr">Uçaksavar</span><span lang="en">Anti-aircraft</span><small>6–11</small></figcaption></figure>
+      <figure><img src="img/naval/troop_PLAYER_tank.webp" alt=""><figcaption><span lang="tr">Tank</span><span lang="en">Tank</span><small>12–19</small></figcaption></figure>
+      <figure><img src="img/naval/troop_PLAYER_army.webp" alt=""><figcaption><span lang="tr">Ordu</span><span lang="en">Army</span><small>20+</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -203,12 +238,12 @@
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Pazar</span><span lang="en">Market</span></p>
       <h2 class="h-l split"><span lang="tr">Altınını akıllıca harca</span><span lang="en">Spend your gold wisely</span></h2>
-      <p class="reveal"><span lang="tr">Her karen tur başına altın getirir. Zar attıktan sonra keseyi aç; her karede tek yapı olur, kare düşerse yapı da el değiştirir.</span><span lang="en">Every tile earns gold each turn. After rolling, open the purse; one building per tile, and if the tile falls the building changes hands.</span></p>
+      <p class="reveal"><span lang="tr">Her karen tur başına altın getirir. Pazar her an açık; her karede tek yapı olur, kare düşerse yapı da el değiştirir.</span><span lang="en">Every tile earns gold each turn. The market is open at any time; one building per tile, and if the tile falls the building changes hands.</span></p>
     </div>
     <div class="market" data-stagger=".05">
       <div class="price reveal"><div><b>+3 <span lang="tr">asker</span><span lang="en">soldiers</span></b></div><span class="coin">10</span></div>
       <div class="price reveal"><div><b><span lang="tr">Tarafsız kare</span><span lang="en">Neutral tile</span></b><span lang="tr">komşu</span><span lang="en">next to you</span></div><span class="coin">12</span></div>
-      <div class="price reveal"><div><b><span lang="tr">Köy</span><span lang="en">Village</span></b></div><span class="coin">20</span></div>
+      <div class="price reveal"><div><b><span lang="tr">Köy</span><span lang="en">Village</span></b><span lang="tr">her tur +2 altın, +1 asker</span><span lang="en">+2 gold and +1 soldier per turn</span></div><span class="coin">20</span></div>
       <div class="price reveal"><div><b><span lang="tr">Gözetleme Kulesi</span><span lang="en">Watchtower</span></b><span lang="tr">2 kare görüş, savunma +1</span><span lang="en">2-tile vision, +1 defense</span></div><span class="coin">15</span></div>
       <div class="price reveal"><div><b>Sur</b><span lang="tr">savunma +2</span><span lang="en">+2 defense</span></div><span class="coin">15</span></div>
       <div class="price reveal"><div><b><span lang="tr">Kışla</span><span lang="en">Barracks</span></b><span lang="tr">her tur +2 asker</span><span lang="en">+2 soldiers per turn</span></div><span class="coin">25</span></div>
@@ -238,10 +273,11 @@
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></p>
       <h2 class="h-l split"><span lang="tr">Adalar, kaleler, zarlar</span><span lang="en">Islands, castles, dice</span></h2>
+      <p class="reveal"><span lang="tr">Mağaza görselleri deniz kuvvetleri eklenmeden önce çekildi; gemiler ve yeni asker figürleri bu karelerde yok.</span><span lang="en">These store shots were taken before naval forces arrived, so ships and the new troop figures aren't in them yet.</span></p>
     </div>
     <div class="gallery reveal" lang="tr">
       <figure><img src="img/tr/01_menu.jpg" alt="Yeni sefer" loading="lazy"><figcaption>Yeni sefer</figcaption></figure>
-      <figure><img src="img/tr/02_dice.jpg" alt="Zar" loading="lazy"><figcaption>Zar at</figcaption></figure>
+      <figure><img src="img/tr/02_dice.jpg" alt="Zar at" loading="lazy"><figcaption>Zar at</figcaption></figure>
       <figure><img src="img/tr/03_attack.jpg" alt="Saldırı" loading="lazy"><figcaption>Saldırı</figcaption></figure>
       <figure><img src="img/tr/04_market.jpg" alt="Pazar" loading="lazy"><figcaption>Pazar</figcaption></figure>
       <figure><img src="img/tr/05_rules.jpg" alt="Kurallar" loading="lazy"><figcaption>Kurallar</figcaption></figure>
