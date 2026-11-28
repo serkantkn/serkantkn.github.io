@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5">
+<link rel="stylesheet" href="../../assets/site.css?v=6">
 <style>
   body { --c: var(--farm); --c2: var(--farm-2); }
   /* sky that runs through a day */
@@ -27,7 +27,7 @@
     background: radial-gradient(circle, #fff6c8 0%, #ffd45e 45%, rgba(255,212,94,0) 70%);
     animation: arc 32s linear infinite; }
   @keyframes arc { from { transform: rotate(-100deg) translateY(-48vh) rotate(100deg); } to { transform: rotate(260deg) translateY(-48vh) rotate(-260deg); } }
-  .cloud { position: absolute; z-index: 1; opacity: .6; height: 38px; width: 140px; border-radius: 40px; background: rgba(255,255,255,.8); filter: blur(1px); animation: cloud linear infinite; }
+  .cloud { position: absolute; z-index: 1; opacity: .6; height: 38px; width: 140px; border-radius: 40px; background: rgba(255,255,255,.8); animation: cloud linear infinite; }
   .cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
   .cloud::before { width: 64px; height: 64px; left: 22px; top: -30px; }
   .cloud::after { width: 48px; height: 48px; left: 70px; top: -20px; }
@@ -114,7 +114,7 @@
   </div>
 </section>
 
-<div class="meadow" id="meadow" aria-hidden="true"></div>
+<div class="meadow" id="meadow" data-pause aria-hidden="true"></div>
 
 <section class="section" style="padding-top:60px">
   <div class="wrap">
@@ -248,7 +248,7 @@
   </div>
 </section>
 
-<script src="../../assets/site.js?v=5"></script>
+<script src="../../assets/site.js?v=6"></script>
 <script>
 (function () {
   var S = "img/sprites/";

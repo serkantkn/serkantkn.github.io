@@ -61,8 +61,8 @@ html[data-lang="en"] body [lang="tr"] { display: none !important; }
 }
 .nav.solid {
   background: rgba(11,12,18,.72);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-color: var(--line);
 }
 .nav.hide { transform: translateY(-100%); }
@@ -103,16 +103,18 @@ html[data-lang="en"] body [lang="tr"] { display: none !important; }
 .menu-btn { display: none; }
 
 /* ---------------------------------------------------------- aurora backdrop */
-.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; contain: strict; }
+/* soft glows drawn as radial gradients (no blur filter, no blend mode): the GPU only moves them */
 .aurora b {
-  position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%;
-  filter: blur(80px); opacity: .5; mix-blend-mode: screen;
-  animation: drift 22s ease-in-out infinite alternate;
+  position: absolute; width: 56vmax; height: 56vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ac), transparent); opacity: .55;
+  will-change: transform; animation: drift 22s ease-in-out infinite alternate;
 }
-.aurora b:nth-child(1) { background: var(--a1, var(--syn)); left: -12vmax; top: -16vmax; }
-.aurora b:nth-child(2) { background: var(--a2, var(--dice)); right: -14vmax; top: -6vmax; animation-duration: 26s; animation-delay: -6s; }
-.aurora b:nth-child(3) { background: var(--a3, var(--ville)); left: 20vw; bottom: -26vmax; animation-duration: 30s; animation-delay: -12s; }
-.aurora b:nth-child(4) { background: var(--a4, var(--farm)); right: 10vw; bottom: -30vmax; animation-duration: 28s; animation-delay: -3s; opacity: .3; }
+.aurora.paused b, .phero.paused *, [data-pause].paused, [data-pause].paused * { animation-play-state: paused !important; }
+.aurora b:nth-child(1) { --ac: var(--a1, var(--syn)); left: -17vmax; top: -21vmax; }
+.aurora b:nth-child(2) { --ac: var(--a2, var(--dice)); right: -19vmax; top: -11vmax; animation-duration: 26s; animation-delay: -6s; }
+.aurora b:nth-child(3) { --ac: var(--a3, var(--ville)); left: calc(20vw - 5vmax); bottom: -31vmax; animation-duration: 30s; animation-delay: -12s; }
+.aurora b:nth-child(4) { --ac: var(--a4, var(--farm)); right: calc(10vw - 5vmax); bottom: -35vmax; animation-duration: 28s; animation-delay: -3s; opacity: .33; }
 @keyframes drift {
   0%   { transform: translate(0,0) scale(1); }
   50%  { transform: translate(6vmax, 4vmax) scale(1.12); }
@@ -375,7 +377,7 @@ details.note[open] summary { margin-bottom: 12px; }
 
 /* cursor dot (pointer devices only) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 200; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 18%, transparent), transparent 65%); opacity: 0; transition: opacity .4s; mix-blend-mode: screen; }
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 14%, transparent), transparent 65%); opacity: 0; transition: opacity .4s; will-change: transform; }
 body.has-cursor .cursor { opacity: 1; }
 
 /* progress bar */

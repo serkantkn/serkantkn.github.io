@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>
   /* ---------- hero ---------- */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 90px; }
@@ -32,7 +32,7 @@
   .orbit .core {
     position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center; text-align: center;
     background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.14), rgba(255,255,255,.02));
-    border: 1px solid var(--line-2); backdrop-filter: blur(6px);
+    border: 1px solid var(--line-2); background-color: rgba(14,16,24,.55);
     font: 800 clamp(28px, 4vw, 44px)/1 var(--display); letter-spacing: -.04em;
     box-shadow: 0 0 80px -10px rgba(45,212,191,.35);
   }
@@ -131,7 +131,7 @@
       </div>
     </div>
 
-    <div class="orbit reveal zoom" style="--d:.3s" aria-label="Projeler">
+    <div class="orbit reveal zoom" data-pause style="--d:.3s" aria-label="Projeler">
       <div class="ring"></div><div class="ring r2"></div>
       <div class="core"><div>6<small lang="tr">proje</small><small lang="en">projects</small></div></div>
       <div class="spin">
@@ -275,7 +275,7 @@
   </div>
 </section>
 
-<script src="assets/site.js?v=5"></script>
+<script src="assets/site.js?v=6"></script>
 <script>
   // typed "right now" line
   (function () {

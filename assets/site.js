@@ -145,13 +145,17 @@
     cur.className = "cursor";
     document.body.appendChild(cur);
     var cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-    addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; document.body.classList.add("has-cursor"); }, { passive: true });
-    document.addEventListener("pointerleave", function () { document.body.classList.remove("has-cursor"); });
-    (function loop() {
+    var moving = false;
+    function loop() { // runs only while the glow is catching up with the pointer
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-      cur.style.transform = "translate(" + cx + "px," + cy + "px)";
-      requestAnimationFrame(loop);
-    })();
+      cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) requestAnimationFrame(loop); else moving = false;
+    }
+    addEventListener("pointermove", function (e) {
+      tx = e.clientX; ty = e.clientY; document.body.classList.add("has-cursor");
+      if (!moving) { moving = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { document.body.classList.remove("has-cursor"); });
 
     document.querySelectorAll("[data-tilt]").forEach(function (el) {
       var max = parseFloat(el.getAttribute("data-tilt")) || 8;
@@ -182,6 +186,19 @@
       el.addEventListener("pointerleave", function () { el.style.translate = ""; });
     });
   }
+
+  /* ---------- pause what isn't on screen ---------- */
+  // ST.onScreen(el, fn): fn(true|false) when el enters or leaves the viewport (or the tab is hidden)
+  window.ST = window.ST || {};
+  ST.onScreen = function (el, fn) {
+    if (!el) return;
+    var vis = true;
+    function tell() { fn(vis && !document.hidden); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; tell(); }, { rootMargin: "100px" }).observe(el);
+    document.addEventListener("visibilitychange", tell);
+  };
+  // looping scenes (heroes, parades, meadows) stop ticking while scrolled away
+  document.querySelectorAll(".aurora, .phero, [data-pause]").forEach(function (a) { ST.onScreen(a, function (on) { a.classList.toggle("paused", !on); }); });
 
   /* ---------- parallax ---------- */
   var par = document.querySelectorAll("[data-parallax]");

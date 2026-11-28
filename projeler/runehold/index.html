@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5">
+<link rel="stylesheet" href="../../assets/site.css?v=6">
 <style>
   body { --c: var(--rune); --c2: var(--rune-2); --ember: #ff8a3d; --frost: #6fd3ff; --gold: #f2c35b; }
   .phero { background: radial-gradient(80% 70% at 75% 45%, #3a1a0c 0%, #1a0f0a 45%, var(--bg) 100%); }
@@ -35,14 +35,14 @@
   .tab .scr { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #000; }
   .tab .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 6s linear; }
   .tab .scr img.on { opacity: 1; transform: scale(1); }
-  .stage .actor { position: absolute; z-index: 3; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
+  .stage .actor { position: absolute; z-index: 3; }
   .stage .a1 { left: -4%; bottom: 0; }
   .stage .a2 { right: -2%; bottom: 8px; }
-  .stage .obel { position: absolute; z-index: 2; left: 34%; bottom: -6px; width: 92px; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(111,211,255,.55)); }
+  .stage .obel { position: absolute; z-index: 2; left: 34%; bottom: -6px; width: 92px; animation: float 6s ease-in-out infinite; background: radial-gradient(closest-side, rgba(111,211,255,.32), transparent); }
 
   /* rune ring */
   .runes { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-  .runes img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(242,195,91,.35)); animation: bob 4s ease-in-out infinite; }
+  .runes img { width: 64px; height: 64px; object-fit: contain; background: radial-gradient(closest-side, rgba(242,195,91,.28), transparent); animation: bob 4s ease-in-out infinite; }
   .runes img:nth-child(2) { animation-delay: -1s; } .runes img:nth-child(3) { animation-delay: -2s; } .runes img:nth-child(4) { animation-delay: -3s; }
 
   /* loop steps */
@@ -265,7 +265,7 @@
   <div class="scroll-hint" aria-hidden="true"></div>
 </section>
 
-<div class="parade" aria-hidden="true" id="parade"><span class="lbl"><span lang="tr">Yolda karşılaşacakların</span><span lang="en">Who you'll meet on the road</span></span></div>
+<div class="parade" data-pause aria-hidden="true" id="parade"><span class="lbl"><span lang="tr">Yolda karşılaşacakların</span><span lang="en">Who you'll meet on the road</span></span></div>
 
 <section class="section" id="nasil">
   <div class="wrap">
@@ -519,7 +519,7 @@
     </div>
   </div>
 </section>
-<script src="../../assets/site.js?v=5"></script>
+<script src="../../assets/site.js?v=6"></script>
 <script>
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -551,21 +551,26 @@
   if (!reduce) setInterval(function () { slides[si].classList.remove("on"); si = (si + 1) % slides.length; slides[si].classList.add("on"); }, 4200);
 
   /* ---- embers ---- */
-  var cv = document.getElementById("embers"), cx = cv.getContext("2d"), P = [];
-  function size() { cv.width = cv.offsetWidth * devicePixelRatio; cv.height = cv.offsetHeight * devicePixelRatio; }
+  var cv = document.getElementById("embers"), cx = cv.getContext("2d"), P = [], DPR = Math.min(devicePixelRatio || 1, 1.5), run = false;
+  function size() { cv.width = cv.offsetWidth * DPR; cv.height = cv.offsetHeight * DPR; }
   size(); addEventListener("resize", size);
+  // each glow is drawn once into a small sprite; per frame we only stamp it (shadowBlur per particle was the expensive part)
+  function glow(rgb) { var c = document.createElement("canvas"), g, n = 32; c.width = c.height = n; g = c.getContext("2d");
+    var gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); gr.addColorStop(0, "rgba(" + rgb + ",1)"); gr.addColorStop(.25, "rgba(" + rgb + ",.85)"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = gr; g.fillRect(0, 0, n, n); return c; }
+  var G = { fire: glow("255,150,60"), ice: glow("140,220,255") };
   for (var i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2.2, v: .0006 + Math.random() * .0016, s: Math.random() * 6, ice: Math.random() < .22 });
-  (function tick(t) {
+  function tick(t) {
     cx.clearRect(0, 0, cv.width, cv.height);
     P.forEach(function (p) {
       p.y -= p.v; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-      var x = (p.x + Math.sin(t / 1400 + p.s) * .012) * cv.width, y = p.y * cv.height, a = .35 + .45 * Math.sin(t / 500 + p.s * 3) ** 2;
-      cx.beginPath(); cx.arc(x, y, p.r * devicePixelRatio, 0, 7);
-      cx.fillStyle = p.ice ? "rgba(140,220,255," + a + ")" : "rgba(255," + (120 + (p.s * 15 | 0)) + ",50," + a + ")";
-      cx.shadowColor = p.ice ? "#6fd3ff" : "#ff8a3d"; cx.shadowBlur = 10; cx.fill();
+      var x = (p.x + Math.sin(t / 1400 + p.s) * .012) * cv.width, y = p.y * cv.height, d = p.r * DPR * 7;
+      cx.globalAlpha = .35 + .45 * Math.sin(t / 500 + p.s * 3) ** 2;
+      cx.drawImage(p.ice ? G.ice : G.fire, x - d / 2, y - d / 2, d, d);
     });
-    if (!reduce) requestAnimationFrame(tick);
-  })(0);
+    if (run) requestAnimationFrame(tick);
+  }
+  if (reduce) tick(0); else ST.onScreen(cv, function (on) { if (on && !run) { run = true; requestAnimationFrame(tick); } else if (!on) run = false; });
 
   /* ---- enemy parade ---- */
   function buildParade() {

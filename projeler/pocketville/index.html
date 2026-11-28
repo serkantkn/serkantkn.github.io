@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5">
+<link rel="stylesheet" href="../../assets/site.css?v=6">
 <style>
   body { --c: var(--ville); --c2: var(--ville-2); }
   .phero { background: radial-gradient(120% 80% at 70% 20%, #16345e 0%, #0b1426 45%, var(--bg) 100%); }
@@ -32,12 +32,12 @@
   .era-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s var(--ease), transform 6s linear; }
   .era-view img.on { opacity: 1; transform: scale(1); }
   .era-hud { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; z-index: 2; }
-  .era-hud span { padding: 7px 12px; border-radius: 999px; background: rgba(5,10,20,.7); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; }
+  .era-hud span { padding: 7px 12px; border-radius: 999px; background: rgba(5,10,20,.82); font-size: 13px; font-weight: 600; }
   .era-tabs { display: flex; gap: 6px; margin-top: 14px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line); width: fit-content; margin-inline: auto; }
   .era-tabs button { position: relative; border: 0; background: none; color: var(--ink-2); font: 600 14px/1 var(--sans); padding: 10px 16px; border-radius: 999px; cursor: pointer; overflow: hidden; }
   .era-tabs button.on { background: var(--c); color: #0b0c12; }
-  .era-tabs button.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(0,0,0,.35); animation: fillbar 4s linear forwards; }
-  @keyframes fillbar { from { width: 0; } to { width: 100%; } }
+  .era-tabs button.on::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; transform-origin: 0 50%; background: rgba(0,0,0,.35); animation: fillbar 4s linear forwards; }
+  @keyframes fillbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* skyline that rises */
   .skyline { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 0; height: 300px; overflow: hidden;
@@ -246,7 +246,7 @@
   </div>
 </section>
 
-<script src="../../assets/site.js?v=5"></script>
+<script src="../../assets/site.js?v=6"></script>
 <script>
 (function () {
   var imgs = document.querySelectorAll("#eraView img"), tabs = document.querySelectorAll("#eraTabs button");
