@@ -1,4 +1,4 @@
-/* The animated Mac + phone scene in the hero. Everything is drawn at a fixed logical size
+/* The animated computer + phone scene in the hero. Everything is drawn at a fixed logical size
    (1140 × 620, or 400 × 720 on narrow screens) and scaled as one piece by stage.js. */
 .stage-box { position: relative; margin-top: 44px; width: 100%; aspect-ratio: 1140 / 620; }
 .stage-box.tall { aspect-ratio: 400 / 720; max-width: 460px; margin-inline: auto; }
@@ -211,3 +211,38 @@
   .st-cap { min-height: 98px; }
 }
 .st-play[hidden] { display: none; }
+
+/* ---- the same computer as a Windows PC: a monitor, a taskbar and Windows 11 style windows ---- */
+.stage .op, .stage .sta, .stage .tray { display: none; }
+.stage.pc .om { display: none; } .stage.pc .op { display: contents; }
+.pc .lid { border-radius: 14px; box-shadow: 0 0 0 1.5px #4b505b, 0 0 0 3px #1b1e24, 0 50px 90px -30px #000; } .pc .lid::before { display: none; }
+.pc .mfoot { width: 250px; height: 52px; margin: 0 auto; border-radius: 0; background: linear-gradient(90deg, #3b3f49, #6d727e 50%, #3b3f49) 50% 0 / 92px 44px no-repeat; box-shadow: none; }
+.pc .mfoot::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 9px; margin: 0; border-radius: 6px 6px 3px 3px; background: linear-gradient(#a6abb6, #5c606a); box-shadow: 0 18px 30px -8px #000; }
+.pc .desk { --blue: #0f6cbd; border-radius: 4px; font-family: "Segoe UI Variable Text", "Segoe UI", var(--sans);
+  background: radial-gradient(70% 95% at 78% 108%, #5cc8ff 0%, transparent 60%), radial-gradient(60% 80% at 38% 112%, #2f7bff 0%, transparent 62%), linear-gradient(180deg, #071a3d, #0c3f8f); }
+.pc .mbar { display: none; }
+.pc .dock { left: 0; right: 0; bottom: 0; height: 42px; transform: none; justify-content: center; align-items: center; gap: 8px; padding: 0; border-radius: 0; background: rgba(236,241,250,.92); box-shadow: inset 0 1px 0 rgba(0,0,0,.08); }
+.pc .dock .ap { width: 27px; height: 27px; border-radius: 6px; font-size: 15px; box-shadow: none; } .pc .dock .ap.hop { transform: translateY(-4px); }
+.pc .dock .sta { display: grid; grid-template-columns: 10px 10px; gap: 2px; place-content: center; background: none; } .pc .sta i { width: 10px; height: 10px; border-radius: 1.5px; background: #0f78d4; }
+.pc .dock .tray { position: absolute; right: 14px; top: 0; bottom: 0; display: flex; align-items: center; gap: 9px; color: #2a2d34; font-size: 13px; } .pc .tray span { font-size: 11px; }
+.pc .win { border-radius: 8px; }
+.pc .tl { left: auto; right: 0; top: 0; gap: 0; } .pc .tl i, .pc .tl i:nth-child(n) { position: relative; width: 30px; height: 24px; border-radius: 0; background: none; color: #33363e; }
+.pc .w-sli .tl i, .pc .w-mir .tl i { color: #d9dce5; }
+.pc .tl i::before, .pc .tl i:nth-child(3)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 0; border-top: 1px solid currentColor; transform: translate(-50%, -50%); }
+.pc .tl i:nth-child(2)::before { width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 1.5px; }
+.pc .tl i:nth-child(3)::before { width: 11px; transform: translate(-50%, -50%) rotate(45deg); } .pc .tl i:nth-child(3)::after { width: 11px; transform: translate(-50%, -50%) rotate(-45deg); }
+.pc .w-syn { top: 18px; height: 402px; background: #eef1f6; } .pc .w-syn .side { padding-top: 12px; background: #eef1f6; border: 0; }
+.pc .w-syn .main { margin-top: 24px; background: #f8f9fb; border-radius: 8px 0 0; box-shadow: 0 0 0 .5px rgba(0,0,0,.1); } .pc .w-syn .tb { background: none; border: 0; }
+.pc .nv { position: relative; border-radius: 4px; } .pc .nv.a::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2.5px; border-radius: 2px; background: var(--blue); }
+.pc .w-syn .tb .btns2 { border-radius: 6px; } .pc .btns2 span { border-radius: 4px; }
+.pc .cd { border-radius: 7px; background: #fff; } .pc .dropz { border-radius: 7px; }
+.pc .w-sli .sb, .pc .w-fil .sb { height: 26px; place-items: center start; padding-left: 12px; font-weight: 500; } .pc .sl { inset: 26px 0 0; } .pc .w-fil { top: 220px; }
+.pc .w-mir { top: 10px; border-radius: 8px; } .pc .w-mir .hold { border-radius: 5px; } .pc .w-mir .ascr { border-radius: 6px; } .pc .w-mir .apg { border-radius: 0; }
+.pc .ban { top: auto; bottom: 52px; border-radius: 8px; } .pc .ban .fld, .pc .ban .snd { border-radius: 4px; }
+
+/* Mac / Windows switch */
+.st-os { display: flex; width: fit-content; margin: 34px auto 0; padding: 4px; gap: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); }
+.st-os button { min-height: 38px; padding: 8px 20px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 600 14px/1 var(--sans); cursor: pointer; transition: background .2s, color .2s; }
+.st-os button:hover { color: var(--ink); } .st-os button[aria-pressed="true"] { background: var(--c); color: #06201d; }
+.st-os + .stage-box { margin-top: 26px; }
+@media (max-width: 760px) { .st-os button { min-height: 44px; } }

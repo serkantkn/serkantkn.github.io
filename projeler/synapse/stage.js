@@ -1,4 +1,5 @@
-/* The animated Mac + phone scene in the hero (styles in stage.css).
+/* The animated computer + phone scene in the hero (styles in stage.css). The computer is a Mac or a
+   Windows PC: same markup, .stage.pc restyles it, O() holds the words that differ.
    The Mac's desktop and the phone's screen are real DOM. Where the app streams one onto the other,
    the scene holds a second copy of it, and every change goes to both: see all(). */
 (function () {
@@ -7,6 +8,9 @@
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isTr = function () { return document.documentElement.dataset.lang === "tr"; };
   var L = function (tr, en) { return '<span lang="tr">' + tr + '</span><span lang="en">' + en + "</span>"; };
+
+  var O = function (mac, pc) { return '<span class="om">' + mac + '</span><span class="op">' + pc + "</span>"; };
+  var PCNAME = L("Masaüstü", "Desktop PC");
 
   /* ---------- icons ---------- */
   var P = {
@@ -61,15 +65,15 @@
     '<div class="ban" data-k="ban"><div class="rw">' + ap("cha", "msg") + "<div><b>Ayşe Yılmaz</b><div>" + L("Akşam 8 gibi orada mısın?", "Are you there around 8 tonight?") + '</div></div></div><div class="rp" data-k="rp"><div><span class="fld"><span data-k="rtext"></span><i class="car" style="background:var(--blue)"></i></span><span class="snd" data-k="snd">' + I("up") + "</span></div></div></div>" +
     '<div class="dlg" data-k="dlg"><span class="lk">' + I("lock") + "</span><b>" + L("Yükleyici değişiklik yapmak istiyor.", "Installer wants to make changes.") + "</b><p>" + L("İzin vermek için parolanı gir.", "Enter your password to allow this.") + '</p><div class="fl">' + L("Kullanıcı", "User") + '</div><div class="fl fo"><span data-k="pw"></span><i class="car" style="background:#333"></i></div><div class="bt"><span>' + L("Vazgeç", "Cancel") + "</span><span>" + L("Tamam", "OK") + "</span></div></div>" +
     '<div class="done" data-k="done">' + I("ok") + L("Yükleme tamamlandı", "Installation complete") + "</div>" +
-    '<div class="dock">' + ap("fol", "fol", "dfil") + ap("web", "comp") + ap("cha", "msg") + ap("not", "lines", "dnot") + ap("sli", "sli", "dsli") + ap("mus", "mus") + ap("set", "gear") + ap("syn", "syn", "dsyn") + "</div>" +
+    '<div class="dock"><span class="ap sta"><i></i><i></i><i></i><i></i></span>' + ap("fol", "fol", "dfil") + ap("web", "comp") + ap("cha", "msg") + ap("not", "lines", "dnot") + ap("sli", "sli", "dsli") + ap("mus", "mus") + ap("set", "gear") + ap("syn", "syn", "dsyn") + '<div class="tray">' + I("syn") + I("wifi") + I("spk") + '<span data-k="clock"></span></div></div>' +
     '<div class="ptr" data-k="ptr"><svg width="17" height="24" viewBox="0 0 17 24"><path d="M1.500 1.500v17l4.300-3.900 2.700 6.400 3-1.300-2.700-6.200 5.900-.300z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg></div></div>';
 
   var row = function (icon, t, d, k) { return '<div class="ro"' + (k ? ' data-k="' + k + '"' : "") + ">" + icon + "<div><b>" + t + "</b><small>" + d + '</small></div><span class="ch">' + I("ch") + "</span></div>"; };
   var keys = function (s) { return "<div>" + s.split("").map(function (c) { return '<i data-c="' + c + '">' + c + "</i>"; }).join("") + "</div>"; };
   var iphone = '<div class="scrn"><div class="sts" data-k="ist"><span class="t" data-k="clock"></span><span>' + I("sig") + '<b class="net5">5G</b>' + I("wifi", "wf") + I("bat") + '</span></div><div class="isl" data-k="isl">' + I("face", "s") + I("ok", "k") + "</div>" +
-    '<div class="pgx" data-k="phome"><h5>MacBook Air</h5><div class="sbt">' + L("Mac ile", "With Mac") + '</div><div class="gl hh"><span class="orb">' + I("lap") + '</span><b data-k="hst"></b><small data-k="hsub"></small></div><div class="t3i"><div class="gl"><span class="sq" style="--q:#30b85a">' + I("lock") + "</span><b>" + L("Şifreli", "Encrypted") + "</b><small>" + L("Bağlantı", "Connection") + '</small></div><div class="gl"><span class="sq">' + I("wifi") + '</span><b data-k="hnet"></b><small>' + L("Ağ", "Network") + '</small></div><div class="gl"><span class="sq" style="--q:#ff8a00">' + I("win") + "</span><b>3</b><small>" + L("Açık pencere", "Open windows") + '</small></div></div><div class="gl">' + row('<span class="sq">' + I("lap") + "</span>", L("Bilgisayarı kullan", "Use the computer"), L("Bir pencereyi telefonda aç", "Open a window on the phone"), "huse") + '</div><div class="sh">' + L("Ev dışından erişim", "Access from outside") + '</div><div class="gl"><div class="ro"><span class="sq">' + I("globe") + "</span><div><b>" + L("Mobil veride de bağlan", "Connect on mobile data") + "</b><small>Tailscale</small></div><span class=\"sw\"></span></div></div></div>" +
-    '<div class="pgx r" data-k="plist"><h5>' + L("Bilgisayarı kullan", "Use the computer") + '</h5><div class="sbt">' + L("MacBook Air'deki bir pencereyi telefonda aç", "Open a MacBook Air window on the phone") + '</div><div class="sh">' + L("Tüm ekran", "Whole screen") + '</div><div class="gl">' + row('<span class="sq">' + I("disp") + "</span>", L("Yerleşik Ekran", "Built-in Display"), L("Ekranın tamamı", "The whole screen") + " · 2560×1664", "rdisp") + '</div><div class="sh">' + L("Pencereler", "Windows") + '</div><div class="gl">' + row(ap("not", "lines"), L("Notlar", "Notes"), L("Alışveriş listesi", "Shopping list"), "rnot") + row(ap("web", "comp"), L("Tarayıcı", "Browser"), L("Hava durumu", "Weather")) + row(ap("sli", "sli"), L("Sunum", "Slides"), L("Ekip sunumu", "Team presentation")) + '</div><div class="sh">' + L("Diğer uygulamalar", "Other apps") + '</div><div class="gl">' + row(ap("mus", "mus"), L("Müzik", "Music"), L("Açmak için dokun", "Tap to open")) + row(ap("set", "gear"), L("Ayarlar", "Settings"), L("Açmak için dokun", "Tap to open")) + "</div></div>" +
-    '<div class="pgx strm" data-k="pstr"><div class="cap2 l"><span>' + I("x") + "</span><span>" + I("menu") + '</span></div><div class="cap2 rr"><span>' + I("more") + '</span><span data-k="kbb">' + I("kb") + '</span></div><div class="notes fit" data-k="pnot">' + notes + '</div><div class="kb" data-k="kb">' + keys("qwertyuiop") + keys("asdfghjkl") + "<div><i class=\"g\">⇧</i>" + "zxcvbnm".split("").map(function (c) { return '<i data-c="' + c + '">' + c + "</i>"; }).join("") + '<i class="g">⌫</i></div><div><i class="g">⌘</i><i class="g">123</i><i class="sp" data-c=" ">' + L("boşluk", "space") + '</i><i class="g">↵</i></div></div></div>' +
+    '<div class="pgx" data-k="phome"><h5>' + O("MacBook Air", PCNAME) + '</h5><div class="sbt">' + O(L("Mac ile", "With Mac"), L("Windows ile", "With Windows")) + '</div><div class="gl hh"><span class="orb">' + O(I("lap"), I("disp")) + '</span><b data-k="hst"></b><small data-k="hsub"></small></div><div class="t3i"><div class="gl"><span class="sq" style="--q:#30b85a">' + I("lock") + "</span><b>" + L("Şifreli", "Encrypted") + "</b><small>" + L("Bağlantı", "Connection") + '</small></div><div class="gl"><span class="sq">' + I("wifi") + '</span><b data-k="hnet"></b><small>' + L("Ağ", "Network") + '</small></div><div class="gl"><span class="sq" style="--q:#ff8a00">' + I("win") + "</span><b>3</b><small>" + L("Açık pencere", "Open windows") + '</small></div></div><div class="gl">' + row('<span class="sq">' + I("lap") + "</span>", L("Bilgisayarı kullan", "Use the computer"), L("Bir pencereyi telefonda aç", "Open a window on the phone"), "huse") + '</div><div class="sh">' + L("Ev dışından erişim", "Access from outside") + '</div><div class="gl"><div class="ro"><span class="sq">' + I("globe") + "</span><div><b>" + L("Mobil veride de bağlan", "Connect on mobile data") + "</b><small>Tailscale</small></div><span class=\"sw\"></span></div></div></div>" +
+    '<div class="pgx r" data-k="plist"><h5>' + L("Bilgisayarı kullan", "Use the computer") + '</h5><div class="sbt">' + O(L("MacBook Air'deki bir pencereyi telefonda aç", "Open a MacBook Air window on the phone"), L("Bilgisayardaki bir pencereyi telefonda aç", "Open a window from the PC on the phone")) + '</div><div class="sh">' + L("Tüm ekran", "Whole screen") + '</div><div class="gl">' + row('<span class="sq">' + I("disp") + "</span>", O(L("Yerleşik Ekran", "Built-in Display"), L("Harici ekran", "External display")), L("Ekranın tamamı", "The whole screen") + " · " + O("2560×1664", "2560×1440"), "rdisp") + '</div><div class="sh">' + L("Pencereler", "Windows") + '</div><div class="gl">' + row(ap("not", "lines"), L("Notlar", "Notes"), L("Alışveriş listesi", "Shopping list"), "rnot") + row(ap("web", "comp"), L("Tarayıcı", "Browser"), L("Hava durumu", "Weather")) + row(ap("sli", "sli"), L("Sunum", "Slides"), L("Ekip sunumu", "Team presentation")) + '</div><div class="sh">' + L("Diğer uygulamalar", "Other apps") + '</div><div class="gl">' + row(ap("mus", "mus"), L("Müzik", "Music"), L("Açmak için dokun", "Tap to open")) + row(ap("set", "gear"), L("Ayarlar", "Settings"), L("Açmak için dokun", "Tap to open")) + "</div></div>" +
+    '<div class="pgx strm" data-k="pstr"><div class="cap2 l"><span>' + I("x") + "</span><span>" + I("menu") + '</span></div><div class="cap2 rr"><span>' + I("more") + '</span><span data-k="kbb">' + I("kb") + '</span></div><div class="notes fit" data-k="pnot">' + notes + '</div><div class="kb" data-k="kb">' + keys("qwertyuiop") + keys("asdfghjkl") + "<div><i class=\"g\">⇧</i>" + "zxcvbnm".split("").map(function (c) { return '<i data-c="' + c + '">' + c + "</i>"; }).join("") + '<i class="g">⌫</i></div><div><i class="g">' + O("⌘", "Ctrl") + '</i><i class="g">123</i><i class="sp" data-c=" ">' + L("boşluk", "space") + '</i><i class="g">↵</i></div></div></div>' +
     '<div class="landp" data-k="land"><div class="fr">' + desk + '</div><span class="sb2" style="left:22px;top:52px">' + I("x") + '</span><span class="sb2" style="left:22px;top:150px">' + I("menu") + '</span><span class="sb2" style="right:22px;top:52px">' + I("more") + '</span><span class="sb2" style="right:22px;top:150px">' + I("kb") + "</span></div>" +
     '<div class="shd" data-k="shd"></div><div class="sheet" data-k="sheet">' + I("lock") + "<b>" + L("MacBook Air parola istiyor", "MacBook Air wants its password") + "</b><p>" + L("Yükleyici değişiklik yapmak istiyor.", "Installer wants to make changes.") + '</p><div class="go" data-k="go">' + I("face") + L("Face ID ile onayla", "Approve with Face ID") + '</div><div class="no">' + L("Bilgisayarın başında gireceğim", "I'll enter it at the computer") + "</div></div></div>";
 
@@ -182,7 +186,7 @@
         await t.tap(inPh("dsli")); await t.point(inMac("dsli")); await t.click(); on("dsli", "hop"); await t.wait(250); off("dsli", "hop"); on("wsli"); html("mapp", L("Sunum", "Slides"));
         await t.wait(1000); await t.tap(inPh("wsli")); await t.point(inMac("wsli")); await t.click(); on("sl0", "was"); off("sl0"); on("sl1"); t.lift(); await t.wait(900);
       } },
-    { id: "auth", g: 0, icon: "face", tab: ["Parola onayı", "Password approval"], cap: ["Parolayı yüzünle onayla", "Approve the password with your face"], txt: ["macOS parola sorunca telefonuna gelir. Kayıtlı parola Face ID ya da parmak iziyle açılır, şifreli gider.", "When macOS asks for a password, it comes to your phone. The saved one opens with Face ID or a fingerprint and is sent encrypted."],
+    { id: "auth", g: 0, mac: true, icon: "face", tab: ["Parola onayı", "Password approval"], cap: ["Parolayı yüzünle onayla", "Approve the password with your face"], txt: ["macOS parola sorunca telefonuna gelir. Kayıtlı parola Face ID ya da parmak iziyle açılır, şifreli gider.", "When macOS asks for a password, it comes to your phone. The saved one opens with Face ID or a fingerprint and is sent encrypted."],
       run: async function (t) {
         await t.wait(700); on("dlg"); await t.wait(800); await t.fly("lock", inMac("dlg"), one(".phone")); on("shd"); on("sheet");
         await t.wait(1000); await t.tap(inPh("go")); on("go", "hit"); await t.wait(150); off("go", "hit"); t.lift(); if (REDUCED) return;
@@ -192,7 +196,7 @@
     { id: "away", g: 0, icon: "globe", tab: ["Evden uzakta", "Away from home"], cap: ["Dışarıdayken de bağlı", "Connected when you're out"], txt: ["Wi-Fi'dan çıkınca bağlantı mobil veride, kendi Tailscale hesabın üzerinden yeniden kurulur.", "When you leave Wi-Fi, the connection comes back over mobile data through your own Tailscale account."],
       run: async function (t) {
         off("wsyn"); on("wnot"); on("wnot", "fit"); html("mapp", L("Notlar", "Notes")); html("ntext", isTr() ? "peynir" : "cheese");
-        await t.wait(1400); on("ist", "mob"); st("conn", true); html("hst", L("Yeniden deneniyor", "Reconnecting")); html("hsub", "MacBook Air"); html("hnet", "…");
+        await t.wait(1400); on("ist", "mob"); st("conn", true); html("hst", L("Yeniden deneniyor", "Reconnecting")); html("hsub", O("MacBook Air", PCNAME)); html("hnet", "…");
         await t.wait(1700); st("conn", false); st("away", true); html("hst", L("Bağlandı", "Connected")); html("hsub", L("Uzak · uçtan uca şifreli", "Remote · end-to-end encrypted")); html("hnet", L("Uzak", "Remote"));
         await t.wait(1300); await t.tap(inPh("huse")); on("huse", "hit"); await t.wait(180); t.lift(); off("phome"); on("plist"); await t.wait(800); await t.tap(inPh("rnot")); on("rnot", "hit"); await t.wait(180); t.lift(); off("plist"); on("pstr"); on("ist", "w"); await t.wait(1000);
       } },
@@ -235,27 +239,48 @@
       } }
   ];
 
+  // what the caption says when the computer is a Windows PC (the rest is the same on both)
+  var PC = {
+    use: { cap: ["Bilgisayardaki pencere telefonuna sığar", "The PC's window fits your phone"], txt: ["Pencereyi seç; Windows onu telefonun ekranına göre boyutlandırsın. Telefonda yazdığın bilgisayarda yazılır.", "Pick a window and Windows resizes it for your phone. What you type on the phone is typed on the PC."] },
+    screen: { txt: ["Telefonu yan çevir, bilgisayarın ekranını kullan. Dokunduğun yere tıklanır.", "Turn the phone sideways and use the PC's screen. Where you tap, it clicks."] },
+    notif: { cap: ["Mesaja Windows'tan yanıt ver", "Reply from Windows"], txt: ["Android telefonuna gelen bildirim Windows bildirimi olarak da görünür. Yanıtı kutuya yaz, telefondan gitsin.", "Notifications on your Android phone show up as Windows notifications too. Type your reply in the box and the phone sends it."] },
+    mirror: { txt: ["Telefonun ekranı bilgisayarda ayrı bir pencerede. Tıkladığın yere telefonda dokunulur.", "Your phone's screen in its own window on the PC. Where you click, the phone is tapped."] },
+    clip: { txt: ["Telefonda kopyaladığın metin Windows'un panosuna düşer; tersi de çalışır.", "Text you copy on the phone lands on the Windows clipboard, and the other way round."] },
+    file: { txt: ["Dosyayı Synapse'in panosuna bırak; telefonda İndirilenler/Synapse klasörüne düşer.", "Drop a file on the Synapse dashboard and it lands in Downloads/Synapse on the phone."] },
+    ring: { txt: ["Bilgisayardaki düğme telefonun sesini açıp çaldırır. İki taraftan da durdurulur.", "One button on the PC turns the volume up and rings the phone. Stop it from either side."] }
+  };
+
   /* ---------- controls ---------- */
-  var cap = document.getElementById("stCap"), tabs = document.getElementById("stTabs"), playBtn = document.getElementById("stPlay"), cur = 0;
-  tabs.innerHTML = [L("Bilgisayar telefonda", "The computer on your phone"), L("Android telefon Mac'te", "Your Android phone on the Mac")].map(function (title, g) {
-    return '<div class="st-g"><p>' + title + "</p><div>" + SCENES.map(function (s, i) { return s.g === g ? '<button type="button" aria-pressed="false" data-i="' + i + '">' + L(s.tab[0], s.tab[1]) + "</button>" : ""; }).join("") + "</div></div>";
-  }).join("");
-  var btns = Array.prototype.slice.call(tabs.querySelectorAll("button"));
+  var cap = document.getElementById("stCap"), tabs = document.getElementById("stTabs"), playBtn = document.getElementById("stPlay"), osBar = document.getElementById("stOs"), cur = 0, btns = [];
+  var win = /Windows/.test(navigator.userAgent);         // start with the visitor's own kind of computer
+  osBar.innerHTML = ["Mac", "Windows"].map(function (n, i) { return '<button type="button" data-w="' + i + '">' + n + "</button>"; }).join("");
+  var usable = function (s) { return !(win && s.mac); };
+  function setOs(w) {
+    win = w; st("pc", w);
+    osBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", (b.dataset.w === "1") === w); });
+    tabs.innerHTML = [L("Bilgisayar telefonda", "The computer on your phone"), w ? L("Android telefon Windows'ta", "Your Android phone on Windows") : L("Android telefon Mac'te", "Your Android phone on the Mac")].map(function (title, g) {
+      return '<div class="st-g"><p>' + title + "</p><div>" + SCENES.map(function (s, i) { return s.g === g && usable(s) ? '<button type="button" aria-pressed="false" data-i="' + i + '">' + L(s.tab[0], s.tab[1]) + "</button>" : ""; }).join("") + "</div></div>";
+    }).join("");
+    btns = Array.prototype.slice.call(tabs.querySelectorAll("button"));
+    btns.forEach(function (b) { b.addEventListener("click", function () { hold(false); show(+b.dataset.i); }); });
+  }
+  function next(i) { do { i = (i + 1) % SCENES.length; } while (!usable(SCENES[i])); return i; }
 
   function show(i) {
     var g = ++gen, s = SCENES[i], t = clockFor(g); cur = i;
     btns.forEach(function (b) { var me = +b.dataset.i === i; b.setAttribute("aria-pressed", me); if (me && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 20, behavior: "smooth" }); });
-    cap.innerHTML = "<b>" + L(s.cap[0], s.cap[1]) + '</b><span class="tx">' + L(s.txt[0], s.txt[1]) + "</span>";
+    var o = win && PC[s.id] || {}, c = o.cap || s.cap, x = o.txt || s.txt;
+    cap.innerHTML = "<b>" + L(c[0], c[1]) + '</b><span class="tx">' + L(x[0], x[1]) + "</span>";
     all2(".t1").forEach(function (e) { e.innerHTML = L("Gece Yolculuğu", "Night Journey"); });
     reset(s.g ? "and" : "ios");
-    t.wait(500).then(function () { return s.run(t); }).then(function () { return t.wait(2600); }).then(function () { if (!REDUCED) show((i + 1) % SCENES.length); })
+    t.wait(500).then(function () { return s.run(t); }).then(function () { return t.wait(2600); }).then(function () { if (!REDUCED) show(next(i)); })
       .catch(function (e) { if (e !== STOP) throw e; });
   }
   function hold(v) {
     held = v; stage.classList.toggle("held", v); if (flying && flying.playState !== "finished") v ? flying.pause() : flying.play();
     playBtn.innerHTML = v ? '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>' + L("Oynat", "Play") : '<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>' + L("Duraklat", "Pause");
   }
-  btns.forEach(function (b) { b.addEventListener("click", function () { hold(false); show(+b.dataset.i); }); });
+  osBar.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { hold(false); setOs(b.dataset.w === "1"); show(usable(SCENES[cur]) ? cur : 0); }); });
   playBtn.addEventListener("click", function () { hold(!held); });
   if (REDUCED) playBtn.hidden = true;
 
@@ -271,6 +296,6 @@
   fit(); addEventListener("resize", fit); clock(); setInterval(clock, 10000);
   document.addEventListener("langchange", function () { clock(); show(cur); });
   ST.onScreen(box, function (v) { vis = v; });
-  hold(false); show(0);
-  window.SynapseStage = { show: show, hold: hold, scenes: SCENES.map(function (s) { return s.id; }) };
+  setOs(win); hold(false); show(0);
+  window.SynapseStage = { show: show, setOs: function (w) { setOs(w); show(usable(SCENES[cur]) ? cur : 0); }, hold: hold, scenes: SCENES.map(function (s) { return s.id; }) };
 })();

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Synapse: Mac'i telefondan kullan, telefonu Mac'te · Serkan Tiken</title>
-<meta name="description" content="Synapse: telefonunla Mac'in arasında iki yönlü, şifreli bir köprü. Mac'i iPhone ya da Android'den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları Mac'te.">
+<title>Synapse: bilgisayarı telefondan kullan, telefonu bilgisayarda · Serkan Tiken</title>
+<meta name="description" content="Synapse: telefonunla bilgisayarın arasında iki yönlü, şifreli bir köprü. Mac'i ya da Windows'u iPhone veya Android'den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları bilgisayarında.">
 <meta name="theme-color" content="#0b0c12">
-<meta property="og:title" content="Synapse — Telefonunla Mac'in arasında köprü">
+<meta property="og:title" content="Synapse — Telefonunla bilgisayarın arasında köprü">
 <link rel="icon" href="../../assets/icons/synapse.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css?v=7">
-<link rel="stylesheet" href="stage.css?v=1">
+<link rel="stylesheet" href="stage.css?v=2">
 <style>
   body { --c: var(--syn); --c2: var(--syn-2); }
   .phero { background: radial-gradient(100% 80% at 60% 30%, #0d3b46 0%, #071a22 45%, var(--bg) 100%); }
@@ -25,16 +25,14 @@
   .sec b { display: block; font: 800 26px/1.1 var(--display); color: var(--c); margin-bottom: 6px; }
   .sec span { color: var(--ink-2); font-size: 14px; }
 
-  .stack-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stack-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .plat { padding: 28px; border-radius: 22px; background: var(--bg-2); border: 1px solid var(--line); }
   .plat h3 { font-size: 22px; margin: 10px 0 8px; }
   .plat ul { margin: 0 0 18px; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
   .plat .em { font-size: 32px; }
 
-  @media (max-width: 1020px) {
-    .sec-grid { grid-template-columns: repeat(2, 1fr); }
-    .stack-row { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 1020px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .stack-row { grid-template-columns: 1fr; } }
 </style>
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/synapse/">
@@ -43,11 +41,11 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Synapse: telefonunla Mac&#x27;in arasında iki yönlü, şifreli bir köprü. Mac&#x27;i iPhone ya da Android&#x27;den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları Mac&#x27;te.">
+<meta property="og:description" content="Synapse: telefonunla bilgisayarın arasında iki yönlü, şifreli bir köprü. Mac&#x27;i ya da Windows&#x27;u iPhone veya Android&#x27;den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları bilgisayarında.">
 <meta property="og:image" content="https://serkantkn.github.io/assets/icons/synapse.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Serkan Tiken">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Synapse", "description": "Synapse: telefonunla Mac'in arasında iki yönlü, şifreli bir köprü. Mac'i iPhone ya da Android'den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları Mac'te.", "url": "https://serkantkn.github.io/projeler/synapse/", "image": "https://serkantkn.github.io/assets/icons/synapse.png", "operatingSystem": "Android, macOS, iOS, iPadOS, watchOS, Wear OS", "applicationCategory": "UtilitiesApplication", "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}, "inLanguage": ["tr", "en"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Serkan Tiken", "item": "https://serkantkn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Synapse", "item": "https://serkantkn.github.io/projeler/synapse/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Synapse", "description": "Synapse: telefonunla bilgisayarın arasında iki yönlü, şifreli bir köprü. Mac'i ya da Windows'u iPhone veya Android'den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları bilgisayarında.", "url": "https://serkantkn.github.io/projeler/synapse/", "image": "https://serkantkn.github.io/assets/icons/synapse.png", "operatingSystem": "Android, macOS, Windows, iOS, iPadOS, watchOS, Wear OS", "applicationCategory": "UtilitiesApplication", "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}, "inLanguage": ["tr", "en"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Serkan Tiken", "item": "https://serkantkn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Synapse", "item": "https://serkantkn.github.io/projeler/synapse/"}]}]</script>
 <!-- /seo -->
 </head>
 <body>
@@ -57,12 +55,13 @@
   <div class="wrap">
     <div style="max-width:820px;margin:0 auto;text-align:center">
       <div class="app-id reveal" style="justify-content:center"><img src="../../assets/icons/synapse.png" alt="">
-        <span class="chip hot pulse"><span lang="tr">Beta yakında</span><span lang="en">Beta soon</span> · Android · Mac · iPhone · iPad</span></div>
+        <span class="chip hot pulse"><span lang="tr">Beta yakında</span><span lang="en">Beta soon</span> · Android · Mac · Windows · iPhone · iPad</span></div>
       <h1 class="h-xl split">Synapse</h1>
-      <p class="lede reveal" style="--d:.4s;margin-inline:auto;font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--ink)"><span lang="tr">Telefonunla Mac'in arasında <span class="grad">şifreli bir köprü.</span></span><span lang="en">An <span class="grad">encrypted bridge</span> between your phone and your Mac.</span></p>
-      <p class="lede reveal" style="--d:.5s;margin-inline:auto"><span lang="tr">Mac'teki pencereleri iPhone, iPad ya da Android telefondan kullan. Telefonun ekranını, bildirimlerini, panosunu ve dosyalarını Mac'te aç. Sunucu yok, bulut yok; her şey kendi ağında. Evden uzaktayken isteğe bağlı Tailscale ile.</span><span lang="en">Use your Mac's windows from an iPhone, iPad or Android phone. Bring your phone's screen, notifications, clipboard and files to the Mac. No server, no cloud; everything stays on your own network, with optional Tailscale when you're away.</span></p>
+      <p class="lede reveal" style="--d:.4s;margin-inline:auto;font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--ink)"><span lang="tr">Telefonunla bilgisayarın arasında <span class="grad">şifreli bir köprü.</span></span><span lang="en">An <span class="grad">encrypted bridge</span> between your phone and your computer.</span></p>
+      <p class="lede reveal" style="--d:.5s;margin-inline:auto"><span lang="tr">Mac'teki ya da Windows'taki pencereleri iPhone, iPad veya Android telefondan kullan. Telefonun ekranını, bildirimlerini, panosunu ve dosyalarını bilgisayarında aç. Sunucu yok, bulut yok; her şey kendi ağında. Evden uzaktayken isteğe bağlı Tailscale ile.</span><span lang="en">Use the windows on your Mac or Windows PC from an iPhone, iPad or Android phone. Bring your phone's screen, notifications, clipboard and files to the computer. No server, no cloud; everything stays on your own network, with optional Tailscale when you're away.</span></p>
     </div>
 
+    <div class="st-os" id="stOs" role="group" aria-label="Mac / Windows"></div>
     <div class="stage-box" id="stage"></div>
     <div class="st-cap" id="stCap"></div>
     <div class="st-tabs" id="stTabs"></div>
@@ -74,14 +73,14 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Yeni · Bilgisayar telefonda</span><span lang="en">New · Your computer on your phone</span></p>
-      <h2 class="h-l split"><span lang="tr">Mac'i cebinden kullan</span><span lang="en">Use your Mac from your pocket</span></h2>
-      <p class="reveal"><span lang="tr">Köprü artık iki yönlü. iPhone, iPad ya da Android telefondan Mac'teki bir pencereyi veya ekranın tamamını aç; dokunarak, yazarak kullan.</span><span lang="en">The bridge now works both ways. Open a Mac window or the whole screen on an iPhone, iPad or Android phone, and use it by touch and typing.</span></p>
+      <h2 class="h-l split"><span lang="tr">Bilgisayarını cebinden kullan</span><span lang="en">Use your computer from your pocket</span></h2>
+      <p class="reveal"><span lang="tr">Köprü artık iki yönlü. iPhone, iPad ya da Android telefondan Mac ya da Windows'taki bir pencereyi veya ekranın tamamını aç; dokunarak, yazarak kullan.</span><span lang="en">The bridge now works both ways. Open a window from your Mac or Windows PC, or the whole screen, on an iPhone, iPad or Android phone, and use it by touch and typing.</span></p>
     </div>
     <div class="feats" data-stagger=".06">
       <div class="feat reveal"><div class="ico">🪟</div><h3><span lang="tr">Pencere ya da tüm ekran</span><span lang="en">A window or the whole screen</span></h3><p><span lang="tr">Açık pencerelerden birini seç, telefonun ekranına sığacak biçimde gelsin. İstersen ekranın tamamını yayınla.</span><span lang="en">Pick one of the open windows and it fits your phone's screen. Or stream the whole display.</span></p></div>
       <div class="feat reveal"><div class="ico">👆</div><h3><span lang="tr">Dokun, yaz, sağ tıkla</span><span lang="en">Tap, type, right-click</span></h3><p><span lang="tr">Dokunmak tıklamaktır; telefon klavyesiyle yaz, kısayolları gönder. Sağ tık menüleri ve uygulamanın menü çubuğu telefonda açılır.</span><span lang="en">A tap is a click; type with the phone keyboard and send shortcuts. Right-click menus and the app's menu bar open on the phone.</span></p></div>
-      <div class="feat reveal"><div class="ico">🚀</div><h3><span lang="tr">Uygulamaları aç ve kapat</span><span lang="en">Open and quit apps</span></h3><p><span lang="tr">Mac'teki uygulamalar simgeleriyle listelenir. Kapalı olanı aç, açık olanı kapat; penceresi açılınca doğrudan gelir.</span><span lang="en">The Mac's apps are listed with their icons. Open one that isn't running, quit one that is; its window comes up as soon as it opens.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔑</div><h3><span lang="tr">Parola pencereleri</span><span lang="en">Password prompts</span></h3><p><span lang="tr">macOS bir işlem için parola isterse uyarı telefona gelir. Bilgisayar parolasını kaydettiysen Face ID ya da parmak iziyle onaylarsın.</span><span lang="en">When macOS asks for your password, the prompt shows up on the phone. If you saved the computer's password, approve it with Face ID or a fingerprint.</span></p></div>
+      <div class="feat reveal"><div class="ico">🚀</div><h3><span lang="tr">Uygulamaları aç ve kapat</span><span lang="en">Open and quit apps</span></h3><p><span lang="tr">Bilgisayardaki uygulamalar simgeleriyle listelenir. Kapalı olanı aç, açık olanı kapat; penceresi açılınca doğrudan gelir.</span><span lang="en">The computer's apps are listed with their icons. Open one that isn't running, quit one that is; its window comes up as soon as it opens.</span></p></div>
+      <div class="feat reveal"><div class="ico">🔑</div><h3><span lang="tr">Mac'te parola pencereleri</span><span lang="en">Password prompts on the Mac</span></h3><p><span lang="tr">macOS bir işlem için parola isterse uyarı telefona gelir. Bilgisayar parolasını kaydettiysen Face ID ya da parmak iziyle onaylarsın.</span><span lang="en">When macOS asks for your password, the prompt shows up on the phone. If you saved the computer's password, approve it with Face ID or a fingerprint.</span></p></div>
       <div class="feat reveal"><div class="ico">🌍</div><h3><span lang="tr">Evden uzaktayken</span><span lang="en">Away from home</span></h3><p><span lang="tr">İstersen mobil veride de bağlan. Bunun için kendi Tailscale hesabına bir kez giriş yaparsın; VPN kurmana gerek yok.</span><span lang="en">Optionally connect over mobile data too. You sign in to your own Tailscale account once; no VPN to set up.</span></p></div>
       <div class="feat reveal"><div class="ico">⌚</div><h3><span lang="tr">Saatten kumanda</span><span lang="en">Remote on your watch</span></h3><p><span lang="tr">Apple Watch ve Galaxy Watch'tan medya, sunum, touchpad, açık uygulamalar ve kısayollar. Saat telefon üzerinden bağlanır.</span><span lang="en">Media, presentations, a touchpad, open apps and shortcuts from an Apple Watch or Galaxy Watch. The watch connects through the phone.</span></p></div>
     </div>
@@ -104,24 +103,50 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Telefon Mac'te</span><span lang="en">Your phone on the Mac</span></p>
+      <p class="eyebrow reveal"><span lang="tr">Telefon bilgisayarda</span><span lang="en">Your phone on the computer</span></p>
       <h2 class="h-l split"><span lang="tr">İki cihaz, tek masa</span><span lang="en">Two devices, one desk</span></h2>
-      <p class="reveal"><span lang="tr">Android telefon Mac'e bağlıyken:</span><span lang="en">With an Android phone connected to the Mac:</span></p>
+      <p class="reveal"><span lang="tr">Android telefon Mac'e ya da Windows'a bağlıyken:</span><span lang="en">With an Android phone connected to a Mac or Windows PC:</span></p>
     </div>
     <div class="feats" data-stagger=".06">
-      <div class="feat reveal"><div class="ico">🖥️</div><h3><span lang="tr">Ekran yansıtma</span><span lang="en">Screen mirroring</span></h3><p><span lang="tr">Telefonun ekranı Mac'te bir pencerede; fare ve Mac klavyesiyle kullan.</span><span lang="en">Your phone's screen in a window on the Mac; use it with the mouse and the Mac keyboard.</span></p></div>
-      <div class="feat reveal"><div class="ico">🖱️</div><h3><span lang="tr">Uzaktan kontrol</span><span lang="en">Remote control</span></h3><p><span lang="tr">Fareyle dokun, kaydır; geri, ana ekran ve son uygulamalar düğmeleri Mac'ten.</span><span lang="en">Tap and scroll with the mouse; back, home and recents buttons from the Mac.</span></p></div>
-      <div class="feat reveal"><div class="ico">💬</div><h3><span lang="tr">Bildirimler ve yanıt</span><span lang="en">Notifications and replies</span></h3><p><span lang="tr">Telefonun bildirimleri macOS bildirim merkezinde, uygulama simgeleriyle. Mesajlara Mac'ten yanıt ver.</span><span lang="en">Your phone's notifications in macOS Notification Center with app icons. Reply to messages from the Mac.</span></p></div>
-      <div class="feat reveal"><div class="ico">📞</div><h3><span lang="tr">Arama ve SMS</span><span lang="en">Calls and SMS</span></h3><p><span lang="tr">Gelen aramalar ve SMS'ler anında Mac ekranında. Mac'ten geri ara, SMS yaz.</span><span lang="en">Incoming calls and SMS show up on the Mac instantly. Call back and text from the Mac.</span></p></div>
+      <div class="feat reveal"><div class="ico">🖥️</div><h3><span lang="tr">Ekran yansıtma</span><span lang="en">Screen mirroring</span></h3><p><span lang="tr">Telefonun ekranı bilgisayarda bir pencerede; fare ve klavyeyle kullan.</span><span lang="en">Your phone's screen in a window on the computer; use it with the mouse and keyboard.</span></p></div>
+      <div class="feat reveal"><div class="ico">🖱️</div><h3><span lang="tr">Uzaktan kontrol</span><span lang="en">Remote control</span></h3><p><span lang="tr">Fareyle dokun, kaydır; geri, ana ekran ve son uygulamalar düğmeleri bilgisayardan.</span><span lang="en">Tap and scroll with the mouse; back, home and recents buttons from the computer.</span></p></div>
+      <div class="feat reveal"><div class="ico">💬</div><h3><span lang="tr">Bildirimler ve yanıt</span><span lang="en">Notifications and replies</span></h3><p><span lang="tr">Telefonun bildirimleri macOS ya da Windows bildirimi olarak, uygulama simgeleriyle. Mesajlara bilgisayardan yanıt ver.</span><span lang="en">Your phone's notifications as macOS or Windows notifications, with app icons. Reply to messages from the computer.</span></p></div>
+      <div class="feat reveal"><div class="ico">📞</div><h3><span lang="tr">Arama ve SMS</span><span lang="en">Calls and SMS</span></h3><p><span lang="tr">Gelen aramalar ve SMS'ler anında bilgisayar ekranında. Bilgisayardan geri ara, SMS yaz.</span><span lang="en">Incoming calls and SMS show up on the computer instantly. Call back and text from there.</span></p></div>
       <div class="feat reveal"><div class="ico">📋</div><h3><span lang="tr">Ortak pano</span><span lang="en">Shared clipboard</span></h3><p><span lang="tr">Bir yerde kopyala, öbür cihazda yapıştır.</span><span lang="en">Copy on one device, paste on the other.</span></p></div>
-      <div class="feat reveal"><div class="ico">📁</div><h3><span lang="tr">Dosya aktarımı</span><span lang="en">File transfer</span></h3><p><span lang="tr">Finder'dan pencereye sürükle; dosya telefonda İndirilenler/Synapse klasörüne düşer.</span><span lang="en">Drag from Finder onto the window; the file lands in Downloads/Synapse on the phone.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎵</div><h3><span lang="tr">Şimdi Çalıyor</span><span lang="en">Now Playing</span></h3><p><span lang="tr">Telefonda çalan şarkı kapağıyla Mac'te; duraklat, ileri, geri ve ses Mac'ten.</span><span lang="en">What's playing on the phone, with cover art, on the Mac; pause, skip and volume from the Mac.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔔</div><h3><span lang="tr">Telefonu bul</span><span lang="en">Find my phone</span></h3><p><span lang="tr">Mac'teki düğmeyle telefon sesi açılıp çalar ve titrer; iki taraftan da durdurulur.</span><span lang="en">One button on the Mac turns the volume up and makes the phone ring and vibrate; stop it from either side.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔗</div><h3><span lang="tr">Linkler iki yönde</span><span lang="en">Links both ways</span></h3><p><span lang="tr">Telefonun paylaş menüsünden bir bağlantıyı Mac'te aç; Mac'ten telefona link gönder, bildirime dokununca açılsın.</span><span lang="en">Open a link on the Mac from the phone's share menu, or send one from the Mac to the phone and tap the notification to open it.</span></p></div>
-      <div class="feat reveal"><div class="ico">🖼️</div><h3><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></h3><p><span lang="tr">Telefondaki son fotoğrafları Mac'te gör, indir ya da sil.</span><span lang="en">Browse, download or delete your phone's recent photos from the Mac.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔋</div><h3><span lang="tr">Pil ve menü çubuğu</span><span lang="en">Battery and menu bar</span></h3><p><span lang="tr">Telefonun pili ve duvar kağıdı Mac'te görünür. Menü çubuğu panelinden sayılar, çalan şarkı ve hızlı işlemler.</span><span lang="en">The phone's battery and wallpaper show on the Mac. The menu bar panel has counts, what's playing and quick actions.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎛️</div><h3><span lang="tr">Bildirim filtresi</span><span lang="en">Notification filter</span></h3><p><span lang="tr">Mac'e hangi uygulamaların bildirimlerinin gideceğini sen seç.</span><span lang="en">Choose which apps' notifications reach the Mac.</span></p></div>
+      <div class="feat reveal"><div class="ico">📁</div><h3><span lang="tr">Dosya aktarımı</span><span lang="en">File transfer</span></h3><p><span lang="tr">Finder'dan ya da Dosya Gezgini'nden Synapse'e sürükle; dosya telefonda İndirilenler/Synapse klasörüne düşer.</span><span lang="en">Drag from Finder or File Explorer onto Synapse; the file lands in Downloads/Synapse on the phone.</span></p></div>
+      <div class="feat reveal"><div class="ico">🎵</div><h3><span lang="tr">Şimdi Çalıyor</span><span lang="en">Now Playing</span></h3><p><span lang="tr">Telefonda çalan şarkı kapağıyla bilgisayarda; duraklat, ileri, geri ve ses oradan.</span><span lang="en">What's playing on the phone, with cover art, on the computer; pause, skip and volume from there.</span></p></div>
+      <div class="feat reveal"><div class="ico">🔔</div><h3><span lang="tr">Telefonu bul</span><span lang="en">Find my phone</span></h3><p><span lang="tr">Bilgisayardaki düğmeyle telefon sesi açılıp çalar ve titrer; iki taraftan da durdurulur.</span><span lang="en">One button on the computer turns the volume up and makes the phone ring and vibrate; stop it from either side.</span></p></div>
+      <div class="feat reveal"><div class="ico">🔗</div><h3><span lang="tr">Linkler iki yönde</span><span lang="en">Links both ways</span></h3><p><span lang="tr">Telefonun paylaş menüsünden bir bağlantıyı bilgisayarda aç; bilgisayardan telefona link gönder, bildirime dokununca açılsın.</span><span lang="en">Open a link on the computer from the phone's share menu, or send one to the phone and tap the notification to open it.</span></p></div>
+      <div class="feat reveal"><div class="ico">🖼️</div><h3><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></h3><p><span lang="tr">Telefondaki son fotoğrafları bilgisayarda gör, indir ya da sil.</span><span lang="en">Browse, download or delete your phone's recent photos from the computer.</span></p></div>
+      <div class="feat reveal"><div class="ico">🔋</div><h3><span lang="tr">Pil ve menü çubuğu</span><span lang="en">Battery and menu bar</span></h3><p><span lang="tr">Telefonun pili ve duvar kağıdı bilgisayarda görünür. Mac'te menü çubuğu panelinden sayılar, çalan şarkı ve hızlı işlemler.</span><span lang="en">The phone's battery and wallpaper show on the computer. On the Mac, the menu bar panel has counts, what's playing and quick actions.</span></p></div>
+      <div class="feat reveal"><div class="ico">🎛️</div><h3><span lang="tr">Bildirim filtresi</span><span lang="en">Notification filter</span></h3><p><span lang="tr">Bilgisayara hangi uygulamaların bildirimlerinin gideceğini sen seç.</span><span lang="en">Choose which apps' notifications reach the computer.</span></p></div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="windows" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow reveal"><span lang="tr">Yeni platform</span><span lang="en">New platform</span></p>
+      <h2 class="h-l split"><span lang="tr">Şimdi Windows'ta da</span><span lang="en">Now on Windows too</span></h2>
+      <p class="reveal"><span lang="tr">Mac'teki köprünün aynısı, Windows için baştan yazıldı. Yukarıdakilerin yanında:</span><span lang="en">The same bridge as on the Mac, written from scratch for Windows. On top of everything above:</span></p>
+    </div>
+    <div class="feats" data-stagger=".06">
+      <div class="feat reveal"><div class="ico">🎨</div><h3><span lang="tr">Windows 11 görünümü</span><span lang="en">At home on Windows 11</span></h3><p><span lang="tr">Mica zemin, Fluent denetimler, açık ve koyu tema. Pencereyi kapatınca görev çubuğundaki simgesinde çalışmayı sürdürür.</span><span lang="en">Mica, Fluent controls, light and dark themes. Close the window and it keeps running from its taskbar icon.</span></p></div>
+      <div class="feat reveal"><div class="ico">💬</div><h3><span lang="tr">Bildirimden yanıt</span><span lang="en">Reply from the notification</span></h3><p><span lang="tr">Telefona gelen mesaj Windows bildirimi olarak açılır. Yanıtını bildirimin içindeki kutuya yaz, telefondan gitsin.</span><span lang="en">A message on the phone opens as a Windows notification. Type your answer in its reply box and the phone sends it.</span></p></div>
+      <div class="feat reveal"><div class="ico">🎞️</div><h3><span lang="tr">Akıcı aktarım</span><span lang="en">Smooth streaming</span></h3><p><span lang="tr">Görüntü ekran kartında HEVC ya da H.264 olarak kodlanır. Bağlantı zayıflayınca kalite kendiliğinden ayarlanır.</span><span lang="en">Video is encoded on the graphics card as HEVC or H.264, and the quality adapts when the connection gets weaker.</span></p></div>
+      <div class="feat reveal"><div class="ico">🗂️</div><h3><span lang="tr">Menüler ve iletişim kutuları</span><span lang="en">Menus and dialogs</span></h3><p><span lang="tr">Sağ tık menüleri ve klasik uygulamaların menü çubuğu telefonda açılır. Pencerenin önüne çıkan iletişim kutusu da görüntüye katılır.</span><span lang="en">Right-click menus and classic apps' menu bars open on the phone. A dialog that pops up over the window joins the picture too.</span></p></div>
+      <div class="feat reveal"><div class="ico">⚡</div><h3><span lang="tr">Kendi kısayolların</span><span lang="en">Your own shortcuts</span></h3><p><span lang="tr">Ayarlar'da program, dosya, klasör ya da bağlantı ekle; saatindeki kumandadan tek dokunuşla aç.</span><span lang="en">Add programs, files, folders or links in Settings and open them with one tap from the remote on your watch.</span></p></div>
+      <div class="feat reveal"><div class="ico">🌙</div><h3><span lang="tr">Kilitle, uyut, karart</span><span lang="en">Lock, sleep, screen off</span></h3><p><span lang="tr">Bilgisayarı saatten kilitle, uyut ya da ekranını kapat. Ses ve medya tuşları da orada.</span><span lang="en">Lock the PC, put it to sleep or turn its screen off from your watch. Volume and media keys are there too.</span></p></div>
+    </div>
+    <div class="gallery land reveal" style="margin-top:40px">
+      <figure><img src="img/win-pano.webp" alt="Synapse Windows: pano" loading="lazy"><figcaption><span lang="tr">Pano: bağlı telefon, son arama ve mesaj, çalan şarkı</span><span lang="en">Dashboard: the phone, last call and message, now playing</span></figcaption></figure>
+      <figure><img src="img/win-yansitma.webp" alt="Synapse Windows: ekran yansıtma penceresi" loading="lazy"><figcaption><span lang="tr">Telefon, kendi penceresinde</span><span lang="en">The phone in its own window</span></figcaption></figure>
+      <figure><img src="img/win-bildirimler.webp" alt="Synapse Windows: bildirimler" loading="lazy"><figcaption><span lang="tr">Bildirimler ve hızlı yanıt</span><span lang="en">Notifications and quick replies</span></figcaption></figure>
+      <figure><img src="img/win-mesajlar.webp" alt="Synapse Windows: mesajlar" loading="lazy"><figcaption><span lang="tr">Windows'tan SMS</span><span lang="en">Texting from Windows</span></figcaption></figure>
+      <figure><img src="img/win-fotograflar.webp" alt="Synapse Windows: fotoğraflar" loading="lazy"><figcaption><span lang="tr">Telefondaki son fotoğraflar</span><span lang="en">Recent photos on the phone</span></figcaption></figure>
+    </div>
+    <p class="reveal" style="text-align:center;color:var(--ink-2);font-size:14px;margin-top:18px"><span lang="tr">Görsellerdeki adlar, numaralar ve fotoğraflar örnek veridir. Telefondan parola onayı yalnızca Mac'te var; Windows kendi güvenlik pencerelerini öbür uygulamalara kapatır.</span><span lang="en">Names, numbers and photos in the screenshots are sample data. Approving passwords from the phone is Mac only; Windows keeps its security prompts closed to other apps.</span></p>
   </div>
 </section>
 
@@ -151,7 +176,7 @@
     <div class="sec-grid" data-stagger=".08">
       <div class="sec reveal"><b>ECDH + AES-256-GCM</b><span lang="tr">uçtan uca şifreleme</span><span lang="en">end-to-end encryption</span></div>
       <div class="sec reveal"><b>QR · PIN · PAKE</b><span lang="tr">6 haneli PIN ağda hiçbir biçimde gönderilmez; istersen her bağlantıda sorulur</span><span lang="en">the 6-digit PIN never crosses the network in any form; optionally asked on every connection</span></div>
-      <div class="sec reveal"><b>Keystore · Keychain</b><span lang="tr">bağlantı anahtarı ve kaydettiğin bilgisayar parolası cihazda şifreli; parola Face ID ya da parmak iziyle açılır</span><span lang="en">the pairing token and any saved computer password are encrypted on the device; the password opens with Face ID or a fingerprint</span></div>
+      <div class="sec reveal"><b>Keystore · Keychain · DPAPI</b><span lang="tr">bağlantı anahtarı ve kaydettiğin bilgisayar parolası cihazda şifreli; parola Face ID ya da parmak iziyle açılır</span><span lang="en">the pairing token and any saved computer password are encrypted on the device; the password opens with Face ID or a fingerprint</span></div>
       <div class="sec reveal"><b>0</b><span lang="tr">reklam, izleyici ya da bulut yedeği</span><span lang="en">ads, trackers or cloud backups</span></div>
     </div>
   </div>
@@ -161,17 +186,20 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Platformlar</span><span lang="en">Platforms</span></p>
-      <h2 class="h-l split"><span lang="tr">Telefon, tablet, saat ve Mac</span><span lang="en">Phone, tablet, watch and Mac</span></h2>
+      <h2 class="h-l split"><span lang="tr">Telefon, tablet, saat ve bilgisayar</span><span lang="en">Phone, tablet, watch and computer</span></h2>
     </div>
     <div class="stack-row" data-stagger=".1">
       <div class="plat reveal"><div class="em">🤖</div><h3><span lang="tr">Android ve Galaxy Watch</span><span lang="en">Android and Galaxy Watch</span></h3>
-        <ul><li>Kotlin · Jetpack Compose</li><li><span lang="tr">Telefonu Mac'e taşır; Mac'i telefonda açar</span><span lang="en">Brings the phone to the Mac, and the Mac to the phone</span></li><li><span lang="tr">Wear OS saat kumandası</span><span lang="en">Wear OS watch remote</span></li><li><span lang="tr">Android 9 ve üstü · Wear OS 3 ve üstü</span><span lang="en">Android 9 or later · Wear OS 3 or later</span></li></ul>
+        <ul><li>Kotlin · Jetpack Compose</li><li><span lang="tr">Telefonu bilgisayara taşır; bilgisayarı telefonda açar</span><span lang="en">Brings the phone to the computer, and the computer to the phone</span></li><li><span lang="tr">Wear OS saat kumandası</span><span lang="en">Wear OS watch remote</span></li><li><span lang="tr">Android 9 ve üstü · Wear OS 3 ve üstü</span><span lang="en">Android 9 or later · Wear OS 3 or later</span></li></ul>
         <a class="btn" href="https://github.com/serkantkn/Synapse-Android"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span> <span class="arr">↗</span></a></div>
       <div class="plat reveal"><div class="em">💻</div><h3><span lang="tr">Mac uygulaması</span><span lang="en">Mac app</span></h3>
         <ul><li>Swift · SwiftUI · ScreenCaptureKit</li><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve menü çubuğu paneli</span><span lang="en">Window plus menu bar panel</span></li><li><span lang="tr">macOS 14 Sonoma ve üstü</span><span lang="en">macOS 14 Sonoma or later</span></li></ul>
         <a class="btn" href="https://github.com/serkantkn/Synapse-Mac"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span> <span class="arr">↗</span></a></div>
+      <div class="plat reveal"><div class="em">🪟</div><h3><span lang="tr">Windows uygulaması</span><span lang="en">Windows app</span></h3>
+        <ul><li>C# · .NET 9 · WinUI 3</li><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve görev çubuğu simgesi</span><span lang="en">Window plus taskbar icon</span></li><li><span lang="tr">Windows 11 · Windows 10 sürüm 2004 ve üstü</span><span lang="en">Windows 11 · Windows 10 version 2004 or later</span></li></ul>
+        <span class="btn off"><span lang="tr">Beta hazırlanıyor</span><span lang="en">Beta in the works</span></span></div>
       <div class="plat reveal"><div class="em">📱</div><h3><span lang="tr">iPhone, iPad ve Apple Watch</span><span lang="en">iPhone, iPad and Apple Watch</span></h3>
-        <ul><li>Swift · SwiftUI · Liquid Glass</li><li><span lang="tr">Mac'i kullanır; Android telefonun kişilerini, fotoğraflarını ve dosyalarını gösterir</span><span lang="en">Uses the Mac; shows the Android phone's contacts, photos and files</span></li><li><span lang="tr">Apple Watch kumandası</span><span lang="en">Apple Watch remote</span></li><li><span lang="tr">iOS 18 ve üstü · watchOS 11 ve üstü</span><span lang="en">iOS 18 or later · watchOS 11 or later</span></li></ul>
+        <ul><li>Swift · SwiftUI · Liquid Glass</li><li><span lang="tr">Mac'i ve Windows'u kullanır; Android telefonun kişilerini, fotoğraflarını ve dosyalarını gösterir</span><span lang="en">Uses the Mac or Windows PC; shows the Android phone's contacts, photos and files</span></li><li><span lang="tr">Apple Watch kumandası</span><span lang="en">Apple Watch remote</span></li><li><span lang="tr">iOS 18 ve üstü · watchOS 11 ve üstü</span><span lang="en">iOS 18 or later · watchOS 11 or later</span></li></ul>
         <span class="btn off"><span lang="tr">TestFlight'ta kapalı test</span><span lang="en">Private TestFlight test</span></span></div>
     </div>
   </div>
@@ -202,7 +230,7 @@
 </section>
 
 <script src="../../assets/site.js?v=7"></script>
-<script src="stage.js?v=1"></script>
+<script src="stage.js?v=2"></script>
 <script>
 (function () {
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;

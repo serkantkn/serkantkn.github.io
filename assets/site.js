@@ -23,7 +23,7 @@
   /* ---------- nav + footer ---------- */
   var PROJECTS = [
     { id: "pocketfarm", name: "PocketFarm", color: "var(--farm)", tr: "Çiftlik oyunu", en: "Farming game" },
-    { id: "synapse", name: "Synapse", color: "var(--syn)", tr: "Telefon ↔ Mac", en: "Phone ↔ Mac" },
+    { id: "synapse", name: "Synapse", color: "var(--syn)", tr: "Telefon ↔ bilgisayar", en: "Phone ↔ computer" },
     { id: "zeta", name: "Zeta", color: "var(--zeta)", tr: "Arayüz paketi", en: "Interface suite" },
     { id: "runehold", name: "Runehold", color: "var(--rune)", tr: "Aksiyon RPG", en: "Action RPG" }
   ];
