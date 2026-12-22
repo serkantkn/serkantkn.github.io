@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Runehold: izometrik fantastik aksiyon RPG · Android — Serkan Tiken</title>
-<meta name="description" content="Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateş ve buza karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta yakında.">
+<meta name="description" content="Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateşe, buza ve toprağa karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta çok yakında; erken kayıt açık.">
 <meta name="theme-color" content="#0d0b0a">
 <meta property="og:title" content="Runehold — Tapınakları uyandır, ordunu kur">
 <meta property="og:image" content="https://serkantkn.github.io/assets/img/runehold.jpg">
@@ -39,6 +39,30 @@
   .stage .a1 { left: -4%; bottom: 0; }
   .stage .a2 { right: -2%; bottom: 8px; }
   .stage .obel { position: absolute; z-index: 2; left: 34%; bottom: -6px; width: 92px; animation: float 6s ease-in-out infinite; background: radial-gradient(closest-side, rgba(111,211,255,.32), transparent); }
+
+  /* trailer */
+  .film { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #4a3522; background: #000; aspect-ratio: 16/9;
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 90px -20px rgba(255,138,61,.4); }
+  .film video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .film .playb { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.25), rgba(0,0,0,.6)); font: 600 16px/1.3 var(--sans); transition: background .3s; }
+  .film .playb i { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffe7a8, var(--gold) 45%, #c9721f); box-shadow: 0 12px 40px rgba(255,120,40,.5); transition: transform .4s var(--spring); }
+  .film .playb i::after { content: ""; border-left: 28px solid #1a1208; border-top: 17px solid transparent; border-bottom: 17px solid transparent; margin-left: 8px; }
+  .film .playb:hover i { transform: scale(1.1); }
+  .film .playb:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+  .film.playing .playb { display: none; }
+
+  /* beta call */
+  .beta { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 60px); border-radius: 32px; border: 1px solid #5a4024;
+    background: radial-gradient(90% 130% at 50% 0%, rgba(242,195,91,.2), transparent 60%), radial-gradient(60% 90% at 100% 100%, rgba(255,138,61,.16), transparent 70%), #14100c; }
+  .beta .head { text-align: center; max-width: 720px; margin: 0 auto; }
+  .beta .head p { color: var(--ink-2); }
+  .beta ol { list-style: none; counter-reset: b; margin: 34px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .beta li { counter-increment: b; padding: 22px; border-radius: 20px; background: rgba(0,0,0,.3); border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); }
+  .beta li::before { content: counter(b, upper-roman); display: block; font: 700 26px/1 "Cinzel", serif; color: var(--gold); margin-bottom: 12px; }
+  .beta li b { display: block; color: var(--ink); font: 700 18px/1.25 var(--display); margin-bottom: 6px; }
+  .beta .btns { justify-content: center; }
+  .beta .fine { text-align: center; font-size: 13.5px; color: var(--muted); max-width: 680px; margin: 22px auto 0; }
 
   /* rune ring */
   .runes { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -152,12 +176,6 @@
   .races button.sel { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 14%, var(--bg-2)); transform: translateY(-2px); }
   .race { display: none; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
   .race .rinfo { grid-column: 1 / -1; }
-  .chaps2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
-  .chaps2 div { padding: 18px 18px 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(170deg, color-mix(in srgb, var(--chc) 16%, transparent), transparent 70%), var(--bg-2); }
-  .chaps2 small { display: block; font: 700 11px/1 var(--display); letter-spacing: .14em; color: var(--chc); margin-bottom: 8px; }
-  .chaps2 h4 { margin: 0 0 6px; font: 700 17px/1.25 var(--display); }
-  .chaps2 p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
-  .chaps2 b { font-size: 12.5px; color: var(--muted); font-weight: 600; }
   .race.on { display: grid; animation: rin .6s var(--spring); }
   @keyframes rin { from { opacity: 0; transform: translateY(16px); } }
   .rinfo { padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent 70%), var(--bg-2); }
@@ -178,11 +196,11 @@
 
   /* chapters */
   .chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .chap { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2); min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; transition: transform .6s var(--spring); }
+  .chap { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2); min-height: 500px; background: #0f0c0c; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; transition: transform .6s var(--spring); }
   .chap:hover { transform: translateY(-8px); }
-  .chap > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s ease; }
+  .chap > img.bg { position: absolute; inset: 0; width: 100%; height: 74%; object-fit: cover; z-index: -2; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); transition: transform 1.2s ease; }
   .chap:hover > img.bg { transform: scale(1.07); }
-  .chap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,8,.1) 0%, rgba(10,8,8,.55) 40%, rgba(10,8,8,.96) 78%); }
+  .chap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,8,0) 30%, rgba(10,8,8,.6) 56%, rgba(10,8,8,.96) 78%); }
   .chap .in { padding: 26px; }
   .chap .no { font: 700 13px/1 "Cinzel", serif; letter-spacing: .14em; color: var(--chc); }
   .chap h3 { font: 700 28px/1.1 "Cinzel", serif; margin: 10px 0 10px; }
@@ -204,12 +222,12 @@
     .awake, .duel, .builder { grid-template-columns: 1fr; }
     .loop, .trees { grid-template-columns: repeat(2, 1fr); }
     .race.on { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .chapters { grid-template-columns: 1fr; } .chap { min-height: 440px; }
+    .chapters { grid-template-columns: 1fr 1fr; } .chap { min-height: 440px; }
     .tech { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
-    .loop, .trees, .tech { grid-template-columns: 1fr; }
-    .race.on { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .unit { padding: 12px; } .unit h4 { font-size: 15px; } .unit .pad { height: 130px; } .unit .pad .spr { --h: 118px !important; } .bar { grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 6px; font-size: 11px; }
+    .loop, .trees, .tech, .chapters, .beta ol { grid-template-columns: 1fr; } .film { border-radius: 16px; } .beta .runes { gap: 10px; } .beta .runes img { width: 52px; height: 52px; } .film .playb i { width: 68px; height: 68px; }
+    .race.on { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .unit { padding: 12px; } .unit h4 { font-size: 15px; } .unit .pad { height: 130px; } .unit .pad .spr { --h: 118px !important; } .bar { grid-template-columns: 46px minmax(0, 1fr) 24px; gap: 6px; font-size: 11px; }
     .slots { grid-template-columns: repeat(3, 1fr); }
     .attr { grid-template-columns: 1fr 92px; } .attr .pips { grid-column: 1 / -1; grid-row: 2; }
     .mult { grid-template-columns: 1fr; }
@@ -226,10 +244,10 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateş ve buza karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta yakında.">
+<meta property="og:description" content="Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateşe, buza ve toprağa karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta çok yakında; erken kayıt açık.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Serkan Tiken">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "Runehold", "description": "Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateş ve buza karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta yakında.", "url": "https://serkantkn.github.io/projeler/runehold/", "image": "https://serkantkn.github.io/assets/img/runehold.jpg", "operatingSystem": "Android", "applicationCategory": "GameApplication", "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}, "inLanguage": ["tr", "en"], "genre": "Action RPG", "gamePlatform": ["Android"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Serkan Tiken", "item": "https://serkantkn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Runehold", "item": "https://serkantkn.github.io/projeler/runehold/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "Runehold", "description": "Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateşe, buza ve toprağa karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta çok yakında; erken kayıt açık.", "url": "https://serkantkn.github.io/projeler/runehold/", "image": "https://serkantkn.github.io/assets/img/runehold.jpg", "operatingSystem": "Android", "applicationCategory": "GameApplication", "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}, "inLanguage": ["tr", "en"], "genre": "Action RPG", "gamePlatform": ["Android"]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Runehold - Fragman", "description": "Runehold oyun içi fragmanı (90 saniye).", "thumbnailUrl": "https://serkantkn.github.io/projeler/runehold/img/trailer_poster.jpg", "contentUrl": "https://serkantkn.github.io/projeler/runehold/media/runehold_trailer_720p.mp4", "uploadDate": "2026-12-22T00:00:00+03:00", "duration": "PT1M30S"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Serkan Tiken", "item": "https://serkantkn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Runehold", "item": "https://serkantkn.github.io/projeler/runehold/"}]}]</script>
 <!-- /seo -->
 </head>
 <body>
@@ -240,21 +258,22 @@
     <div class="phero-grid">
       <div>
         <div class="app-id reveal"><img src="../../assets/icons/runehold.png" alt="">
-          <span class="chip hot pulse"><span lang="tr">Kapalı beta yakında</span><span lang="en">Closed beta soon</span> · Android</span></div>
+          <span class="chip hot pulse"><span lang="tr">Beta çok yakında başlıyor</span><span lang="en">The beta starts very soon</span> · Android</span></div>
         <h1 class="h-xl title-rh reveal" style="--d:.2s">Runehold</h1>
         <p class="lede reveal" style="--d:.4s;font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--ink)"><span lang="tr">Tapınağı uyandır · Köyünü kur · Ordunu savaşa götür</span><span lang="en">Wake the temple · Build your village · Lead your army</span></p>
         <p class="lede reveal" style="--d:.5s"><span lang="tr">Android için izometrik bir fantastik aksiyon RPG; içinde hafif bir strateji oyunu saklı. Büyük haritalarda kahramanınla savaşarak ilerle, antik tapınakları koruyucularından kurtar, köy kur, asker yetiştir ve ateşe karşı buzla, buza karşı ateşle dövüş.</span><span lang="en">An isometric fantasy action RPG for Android with a light strategy game hidden inside. Fight your way across large maps with your hero, free ancient temples from their guardians, build a village, train soldiers, and fight fire with ice and ice with fire.</span></p>
         <div class="btns reveal" style="--d:.65s">
-          <a class="btn" href="#elementler" data-magnet>🔥 <span lang="tr">Büyü at, dene</span><span lang="en">Cast a spell</span></a>
-          <a class="btn ghost" href="#bolumler" data-magnet><span lang="tr">Bölümler</span><span lang="en">Chapters</span></a>
+          <a class="btn" href="#beta" data-magnet><span lang="tr">Betaya erken kaydol</span><span lang="en">Sign up early for the beta</span></a>
+          <a class="btn ghost" href="#fragman" data-magnet>▶ <span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a>
         </div>
       </div>
       <div class="stage reveal zoom" style="--d:.3s">
         <div class="tab"><div class="scr" id="slides">
           <img class="on" src="img/shots/06_battle.webp" alt="Runehold: battle">
-          <img src="img/shots/02_village.webp" alt="Runehold: village">
-          <img src="img/shots/04_elven_wilds.webp" alt="Runehold: Elven Wilds">
-          <img src="img/shots/05_ash_exile.webp" alt="Runehold: Ash Exile">
+          <img src="img/shots/09_dwarf_village.webp" alt="Runehold: dwarf village">
+          <img src="img/shots/04_elven_wilds.webp" alt="Runehold: The Elven Wilds">
+          <img src="img/shots/13_stone_kraken.webp" alt="Runehold: the Stone Kraken">
+          <img src="img/shots/02_village.webp" alt="Runehold: human village">
         </div></div>
         <img class="obel" src="img/art/rune_obelisk_awake.webp" alt="">
         <i class="actor a1 spr" data-s="hero" data-a="cast_se" style="--h:225px"></i>
@@ -267,7 +286,21 @@
 
 <div class="parade" data-pause aria-hidden="true" id="parade"><span class="lbl"><span lang="tr">Yolda karşılaşacakların</span><span lang="en">Who you'll meet on the road</span></span></div>
 
-<section class="section" id="nasil">
+<section class="section" id="fragman">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow reveal"><span lang="tr">Fragman</span><span lang="en">Trailer</span></p>
+      <h2 class="h-l split"><span lang="tr">Tapınaklar uyanıyor</span><span lang="en">The temples are waking</span></h2>
+      <p class="reveal"><span lang="tr">90 saniye, tamamı oyunun içinden. Seslendirme ve altyazılar İngilizce.</span><span lang="en">90 seconds, all of it in-game. Voiced and subtitled in English.</span></p>
+    </div>
+    <div class="film reveal zoom" id="film">
+      <video id="trailer" poster="img/trailer_poster.jpg" preload="none" playsinline src="media/runehold_trailer_720p.mp4"></video>
+      <button type="button" class="playb" id="playb"><i></i><span lang="tr">Fragmanı oynat</span><span lang="en">Play the trailer</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nasil" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Nasıl oynanır</span><span lang="en">How it plays</span></p>
@@ -361,7 +394,7 @@
         <p class="note"><span lang="tr">Ağır Zırh açılmadan plaka zırh giyilmez.</span><span lang="en">No plate armor until Heavy Armor is unlocked.</span></p></div>
       <div class="tree reveal" style="--tc:var(--ember)"><h3><img src="img/art/tome_fireball.webp" alt=""><span lang="tr">Büyü okulları</span><span lang="en">Schools of magic</span></h3>
         <ul><li><span lang="tr">Ak Büyüler: İyileştirme, Doğa</span><span lang="en">White Magic: Healing, Nature</span></li><li><span lang="tr">Element Büyüleri: Ateş, Buz, Toprak</span><span lang="en">Elemental Magic: Fire, Ice, Earth</span></li><li><span lang="tr">Kara Büyüler: Ölü Çağırma, Ölüm, Akıl</span><span lang="en">Black Magic: Necromancy, Death, Mind</span></li></ul>
-        <p class="note"><span lang="tr">Dokuz okul, her biri 5 kademe ve kademe başına +%10 büyü gücü. Toplam 28 büyü; 10 tanesi büyü çubuğuna dizilir.</span><span lang="en">Nine schools, 5 ranks each, +10% spell power per rank. 28 spells in all; 10 fit on the spell bar.</span></p></div>
+        <p class="note"><span lang="tr">Sekiz okul, her biri 5 kademe ve kademe başına +%10 büyü gücü. Toplam 28 büyü; 10 tanesi büyü çubuğuna dizilir.</span><span lang="en">Eight schools, 5 ranks each, +10% spell power per rank. 28 spells in all; 10 fit on the spell bar.</span></p></div>
       <div class="tree reveal" style="--tc:var(--frost)"><h3><img src="img/art/tome_frost_ring.webp" alt=""><span lang="tr">İlk büyüler</span><span lang="en">First spells</span></h3>
         <ul><li><span lang="tr">Ateş Oku</span><span lang="en">Fire Bolt</span><span class="r" data-need="1"></span></li><li><span lang="tr">Ateş Topu</span><span lang="en">Fireball</span><span class="r" data-need="2"></span></li><li><span lang="tr">Buz Kıymığı</span><span lang="en">Ice Shard</span><span class="r" data-need="1"></span></li><li><span lang="tr">Ayaz Halkası</span><span lang="en">Frost Ring</span><span class="r" data-need="2"></span></li></ul>
         <p class="note"><span lang="tr">Kara büyüyle ölüleri kaldırır, düşmanı korkutur ya da kendi safına çevirirsin. Açtığın kademe, tüccarda alabileceğin büyüyü belirler.</span><span lang="en">Black magic raises the dead, terrifies foes or turns them to your side. The ranks you unlock decide which spells merchants will sell you.</span></p></div>
@@ -398,47 +431,100 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Bölümler</span><span lang="en">Chapters</span></p>
-      <h2 class="h-l split"><span lang="tr">Sekiz harita, her biri ayrı bir oyun</span><span lang="en">Eight maps, each a different game</span></h2>
+      <h2 class="h-l split"><span lang="tr">Dokuz harita, her biri ayrı bir oyun</span><span lang="en">Nine maps, each a different game</span></h2>
       <p class="reveal"><span lang="tr">Ordu, işçiler ve köy bir sonraki haritaya taşınmaz; her bölümde sıfırdan kurulur. Her bölümün sonundaki sandıkta bir sonraki ırkın rün taşı seni bekler. Haritalarda gizli hazine sandıkları da var; düşman köylerinin sandıkları köy temizlenince açılır.</span><span lang="en">Your army, workers and village don't carry over; each chapter you build again from scratch. A chest at the end of each chapter holds the next race's rune stone. Maps also hide treasure caches; an enemy village's chests open once the village is cleared.</span></p>
     </div>
-    <div class="chapters" data-stagger=".1">
+    <div class="chapters" data-stagger=".06">
       <article class="chap reveal" style="--chc:var(--ember)">
-        <img class="bg" src="img/01_human_village.jpg" alt="" loading="lazy">
+        <img class="bg" src="img/chapters/ch1.webp" alt="" loading="lazy">
         <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
         <div class="in">
           <div class="no"><span lang="tr">BÖLÜM I</span><span lang="en">CHAPTER I</span></div>
           <h3><span lang="tr">Yanan Vadi</span><span lang="en">The Burning Valley</span></h3>
           <p><span lang="tr">Bir insan köyünü ateş yaratıklarına ve orklara karşı savun. Surdaki kapıyı aç, kuşatılmış köyü kurtar, kaleyi yık.</span><span lang="en">Defend a human village against fire creatures and orcs. Open the gate in the wall, free the besieged town, tear down the fortress.</span></p>
-          <div class="boss"><i class="spr" data-s="imp_chieftain" data-a="idle_sw" style="--h:96px"></i><div><small>Boss</small><b><span lang="tr">İblis Reisi · Ork Savaş Beyi</span><span lang="en">Imp Chieftain · Orc Warlord</span></b></div></div>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">İblis Reisi · Ork Savaş Beyi</span><span lang="en">Imp Chieftain · Orc Warlord</span></b></div></div>
         </div>
       </article>
       <article class="chap reveal" style="--chc:var(--frost)">
-        <img class="bg" src="img/03_elven_wilds.jpg" alt="" loading="lazy">
+        <img class="bg" src="img/chapters/ch2.webp" alt="" loading="lazy">
         <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
         <div class="in">
           <div class="no"><span lang="tr">BÖLÜM II</span><span lang="en">CHAPTER II</span></div>
           <h3><span lang="tr">Elf Diyarı</span><span lang="en">The Elven Wilds</span></h3>
           <p><span lang="tr">Donmuş bir orman. Bu kez orkları yönetiyorsun: asi elflere, ayaz kurtlarına ve buz golemlerine karşı.</span><span lang="en">A frozen forest. This time you lead orcs, against rebel elves, frost wolves and ice golems.</span></p>
-          <div class="boss"><i class="spr" data-s="ice_golem" data-a="idle_sw" style="--h:96px"></i><div><small>Boss</small><b><span lang="tr">Gaspçı Vaelis</span><span lang="en">Vaelis the Usurper</span></b></div></div>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Gaspçı Vaelis</span><span lang="en">Vaelis the Usurper</span></b></div></div>
         </div>
       </article>
       <article class="chap reveal" style="--chc:var(--gold)">
-        <img class="bg" src="img/04_ash_exile.jpg" alt="" loading="lazy">
-        <span class="el">🔥 <span lang="tr">Ateş · saf RPG</span><span lang="en">Fire · pure RPG</span></span>
+        <img class="bg" src="img/chapters/ch3.webp" alt="" loading="lazy">
+        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span><span lang="tr"> · saf RPG</span><span lang="en"> · pure RPG</span></span>
         <div class="in">
           <div class="no"><span lang="tr">BÖLÜM III</span><span lang="en">CHAPTER III</span></div>
           <h3><span lang="tr">Kül Sürgünü</span><span lang="en">The Ash Exile</span></h3>
-          <p><span lang="tr">Köy yok, ordu yok. Kül kanyonlarından oluşan bir labirentte yalnızsın; kontrol noktası, dokununca canını ve manayı dolduran rün dikilitaşları.</span><span lang="en">No village, no army. You're alone in a maze of ash canyons; your checkpoints are rune obelisks that refill health and mana when touched.</span></p>
-          <div class="boss"><i class="spr" data-s="demon_prince" data-a="idle_sw" style="--h:96px"></i><div><small>Boss</small><b><span lang="tr">Skarra · Morvane · Gorrak · Köz Prensi Azhrael</span><span lang="en">Skarra · Morvane · Gorrak · Azhrael, the Ember Prince</span></b></div></div>
+          <p><span lang="tr">Köy yok, ordu yok. Kül kanyonlarından oluşan bir labirentte yalnızsın; kontrol noktan, canını ve mananı dolduran rün dikilitaşları.</span><span lang="en">No village, no army. You're alone in a maze of ash canyons; your checkpoints are rune obelisks that refill health and mana.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Skarra · Morvane · Gorrak · Köz Prensi Azhrael</span><span lang="en">Skarra · Morvane · Gorrak · Azhrael, the Ember Prince</span></b></div></div>
         </div>
       </article>
-    </div>
-    <div class="chaps2" data-stagger=".06">
-      <div class="reveal" style="--chc:var(--ember)"><small>🔥 <span lang="tr">BÖLÜM IV · Ateş</span><span lang="en">CHAPTER IV · Fire</span></small><h4><span lang="tr">Bölünmüş Klan</span><span lang="en">The Sundered Clan</span></h4><p><span lang="tr">Elf köyünü kur, bataklık orklarına ve cehennem tazılarına karşı dur.</span><span lang="en">Build an elf village and hold out against mire orcs and hellhounds.</span></p><b>Boss: <span lang="tr">Kanlıdiş Gorza</span><span lang="en">Gorza Bloodtusk</span></b></div>
-      <div class="reveal" style="--chc:var(--frost)"><small>❄️ <span lang="tr">BÖLÜM V · Buz</span><span lang="en">CHAPTER V · Ice</span></small><h4><span lang="tr">Donmuş Ocak</span><span lang="en">The Frozen Forge</span></h4><p><span lang="tr">Cücelerle donmuş kuzeye yürü; zirvelerde taş golemler bekliyor.</span><span lang="en">Lead dwarves into the frozen north, with stone golems waiting on the peaks.</span></p><b>Boss: <span lang="tr">Donmuş Titan Hrimvald</span><span lang="en">Hrimvald the Frozen Titan</span></b></div>
-      <div class="reveal" style="--chc:var(--ember)"><small>🔥 <span lang="tr">BÖLÜM VI · Ateş</span><span lang="en">CHAPTER VI · Fire</span></small><h4><span lang="tr">Kül Suru</span><span lang="en">The Ashen Wall</span></h4><p><span lang="tr">İnsan ordusuyla Kül Lejyonu'nun surunu aş.</span><span lang="en">Break the Ashen Legion's wall with a human army.</span></p><b>Boss: <span lang="tr">Kül Mareşali Vorrak</span><span lang="en">Vorrak, Ash-Marshal</span></b></div>
-      <div class="reveal" style="--chc:var(--frost)"><small>❄️ <span lang="tr">BÖLÜM VII · Buz</span><span lang="en">CHAPTER VII · Ice</span></small><h4><span lang="tr">Kar Yutan Yol</span><span lang="en">The Snowbound Road</span></h4><p><span lang="tr">Orklarla Solgun Lejyon'a karşı; ölenler yakılmazsa yeniden kalkar.</span><span lang="en">Orcs against the Pale Legion, where the dead rise again unless burned.</span></p><b>Boss: <span lang="tr">Kırağı Lich'i Veyl</span><span lang="en">Veyl, the Rime Lich</span></b></div>
-      <div class="reveal" style="--chc:#d4a35a"><small>🪨 <span lang="tr">BÖLÜM VIII · Toprak</span><span lang="en">CHAPTER VIII · Earth</span></small><h4><span lang="tr">Kum Mezarı</span><span lang="en">The Sand Tomb</span></h4><p><span lang="tr">Çölde cücelerle gömülü kapı mekanizmasını kazıp çıkar.</span><span lang="en">Dig out a buried gate mechanism in the desert with your dwarves.</span></p><b>Boss: <span lang="tr">Kum Kralı Ozrak</span><span lang="en">Ozrak, the Sand King</span></b></div>
+      <article class="chap reveal" style="--chc:var(--ember)">
+        <img class="bg" src="img/chapters/ch4.webp" alt="" loading="lazy">
+        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM IV</span><span lang="en">CHAPTER IV</span></div>
+          <h3><span lang="tr">Bölünmüş Klan</span><span lang="en">The Sundered Clan</span></h3>
+          <p><span lang="tr">Elf köyünü kur, bataklık orklarına ve cehennem tazılarına karşı dur.</span><span lang="en">Build an elf village and hold out against mire orcs and hellhounds.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kanlıdiş Gorza</span><span lang="en">Gorza Bloodtusk</span></b></div></div>
+        </div>
+      </article>
+      <article class="chap reveal" style="--chc:var(--frost)">
+        <img class="bg" src="img/chapters/ch5.webp" alt="" loading="lazy">
+        <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM V</span><span lang="en">CHAPTER V</span></div>
+          <h3><span lang="tr">Donmuş Ocak</span><span lang="en">The Frozen Forge</span></h3>
+          <p><span lang="tr">Cücelerle donmuş kuzeye yürü; zirvelerde taş golemler bekliyor.</span><span lang="en">Lead dwarves into the frozen north, with stone golems waiting on the peaks.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Donmuş Titan Hrimvald</span><span lang="en">Hrimvald the Frozen Titan</span></b></div></div>
+        </div>
+      </article>
+      <article class="chap reveal" style="--chc:var(--ember)">
+        <img class="bg" src="img/chapters/ch6.webp" alt="" loading="lazy">
+        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM VI</span><span lang="en">CHAPTER VI</span></div>
+          <h3><span lang="tr">Kül Suru</span><span lang="en">The Ashen Wall</span></h3>
+          <p><span lang="tr">İnsan ordusuyla Kül Lejyonu'nun surunu aş.</span><span lang="en">Break the Ashen Legion's wall with a human army.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kül Mareşali Vorrak</span><span lang="en">Vorrak, Ash-Marshal</span></b></div></div>
+        </div>
+      </article>
+      <article class="chap reveal" style="--chc:var(--frost)">
+        <img class="bg" src="img/chapters/ch7.webp" alt="" loading="lazy">
+        <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM VII</span><span lang="en">CHAPTER VII</span></div>
+          <h3><span lang="tr">Kar Yutan Yol</span><span lang="en">The Snowbound Road</span></h3>
+          <p><span lang="tr">Orklarla Solgun Lejyon'a karşı; ölenler yakılmazsa yeniden kalkar.</span><span lang="en">Orcs against the Pale Legion, where the dead rise again unless burned.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kırağı Lich'i Veyl</span><span lang="en">Veyl, the Rime Lich</span></b></div></div>
+        </div>
+      </article>
+      <article class="chap reveal" style="--chc:#d4a35a">
+        <img class="bg" src="img/chapters/ch8.webp" alt="" loading="lazy">
+        <span class="el">🪨 <span lang="tr">Toprak</span><span lang="en">Earth</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM VIII</span><span lang="en">CHAPTER VIII</span></div>
+          <h3><span lang="tr">Kum Mezarı</span><span lang="en">The Sand Tomb</span></h3>
+          <p><span lang="tr">Çölde cücelerle gömülü kapı mekanizmasını kazıp çıkar.</span><span lang="en">Dig out a buried gate mechanism in the desert with your dwarves.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kum Kralı Ozrak</span><span lang="en">Ozrak, the Sand King</span></b></div></div>
+        </div>
+      </article>
+      <article class="chap reveal" style="--chc:#d4a35a">
+        <img class="bg" src="img/chapters/ch9.webp" alt="" loading="lazy">
+        <span class="el">🪨 <span lang="tr">Toprak</span><span lang="en">Earth</span><span lang="tr"> · saf RPG</span><span lang="en"> · pure RPG</span></span>
+        <div class="in">
+          <div class="no"><span lang="tr">BÖLÜM IX</span><span lang="en">CHAPTER IX</span></div>
+          <h3><span lang="tr">Batık Tapınak</span><span lang="en">The Sunken Temple</span></h3>
+          <p><span lang="tr">Ordusuz, yanında yalnızca buz büyücüsü Ilyra. Savak çarklarıyla suyu yükselt ya da alçalt, rün sütunlarının sırasını çöz, tapınağın dibine in.</span><span lang="en">No army, only the ice mage Ilyra at your side. Raise and lower the water with sluice wheels, solve the order of the rune pillars and descend to the bottom of the temple.</span></p>
+          <div class="boss"><div><small>Boss</small><b><span lang="tr">Taş Kraken</span><span lang="en">The Stone Kraken</span></b></div></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -448,15 +534,21 @@
     <div class="section-head">
       <p class="eyebrow reveal"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></p>
       <h2 class="h-l split"><span lang="tr">Oyundan kareler</span><span lang="en">From the game</span></h2>
-      <p class="reveal"><span lang="tr">Geliştirme sürümünden, İngilizce arayüzle. Oyun Türkçe de oynanır; arayüz beta öncesinde değişebilir.</span><span lang="en">From a development build, in English. The game is in Turkish too; the interface may still change before the beta.</span></p>
+      <p class="reveal"><span lang="tr">Güncel geliştirme sürümünden, Türkçe arayüzle. Oyun İngilizce de oynanır; beta öncesinde ayrıntılar değişebilir.</span><span lang="en">From the current development build, shown in Turkish. The game is in English too; details may still change before the beta.</span></p>
     </div>
     <div class="gallery land reveal">
-      <figure><img src="img/shots/06_battle.webp" alt="" loading="lazy"><figcaption><span lang="tr">Savaşta Ayaz Halkası, tam ordu</span><span lang="en">Frost Ring mid-battle, with a full army</span></figcaption></figure>
-      <figure><img src="img/shots/02_village.webp" alt="" loading="lazy"><figcaption><span lang="tr">İnsan köyü ve tapınak</span><span lang="en">A human village and its temple</span></figcaption></figure>
-      <figure><img src="img/shots/03_burning_valley.webp" alt="" loading="lazy"><figcaption><span lang="tr">Yanan Vadi'de rün geçidi</span><span lang="en">The rune gate in the Burning Valley</span></figcaption></figure>
-      <figure><img src="img/shots/04_elven_wilds.webp" alt="" loading="lazy"><figcaption><span lang="tr">Karda ayaz dikilitaşı ve elf çadırları</span><span lang="en">A frost obelisk and elf tents in the snow</span></figcaption></figure>
-      <figure><img src="img/shots/05_ash_exile.webp" alt="" loading="lazy"><figcaption><span lang="tr">Kül Sürgünü, tarikat sunağı</span><span lang="en">Ash Exile, the cult altar</span></figcaption></figure>
-      <figure><img src="img/shots/01_character_creation.webp" alt="" loading="lazy"><figcaption><span lang="tr">Kahramanını yarat</span><span lang="en">Create your hero</span></figcaption></figure>
+      <figure><img src="img/shots/06_battle.webp" alt="A field battle and a Meteor at the Ashen Wall" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kül Suru'nda meydan savaşı ve Meteor</span><span lang="en">A field battle and a Meteor at the Ashen Wall</span></figcaption></figure>
+      <figure><img src="img/shots/02_village.webp" alt="A human village and its temple" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İnsan köyü ve tapınak</span><span lang="en">A human village and its temple</span></figcaption></figure>
+      <figure><img src="img/shots/10_frozen_forge.webp" alt="Frost Ring in front of the dwarf village" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Cüce köyünün önünde Ayaz Halkası</span><span lang="en">Frost Ring in front of the dwarf village</span></figcaption></figure>
+      <figure><img src="img/shots/13_stone_kraken.webp" alt="The Stone Kraken in its drained pool" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Suyu çekilmiş havuzda Taş Kraken</span><span lang="en">The Stone Kraken in its drained pool</span></figcaption></figure>
+      <figure><img src="img/shots/07_orc_village.webp" alt="An orc village in the snow" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Karda ork köyü</span><span lang="en">An orc village in the snow</span></figcaption></figure>
+      <figure><img src="img/shots/05_ash_exile.webp" alt="Azhrael, the Ember Prince" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Köz Prensi Azhrael</span><span lang="en">Azhrael, the Ember Prince</span></figcaption></figure>
+      <figure><img src="img/shots/08_elf_village.webp" alt="An elf village among the trees" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Ağaçlarla iç içe elf köyü</span><span lang="en">An elf village among the trees</span></figcaption></figure>
+      <figure><img src="img/shots/11_divine_shield.webp" alt="Divine Shield covering the soldiers" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İlahi Kalkan askerleri koruyor</span><span lang="en">Divine Shield covering the soldiers</span></figcaption></figure>
+      <figure><img src="img/shots/12_sand_tomb.webp" alt="Defending the village in the Sand Tomb" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kum Mezarı'nda köy savunması</span><span lang="en">Defending the village in the Sand Tomb</span></figcaption></figure>
+      <figure><img src="img/shots/04_elven_wilds.webp" alt="The rune gate in the Elven Wilds" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Elf Diyarı'nda rün geçidi</span><span lang="en">The rune gate in the Elven Wilds</span></figcaption></figure>
+      <figure><img src="img/shots/03_burning_valley.webp" alt="Ice and fire in the Burning Valley" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Yanan Vadi'de buz ve ateş</span><span lang="en">Ice and fire in the Burning Valley</span></figcaption></figure>
+      <figure><img src="img/shots/01_character_creation.webp" alt="Create your hero" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kahramanını yarat</span><span lang="en">Create your hero</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -478,18 +570,24 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section" id="beta" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">İndir</span><span lang="en">Download</span></p>
-      <h2 class="h-l split"><span lang="tr">Rünler hazırlanıyor</span><span lang="en">The runes are being carved</span></h2>
-      <p class="reveal"><span lang="tr">Kapalı beta çok yakında başlıyor. Beta sürümleri imzalı APK olarak yayınlanacak.</span><span lang="en">A closed beta starts very soon. Beta builds will ship as signed APKs.</span></p>
-    </div>
-    <div class="runes reveal" style="margin-bottom:34px" aria-hidden="true">
-      <img src="img/art/rune_human.webp" alt=""><img src="img/art/rune_orc.webp" alt=""><img src="img/art/rune_elf.webp" alt=""><img src="img/art/rune_dwarf.webp" alt="">
-    </div>
-    <div class="dls" data-stagger=".1" style="grid-template-columns:1fr;max-width:420px;margin:0 auto">
-      <div class="dl reveal"><div class="pf">🤖</div><h3>Android</h3><p><span lang="tr">Telefon ve tablet · yatay ekran</span><span lang="en">Phone and tablet · landscape</span></p><span class="btn off"><span lang="tr">Kapalı beta yakında</span><span lang="en">Closed beta soon</span></span></div>
+    <div class="beta reveal zoom">
+      <div class="runes" style="margin-bottom:26px" aria-hidden="true">
+        <img src="img/art/rune_human.webp" alt=""><img src="img/art/rune_orc.webp" alt=""><img src="img/art/rune_elf.webp" alt=""><img src="img/art/rune_dwarf.webp" alt="">
+      </div>
+      <div class="head">
+        <p class="eyebrow"><span lang="tr">Kapalı beta · Android</span><span lang="en">Closed beta · Android</span></p>
+        <h2 class="h-l"><span lang="tr">Beta çok yakında başlıyor</span><span lang="en">The beta starts very soon</span></h2>
+        <p><span lang="tr">Runehold'u herkesten önce oynamak ve son hâlini birlikte vermek ister misin? Erken kayıt açık: Runehold Beta grubuna katıl, beta başladığında test eden listesinde yerin hazır olsun.</span><span lang="en">Want to play Runehold before everyone else and help shape it? Early sign-up is open: join the Runehold Beta group and your place on the testers' list is ready when the beta starts.</span></p>
+      </div>
+      <ol>
+        <li><b><span lang="tr">Gruba katıl</span><span lang="en">Join the group</span></b><span lang="tr">Google Gruplar'da "Gruba katıl"a bas. Android cihazında, Play Store'da kullandığın Google hesabıyla katıl.</span><span lang="en">Press "Join group" on Google Groups. Use the Google account you use on the Play Store of your Android device.</span></li>
+        <li><b><span lang="tr">Haberi bekle</span><span lang="en">Wait for the news</span></b><span lang="tr">Beta açılınca kurulum bağlantısı grupta ve bu sayfada duyurulur.</span><span lang="en">When the beta opens, the install link is announced in the group and on this page.</span></li>
+        <li><b><span lang="tr">Kur, oyna, anlat</span><span lang="en">Install, play, tell</span></b><span lang="tr">Dokuz bölümü oyna, takıldığın ya da sevdiğin yerleri bildir.</span><span lang="en">Play the nine chapters and report what trips you up and what you love.</span></li>
+      </ol>
+      <div class="btns"><a class="btn" href="https://groups.google.com/g/runehold-beta" target="_blank" rel="noopener" data-magnet><span><span lang="tr">Runehold Beta grubuna katıl</span><span lang="en">Join the Runehold Beta group</span></span> <span class="arr">→</span></a></div>
+      <p class="fine"><span lang="tr">Ücretsiz. Üye listesini ve e-posta adreslerini yalnızca ben görürüm; gruptan istediğin zaman ayrılabilirsin. İş ve okul hesapları bazen Google Gruplar'a katılamaz, kişisel hesabını kullan.</span><span lang="en">Free. Only I can see the member list and email addresses; you can leave the group whenever you like. Work and school accounts sometimes cannot join Google Groups, so use a personal one.</span></p>
     </div>
   </div>
 </section>
@@ -527,8 +625,10 @@
   /* ---- sprite strips ---- */
   function paint(el) {
     var d = SP && SP[el.dataset.s] && SP[el.dataset.s][el.dataset.a]; if (!d) return;
-    var h = parseFloat(getComputedStyle(el).height) || 100, w = h * d.w / d.h;
-    el.style.width = w + "px";
+    // --h sizes the standing body (about 80 % of it), so a wide swing does not shrink the figure
+    var k = (parseFloat(getComputedStyle(el).getPropertyValue("--h")) || 100) * .8 / d.b, w = Math.round(d.w * k);
+    el.style.width = w + "px"; el.style.height = d.h * k + "px"; el.style.marginBottom = -Math.max(0, d.f) * k + "px";
+    if (el.closest(".pad, .pic")) el.style.marginRight = (2 * d.c - d.w) * k + "px"; // centre the feet, not the shadow
     el.style.backgroundImage = "url(img/sprites/" + d.file + ")";
     el.style.setProperty("--x", (-w * d.n) + "px");
     var once = el.dataset.once;
@@ -543,6 +643,10 @@
 
   fetch("img/sprites/sprites.json").then(function (r) { return r.json(); }).then(function (j) {
     SP = j; document.querySelectorAll(".spr").forEach(paint); buildParade(); buildRaces(); duel(); });
+
+  /* ---- trailer: the video file loads only on play ---- */
+  var film = document.getElementById("film"), tv = document.getElementById("trailer");
+  document.getElementById("playb").addEventListener("click", function () { film.classList.add("playing"); tv.controls = true; tv.play(); tv.focus(); });
 
   /* ---- slideshow ---- */
   var slides = document.querySelectorAll("#slides img"), si = 0;
@@ -573,11 +677,11 @@
   /* ---- enemy parade ---- */
   function buildParade() {
     var pr = document.getElementById("parade");
-    var list = [["fire_imp", 74], ["frost_wolf", 56], ["orc_warrior", 120], ["hellhound", 62], ["ice_golem", 110], ["cinder_cultist", 96], ["fire_salamander", 42], ["rebel_mage", 96], ["ash_ghoul", 74], ["brute_warlord", 130], ["elf_raider", 70], ["demon_prince", 140]];
+    var list = [["fire_imp", 74], ["frost_wolf", 56], ["orc_warrior", 120], ["hellhound", 62], ["ice_golem", 110], ["cinder_cultist", 96], ["fire_salamander", 42], ["rebel_mage", 96], ["ash_ghoul", 74], ["brute_warlord", 130], ["elf_raider", 104], ["drowned_dwarf", 84], ["demon_prince", 140]];
     var dur = 34; list.forEach(function (e) { e[1] = Math.round(e[1] * 1.45); });
     list.forEach(function (e, k) {
       var w = document.createElement("i"); w.dataset.s = e[0]; w.dataset.a = "walk_sw";
-      w.style.setProperty("--h", e[1] + "px"); w.style.height = e[1] + "px";
+      w.style.setProperty("--h", e[1] + "px");
       var wrap = document.createElement("div"); wrap.className = "w"; wrap.style.setProperty("--t", dur + "s"); wrap.style.setProperty("--dl", (-dur * k / list.length) + "s");
       w.className = "spr"; wrap.appendChild(w); pr.appendChild(wrap); paint(w);
     });
@@ -633,7 +737,7 @@
     document.querySelectorAll("#spells button").forEach(function (b) { b.classList.toggle("sel", SPELLS[b.dataset.k] === cur.s); });
     document.querySelectorAll("#foes button").forEach(function (b) { b.classList.toggle("sel", FOES[b.dataset.k] === cur.f); });
     document.getElementById("spells").classList.toggle("ice", cur.s.el === "ice");
-    var foe = document.getElementById("foe"); foe.style.height = cur.f.h + "px"; setSprite(foe, cur.f.id, "idle_sw");
+    var foe = document.getElementById("foe"); foe.style.setProperty("--h", cur.f.h + "px"); setSprite(foe, cur.f.id, "idle_sw");
     var m = mult(), d = cur.s.dmg * m;
     document.getElementById("calc").innerHTML = '<span style="color:' + (m > 1 ? "var(--gold)" : "var(--muted)") + '">' + fmt(d) + "</span>" +
       "<small>" + (tr() ? "taban hasar " : "base damage ") + cur.s.dmg + " × " + fmt(m) + " · " + cur.s.mana + " mana · " +
