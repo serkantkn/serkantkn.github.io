@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="tr" data-lang="tr" data-root="../../" data-page="zeta">
+<html lang="tr" class="k-zeta" data-lang="tr" data-root="../../" data-page="zeta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Zeta: Geliştiriciler. Serkan Tiken.">
 <title>Zeta · Geliştiriciler — Serkan Tiken</title>
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#004FEC">
 <link rel="icon" href="../../assets/icons/zeta.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="../../assets/doc.css?v=8">
+<link rel="preload" href="../../assets/doc.js?v=8" as="script">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/zeta/developers.html">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/zeta/developers.html">
@@ -25,26 +27,30 @@
 <meta name="author" content="Serkan Tiken">
 <!-- /seo -->
 </head>
-<body style="--c: var(--zeta)">
-<main class="doc">
-  <div class="aurora" aria-hidden="true" style="--a1:var(--zeta);--a2:var(--zeta);--a3:#1a1d29;--a4:var(--zeta)"><b></b><b></b><b></b></div>
-  <div class="wrap">
-    <a class="back reveal" href="index.html">← Zeta</a>
-    <div class="app-id reveal"><img src="../../assets/icons/zeta.png" alt=""><span class="chip"><span lang="tr">Geliştiriciler</span><span lang="en">Developers</span></span></div>
-    <h1 class="h-l split"><span lang="tr">ZetaHubKit</span><span lang="en">ZetaHubKit</span></h1>
-    <p class="doc-meta reveal"><span lang="tr"></span><span lang="en"></span></p>
-    <article class="doc-body" lang="tr">
+<body>
+<main class="doc dev">
+<div class="wrap">
+  <a class="back" href="index.html"><img src="../../assets/icons/zeta.png" alt="" width="44" height="44"><span>Zeta</span></a>
+  <h1 class="doc-t">ZetaHubKit</h1>
+  <p class="doc-meta"><span lang="tr">Geliştiriciler</span><span lang="en">Developers</span></p>
+<div class="sheet">
 
+<article class="doc-body" lang="tr">
 <h1>ZetaHubKit</h1>
+
+<div class="intro">
 <p class="lead">Zeta için hub yaz. Uygulaman hub'ı tarif eder, Zeta onu çizer.</p>
 
 <div class="shots">
-  <figure><img src="img/hubkit-aura.jpg" alt="Aura'da açık bir hub: büyük başlık, iki sayfa, satırlar"><figcaption>Aura'da: listedeki ad uçup başlık olur</figcaption></figure>
-  <figure><img src="img/hubkit-alt-sayfa.jpg" alt="Hub'ın üstünde açılan bir alt sayfa"><figcaption>bir satıra dokununca açılan alt sayfa</figcaption></figure>
-  <figure><img src="img/hubkit-gunluk.jpg" alt="Geliştirici modunda hub günlüğü"><figcaption>geliştirici modunda hub günlüğü</figcaption></figure>
+  <figure><img src="img/hubkit-aura.jpg" alt="Aura'da açık bir hub: büyük başlık, iki sayfa, satırlar" width="540" height="1200" data-zoom><figcaption>Aura'da: listedeki ad uçup başlık olur</figcaption></figure>
+  <figure><img src="img/hubkit-alt-sayfa.jpg" alt="Hub'ın üstünde açılan bir alt sayfa" width="540" height="1200" data-zoom><figcaption>bir satıra dokununca açılan alt sayfa</figcaption></figure>
+  <figure><img src="img/hubkit-gunluk.jpg" alt="Geliştirici modunda hub günlüğü" width="540" height="1200" data-zoom><figcaption>geliştirici modunda hub günlüğü</figcaption></figure>
+</div>
 </div>
 
-<h2>Kısaca</h2>
+<section id="tr-1">
+<div class="hd"><h2>Kısaca</h2></div>
+<div class="c">
 <p>Zeta bir başlatıcıdan çok bir arayüz paketi; ZetaHubKit onu başkalarının da hub ekleyebildiği bir
 platform yapıyor. Hub'ın normal bir Android uygulamasında yaşar. O uygulama Zeta'ya ekranı değil
 <strong>tarifini</strong> verir: sayfaları, listeleri, düğmeleri, alt çubuğu, canlı karosu. Zeta bu tarifi
@@ -55,13 +61,17 @@ kendi parçalarıyla çizer:</p>
   <li>Aura'da listeden uçan büyük başlık,</li>
   <li>Mozaik'te bir karo.</li>
 </ul>
-<div class="wide"><img src="img/hubkit-tablet.jpg" alt="Tablette bir dış hub: başlıklar solda, sayfa yanında, alt sayfa bölmede"></div>
+<div class="wide"><img src="img/hubkit-tablet.jpg" alt="Tablette bir dış hub: başlıklar solda, sayfa yanında, alt sayfa bölmede" width="960" height="600" loading="lazy" data-zoom></div>
 <p>Böylece hub, Zeta'nın kendi hub'larından ayırt edilmez, ve sen dört ayrı düzen yazmazsın. Dokunuşlar senin
 uygulamana geri gelir; kodun her zaman kendi uygulamanda, kendi izinleriyle çalışır.</p>
 <p>ZetaHubKit Apache 2.0 lisanslıdır; ücretsiz ya da ücretli, açık ya da kapalı kaynak hub yazabilirsin. Dış
 hub'lar Zeta'nın ücretsiz sürümünde de çalışır.</p>
+</div>
+</section>
 
-<h2>1. Projeye ekle</h2>
+<section id="tr-2">
+<div class="hd"><h2><span class="n">1. </span>Projeye ekle</h2></div>
+<div class="c">
 <pre><code>dependencies {
     implementation("io.github.serkantkn:zetahubkit:0.1.0")
 }</code></pre>
@@ -69,8 +79,12 @@ hub'lar Zeta'nın ücretsiz sürümünde de çalışır.</p>
 <a href="https://github.com/serkantkn/Zeta">depoyu</a> klonlayıp
 <code>./gradlew :hubkit:publishToMavenLocal</code> çalıştır ve projene <code>mavenLocal()</code> ekle.
 En az Android 9 (API 28) gerekir; Kotlin 2.0 ve üstüyle çalışır.</p>
+</div>
+</section>
 
-<h2>2. Manifeste servisi ekle</h2>
+<section id="tr-3">
+<div class="hd"><h2><span class="n">2. </span>Manifeste servisi ekle</h2></div>
+<div class="c">
 <pre><code>&lt;service
     android:name=".TodoHub"
     android:exported="true"
@@ -86,8 +100,12 @@ En az Android 9 (API 28) gerekir; Kotlin 2.0 ve üstüyle çalışır.</p>
   <li><code>android:icon</code> tek renkli tek bir şekil olsun; karonun mürekkebiyle boyanır. Vermezsen adın ilk harfi kullanılır.</li>
   <li>Uygulamanın başka bir ekranı olması gerekmez.</li>
 </ul>
+</div>
+</section>
 
-<h2>3. Hub'ı tarif et</h2>
+<section id="tr-4">
+<div class="hd"><h2><span class="n">3. </span>Hub'ı tarif et</h2></div>
+<div class="c">
 <pre><code>class TodoHub : ZetaHubService() {
 
     private var tasks by mutableHubStateOf(listOf(Task(1, "süt al")))   // değişince hub yeniden tarif edilir
@@ -122,8 +140,12 @@ En az Android 9 (API 28) gerekir; Kotlin 2.0 ve üstüyle çalışır.</p>
 <p><code>hub()</code> her olaydan sonra, <code>mutableHubStateOf</code> ile tuttuğun bir değer değişince ve
 <code>invalidate()</code> çağırınca yeniden çalışır; ZetaHubKit yeni tarifi Zeta'ya gönderir. Çalışan örneğin
 tamamı depoda: <a href="https://github.com/serkantkn/Zeta/tree/main/hubkit/sample">hubkit/sample</a>.</p>
+</div>
+</section>
 
-<h2>4. Öğeler</h2>
+<section id="tr-5">
+<div class="hd"><h2><span class="n">4. </span>Öğeler</h2></div>
+<div class="c">
 <table>
 <thead><tr><th>Öğe</th><th>Ne işe yarar</th></tr></thead>
 <tbody>
@@ -150,11 +172,15 @@ Resimler <code>content://</code> (ZetaHubKit, Zeta'ya okuma iznini kendisi verir
 <p>Bir öğeye ihtiyacın varsa (harita, grafik, oynatıcı…)
 <a href="https://github.com/serkantkn/Zeta/issues">bir issue aç</a>. Öğeler ihtiyaca göre eklenir; eski hub'lar
 her zaman çalışmaya devam eder.</p>
+</div>
+</section>
 
-<h2>5. Canlı karo</h2>
-<div class="shots">
-  <figure><img src="img/hubkit-liste.jpg" alt="Aura listesinde sayı ve satırıyla bir dış hub" style="height:220px"><figcaption>Aura'da sayı ve satır</figcaption></figure>
-  <figure><img src="img/hubkit-mozaik.jpg" alt="Mozaik'te bir dış hub'ın karosu" style="height:220px"><figcaption>Mozaik'te karonun arka yüzü</figcaption></figure>
+<section id="tr-6">
+<div class="hd"><h2><span class="n">5. </span>Canlı karo</h2></div>
+<div class="c">
+<div class="shots low">
+  <figure><img src="img/hubkit-liste.jpg" alt="Aura listesinde sayı ve satırıyla bir dış hub" width="540" height="280" loading="lazy" data-zoom><figcaption>Aura'da sayı ve satır</figcaption></figure>
+  <figure><img src="img/hubkit-mozaik.jpg" alt="Mozaik'te bir dış hub'ın karosu" width="360" height="347" loading="lazy" data-zoom><figcaption>Mozaik'te karonun arka yüzü</figcaption></figure>
 </div>
 <p>Hub açıkken <code>liveTile { }</code> yeter. Hub kapalıyken bir şey değişirse (bir iş, bir bildirim, bir alarm):</p>
 <pre><code>// servisin içinden: tarifteki liveTile'ı gönderir
@@ -167,12 +193,20 @@ ZetaTiles.update(context, TodoHub::class.java) {
 }</code></pre>
 <p>Zeta bunu yalnızca kullanıcının eklediği bir hub için, yalnızca o hub'ın uygulamasından ve dakikada en çok dört
 kez kabul eder.</p>
+</div>
+</section>
 
-<h2>6. Dil</h2>
+<section id="tr-7">
+<div class="hd"><h2><span class="n">6. </span>Dil</h2></div>
+<div class="c">
 <p>Zeta'nın dili telefonunkinden farklı olabilir. Zeta bağlıyken servisin kaynakları Zeta'nın dilindedir:
 <code>getString</code> hub'ın metinlerini doğru dilde verir. Tarih ve sayıları <code>hubLocale</code> ile biçimlendir.</p>
+</div>
+</section>
 
-<h2>7. Dene</h2>
+<section id="tr-8">
+<div class="hd"><h2><span class="n">7. </span>Dene</h2></div>
+<div class="c">
 <ol>
   <li>Telefona Zeta'yı (<a href="index.html">buradan</a>) ve hub uygulamanı kur.</li>
   <li>Zeta'da <strong>ayarlar › hub › diğer uygulamaların hub'ları</strong> bölümünde hub'ını aç; ya da Aura listesine
@@ -183,7 +217,7 @@ kez kabul eder.</p>
         <li>tariflerdeki hataları ve uyarıları kırmızıyla işaretler.</li>
       </ul></li>
 </ol>
-<div class="wide"><img src="img/hubkit-ekle.jpg" alt="Hub ekleme penceresi: hub'ın adı, geldiği uygulama ve verilerin paylaşılmadığı notu"></div>
+<div class="wide"><img src="img/hubkit-ekle.jpg" alt="Hub ekleme penceresi: hub'ın adı, geldiği uygulama ve verilerin paylaşılmadığı notu" width="960" height="187" loading="lazy" data-zoom></div>
 <p>Tarifini kendi testinde de denetleyebilirsin (Robolectric ile):</p>
 <pre><code>@RunWith(RobolectricTestRunner::class)
 class TodoHubTest {
@@ -192,8 +226,12 @@ class TodoHubTest {
         assertEquals(emptyList&lt;Any&gt;(), hub.validate())
     }
 }</code></pre>
+</div>
+</section>
 
-<h2>8. Kurallar ve güvenlik</h2>
+<section id="tr-9">
+<div class="hd"><h2><span class="n">8. </span>Kurallar ve güvenlik</h2></div>
+<div class="c">
 <ul>
   <li><strong>Kod Zeta'ya girmez.</strong> Zeta yalnızca tarifi okur; tarifte çalışan hiçbir şey yoktur. Hub'ın kodu kendi uygulamasında çalışır.</li>
   <li><strong>Kullanıcı onaylamadan hub eklenmez.</strong> Onay uygulamanın imzasına bağlıdır; başka bir imzayla gelen sürüm açılmaz.</li>
@@ -208,27 +246,37 @@ class TodoHubTest {
     Uygulama çökerse Zeta "açılamıyor · yeniden dene" der ve çalışmaya devam eder.</li>
   <li>İlk sürümde dış hub'lar televizyonda sunulmaz.</li>
 </ul>
+</div>
+</section>
 
-<h2>Kaynak ve lisans</h2>
+<section id="tr-10">
+<div class="hd"><h2>Kaynak ve lisans</h2></div>
+<div class="c">
 <p>ZetaHubKit'in kaynağı ve örneği depoda:
 <a href="https://github.com/serkantkn/Zeta/tree/main/hubkit">hubkit/</a>. ZetaHubKit Apache Lisansı 2.0
 ile yayınlanır; Zeta'nın kendisi kapalı kaynaktır.</p>
+</div>
+</section>
 
-<p class="switch"><a href="developers.html">English</a> · <a href="index.html">Zeta</a></p>
+<p class="switch"><a data-switch href="developers.html#en">English</a> <a href="index.html">Zeta</a></p>
+</article>
 
-    </article>
-    <article class="doc-body" lang="en">
-
+<article class="doc-body" lang="en">
 <h1>ZetaHubKit</h1>
+
+<div class="intro">
 <p class="lead">Write a hub for Zeta. Your app describes it; Zeta draws it.</p>
 
 <div class="shots">
-  <figure><img src="img/hubkit-aura.jpg" alt="A hub open in Aura: the big title, two pages, lines"><figcaption>in Aura: the name in the list flies up to become the title</figcaption></figure>
-  <figure><img src="img/hubkit-alt-sayfa.jpg" alt="A sub-page open over the hub"><figcaption>a sub-page, opened by touching a line</figcaption></figure>
-  <figure><img src="img/hubkit-gunluk.jpg" alt="The hub log in developer mode"><figcaption>the hub log in developer mode</figcaption></figure>
+  <figure><img src="img/hubkit-aura.jpg" alt="A hub open in Aura: the big title, two pages, lines" width="540" height="1200" data-zoom><figcaption>in Aura: the name in the list flies up to become the title</figcaption></figure>
+  <figure><img src="img/hubkit-alt-sayfa.jpg" alt="A sub-page open over the hub" width="540" height="1200" data-zoom><figcaption>a sub-page, opened by touching a line</figcaption></figure>
+  <figure><img src="img/hubkit-gunluk.jpg" alt="The hub log in developer mode" width="540" height="1200" data-zoom><figcaption>the hub log in developer mode</figcaption></figure>
+</div>
 </div>
 
-<h2>In short</h2>
+<section id="en-1">
+<div class="hd"><h2>In short</h2></div>
+<div class="c">
 <p>Zeta is an interface suite rather than a launcher, and ZetaHubKit makes it a platform others can add hubs to.
 Your hub lives in an ordinary Android app. That app gives Zeta not a screen but a <strong>description</strong>: pages,
 lists, buttons, the bar, the live tile. Zeta draws it with its own parts:</p>
@@ -238,20 +286,28 @@ lists, buttons, the bar, the live tile. Zeta draws it with its own parts:</p>
   <li>the big title flying up from the list in Aura,</li>
   <li>a tile in Mosaic.</li>
 </ul>
-<div class="wide"><img src="img/hubkit-tablet.jpg" alt="An external hub on a tablet: headings on the left, the page beside them, a sub-page in the pane"></div>
+<div class="wide"><img src="img/hubkit-tablet.jpg" alt="An external hub on a tablet: headings on the left, the page beside them, a sub-page in the pane" width="960" height="600" loading="lazy" data-zoom></div>
 <p>So the hub cannot be told from Zeta's own, and you do not write four layouts. Touches come back to your app; your
 code always runs in your own app, with its own permissions.</p>
 <p>ZetaHubKit is Apache 2.0: free or paid, open or closed source. Other apps' hubs work in Zeta's free edition too.</p>
+</div>
+</section>
 
-<h2>1. Add it to your project</h2>
+<section id="en-2">
+<div class="hd"><h2><span class="n">1. </span>Add it to your project</h2></div>
+<div class="c">
 <pre><code>dependencies {
     implementation("io.github.serkantkn:zetahubkit:0.1.0")
 }</code></pre>
 <p class="note">The first release is being prepared for Maven Central. Until then, clone
 <a href="https://github.com/serkantkn/Zeta">the repository</a>, run <code>./gradlew :hubkit:publishToMavenLocal</code>
 and add <code>mavenLocal()</code> to your project. Android 9 (API 28) or later; Kotlin 2.0 or later.</p>
+</div>
+</section>
 
-<h2>2. Declare the service</h2>
+<section id="en-3">
+<div class="hd"><h2><span class="n">2. </span>Declare the service</h2></div>
+<div class="c">
 <pre><code>&lt;service
     android:name=".TodoHub"
     android:exported="true"
@@ -267,8 +323,12 @@ and add <code>mavenLocal()</code> to your project. Android 9 (API 28) or later; 
   <li><code>android:icon</code> should be one single-colour shape; it is filled with the tile's ink. Without one, the name's first letter is used.</li>
   <li>The app needs no other screen.</li>
 </ul>
+</div>
+</section>
 
-<h2>3. Describe the hub</h2>
+<section id="en-4">
+<div class="hd"><h2><span class="n">3. </span>Describe the hub</h2></div>
+<div class="c">
 <pre><code>class TodoHub : ZetaHubService() {
 
     private var tasks by mutableHubStateOf(listOf(Task(1, "buy milk")))   // changing it describes the hub again
@@ -303,8 +363,12 @@ and add <code>mavenLocal()</code> to your project. Android 9 (API 28) or later; 
 <p><code>hub()</code> runs again after every event, whenever a value kept with <code>mutableHubStateOf</code> changes,
 and when you call <code>invalidate()</code>; ZetaHubKit sends the new description to Zeta. The whole working example
 is in the repository: <a href="https://github.com/serkantkn/Zeta/tree/main/hubkit/sample">hubkit/sample</a>.</p>
+</div>
+</section>
 
-<h2>4. Parts</h2>
+<section id="en-5">
+<div class="hd"><h2><span class="n">4. </span>Parts</h2></div>
+<div class="c">
 <table>
 <thead><tr><th>Part</th><th>What it is for</th></tr></thead>
 <tbody>
@@ -330,11 +394,15 @@ is in the repository: <a href="https://github.com/serkantkn/Zeta/tree/main/hubki
 Pictures are <code>content://</code> (ZetaHubKit lets Zeta read them) or <code>https://</code>.</p>
 <p>Need a part that is not here (a map, a chart, a player…)? <a href="https://github.com/serkantkn/Zeta/issues">Open an issue</a>.
 Parts are added as hubs need them, and older hubs always keep working.</p>
+</div>
+</section>
 
-<h2>5. Live tile</h2>
-<div class="shots">
-  <figure><img src="img/hubkit-liste.jpg" alt="An external hub with its count and line in the Aura list" style="height:220px"><figcaption>count and line in Aura</figcaption></figure>
-  <figure><img src="img/hubkit-mozaik.jpg" alt="An external hub's tile in Mosaic" style="height:220px"><figcaption>the tile's back in Mosaic</figcaption></figure>
+<section id="en-6">
+<div class="hd"><h2><span class="n">5. </span>Live tile</h2></div>
+<div class="c">
+<div class="shots low">
+  <figure><img src="img/hubkit-liste.jpg" alt="An external hub with its count and line in the Aura list" width="540" height="280" loading="lazy" data-zoom><figcaption>count and line in Aura</figcaption></figure>
+  <figure><img src="img/hubkit-mozaik.jpg" alt="An external hub's tile in Mosaic" width="360" height="347" loading="lazy" data-zoom><figcaption>the tile's back in Mosaic</figcaption></figure>
 </div>
 <p>While the hub is open, <code>liveTile { }</code> is enough. When something changes while it is closed (a job, a push, an alarm):</p>
 <pre><code>// inside the service: sends the description's liveTile
@@ -346,12 +414,20 @@ ZetaTiles.update(context, TodoHub::class.java) {
     line = "buy milk"
 }</code></pre>
 <p>Zeta takes it only for a hub the person has added, only from that hub's app, and at most four times a minute.</p>
+</div>
+</section>
 
-<h2>6. Language</h2>
+<section id="en-7">
+<div class="hd"><h2><span class="n">6. </span>Language</h2></div>
+<div class="c">
 <p>Zeta's language may not be the phone's. While Zeta is connected, the service's resources are in Zeta's language:
 <code>getString</code> gives the hub's words in the right one. Format dates and numbers with <code>hubLocale</code>.</p>
+</div>
+</section>
 
-<h2>7. Try it</h2>
+<section id="en-8">
+<div class="hd"><h2><span class="n">7. </span>Try it</h2></div>
+<div class="c">
 <ol>
   <li>Install Zeta (<a href="index.html">from here</a>) and your hub app on a phone.</li>
   <li>In Zeta, switch your hub on under <strong>settings › hub › other apps' hubs</strong>, or long-press the Aura list and use <strong>add a hub</strong>.</li>
@@ -361,7 +437,7 @@ ZetaTiles.update(context, TodoHub::class.java) {
         <li>marks errors and warnings in the descriptions.</li>
       </ul></li>
 </ol>
-<div class="wide"><img src="img/hubkit-ekle.jpg" alt="The add-a-hub window: the hub's name, the app it comes from, and the note that no data is shared"></div>
+<div class="wide"><img src="img/hubkit-ekle.jpg" alt="The add-a-hub window: the hub's name, the app it comes from, and the note that no data is shared" width="960" height="187" loading="lazy" data-zoom></div>
 <p>You can check your description in a test of your own too (with Robolectric):</p>
 <pre><code>@RunWith(RobolectricTestRunner::class)
 class TodoHubTest {
@@ -370,8 +446,12 @@ class TodoHubTest {
         assertEquals(emptyList&lt;Any&gt;(), hub.validate())
     }
 }</code></pre>
+</div>
+</section>
 
-<h2>8. Rules and safety</h2>
+<section id="en-9">
+<div class="hd"><h2><span class="n">8. </span>Rules and safety</h2></div>
+<div class="c">
 <ul>
   <li><strong>No code goes into Zeta.</strong> Zeta only reads the description; nothing in it runs. The hub's code runs in its own app.</li>
   <li><strong>No hub is added without the person's say.</strong> The approval is tied to the app's signature; a build signed by someone else does not open.</li>
@@ -386,17 +466,26 @@ class TodoHubTest {
     If the app crashes, Zeta says the hub cannot open and offers to try again, and carries on.</li>
   <li>In the first version, other apps' hubs are not offered on a television.</li>
 </ul>
+</div>
+</section>
 
-<h2>Source and licence</h2>
+<section id="en-10">
+<div class="hd"><h2>Source and licence</h2></div>
+<div class="c">
 <p>ZetaHubKit's source and the example are in the repository:
 <a href="https://github.com/serkantkn/Zeta/tree/main/hubkit">hubkit/</a>. ZetaHubKit is released
 under the Apache License 2.0; Zeta itself is closed source.</p>
+</div>
+</section>
 
-<p class="switch"><a href="developers.html">Türkçe</a> · <a href="index.html">Zeta</a></p>
+<p class="switch"><a data-switch href="developers.html#tr">Türkçe</a> <a href="index.html">Zeta</a></p>
+</article>
 
-    </article>
-  </div>
+</div>
+</div>
+<section class="plot end" aria-hidden="true"><i class="edge" data-seed="46"></i></section>
 </main>
-<script src="../../assets/site.js?v=7"></script>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/doc.js?v=8"></script>
 </body>
 </html>

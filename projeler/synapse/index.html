@@ -5,35 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Synapse: bilgisayarı telefondan kullan, telefonu bilgisayarda · Serkan Tiken</title>
 <meta name="description" content="Synapse: telefonunla bilgisayarın arasında iki yönlü, şifreli bir köprü. Mac'i ya da Windows'u iPhone veya Android'den kullan; telefonun ekranı, bildirimleri, panosu ve dosyaları bilgisayarında.">
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#1C6A9A">
 <meta property="og:title" content="Synapse — Telefonunla bilgisayarın arasında köprü">
 <link rel="icon" href="../../assets/icons/synapse.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
-<link rel="stylesheet" href="stage.css?v=2">
-<style>
-  body { --c: var(--syn); --c2: var(--syn-2); }
-  .phero { background: radial-gradient(100% 80% at 60% 30%, #0d3b46 0%, #071a22 45%, var(--bg) 100%); }
-
-  /* neural network canvas */
-  #net { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: .7; }
-
-  .sec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .sec { padding: 24px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
-  .sec b { display: block; font: 800 26px/1.1 var(--display); color: var(--c); margin-bottom: 6px; }
-  .sec span { color: var(--ink-2); font-size: 14px; }
-
-  .stack-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .plat { padding: 28px; border-radius: 22px; background: var(--bg-2); border: 1px solid var(--line); }
-  .plat h3 { font-size: 22px; margin: 10px 0 8px; }
-  .plat ul { margin: 0 0 18px; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
-  .plat .em { font-size: 32px; }
-
-  @media (max-width: 1020px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 760px) { .stack-row { grid-template-columns: 1fr; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="stage.css?v=8">
+<link rel="stylesheet" href="page.css?v=8">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/synapse/">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/synapse/">
@@ -49,212 +29,366 @@
 <!-- /seo -->
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="syn" viewBox="0 0 24 24"><path d="M12 12V5.5M12 12l-6 4M12 12l6 4"/><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="2.6"/><circle cx="5.6" cy="16.4" r="2.6"/><circle cx="18.4" cy="16.4" r="2.6"/></g></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></symbol><symbol id="menu" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18M7 13h6"/></symbol><symbol id="kb" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12.5" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14.5h10"/></symbol><symbol id="face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8.5 9v1.5M15.5 9v1.5M12 9v4h-1M8.800 15.500a4.500 4.500 0 0 0 6.400 0" stroke-width="1.700"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></symbol><symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L15 13.500l5 1.500v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="msg" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.200 9 7.300s-4 7.300-9 7.300c-1 0-2-.100-3-.400L4.500 20l1-3.400C4 15.200 3 13.300 3 11.300 3 7.200 7 4 12 4z"/></symbol><symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/></symbol><symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></symbol><symbol id="spk" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z" fill="currentColor"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol><symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2.500"/><path d="M9 5V3h6v2zM9 11h6M9 15h4"/></symbol><symbol id="mus" viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.600" cy="17.500" r="2.400" fill="currentColor"/><circle cx="16.600" cy="15.500" r="2.400" fill="currentColor"/></symbol><symbol id="fol" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"/></symbol><symbol id="lines" viewBox="0 0 24 24"><path d="M6 12h12M6 16h8"/></symbol><symbol id="comp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z" fill="currentColor"/></symbol><symbol id="pau" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol><symbol id="nx" viewBox="0 0 24 24"><path d="M4 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor"/></symbol><symbol id="pv" viewBox="0 0 24 24"><path d="M20 6l-8 6 8 6zM12 6l-8 6 8 6z" fill="currentColor"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M12 19V6M6 11.500L12 5.500l6 6" stroke-width="2.600"/></symbol><symbol id="bat" viewBox="0 0 24 24"><rect x="2" y="7.500" width="18" height="9.500" rx="3" stroke-width="1.500"/><rect x="4" y="9.500" width="13" height="5.500" rx="1.500" fill="currentColor" stroke="none"/><path d="M22.300 11v2.500"/></symbol><symbol id="wifi" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0"/><circle cx="12" cy="17.500" r="1.600" fill="currentColor"/></symbol><symbol id="pow" viewBox="0 0 24 24"><path d="M12 3v8M7 6.500a7.500 7.500 0 1 0 10 0"/></symbol><symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></symbol><symbol id="nb" viewBox="0 0 24 24"><path d="M16 5L6 12l10 7z"/></symbol><symbol id="nh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol><symbol id="nr" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="2.600"/></symbol><symbol id="fp" viewBox="0 0 24 24"><path stroke-width="1.500" d="M12 11.300v3a11 11 0 0 1-1.100 5M8.300 19.600c1-1.700 1.400-3.500 1.400-5.600v-2.700a2.300 2.300 0 0 1 4.600 0V14c0 2.300-.300 4.200-1 6.200M5.500 17.600c.900-1.300 1.200-2.600 1.200-4.400v-1.700a5.300 5.300 0 0 1 10.600 0v2.200c0 1.800-.200 3.300-.700 4.900M3.800 14c.200-.700.200-1.400.200-2.500a8 8 0 0 1 12.800-6.400M18.900 7.500c.700 1.200 1.100 2.500 1.100 4v2.200"/></symbol><symbol id="hom" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol><symbol id="mir" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-7 7M11 20H4v-7M4 20l7-7"/></symbol><symbol id="sta" viewBox="0 0 24 24"><path d="M4 4h7.500v7.500H4zM12.500 4H20v7.500h-7.500zM4 12.500h7.500V20H4zM12.500 12.500H20V20h-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8.200 8.200 0 0 1 9.500 4.500a8.200 8.200 0 1 0 10 10z" fill="currentColor"/></symbol><symbol id="scoff" viewBox="0 0 24 24"><path d="M7 5h12a2 2 0 0 1 2 2v9M17 17H5a2 2 0 0 1-2-2V6M9 21h6M4 3l16 17"/></symbol><symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7.500h7M8.500 12.500h.01M12 12.500h.01M15.500 12.500h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01" stroke-width="2.400"/></symbol><symbol id="ph1" viewBox="0 0 60 60"><path fill="#8FD0EA" d="M0 0h60v60H0z"/><circle cx="44" cy="15" r="7" fill="#F4C93F"/><path fill="#6FA23C" d="M0 40l18-15 16 14 9-7 17 13v15H0z"/><path fill="#4E8330" d="M0 50l20-9 40 13v6H0z"/></symbol><symbol id="ph2" viewBox="0 0 60 60"><path fill="#F4C93F" d="M0 0h60v60H0z"/><path fill="#E5943A" d="M0 24h60v10H0z"/><circle cx="21" cy="26" r="9" fill="#FFF3C4"/><path fill="#1C6A9A" d="M0 34h60v26H0z"/><path fill="#5C9FC6" d="M12 40h20v2H12zM18 46h14v2H18zM34 52h16v2H34z"/></symbol><symbol id="ph3" viewBox="0 0 60 60"><path fill="#BFE0EF" d="M0 0h60v60H0z"/><path fill="#EDF2EE" d="M0 44l22-30 12 16 7-8 19 24v14H0z"/><path fill="#9DBCCB" d="M22 14l12 16-6 14-6-8-8 8z"/><path fill="#22452F" d="M8 60l5-14 5 14zM42 60l6-17 6 17z"/></symbol><symbol id="ph4" viewBox="0 0 60 60"><path fill="#A9C867" d="M0 0h60v60H0z"/><path fill="#A93226" d="M14 30l16-13 16 13v19H14z"/><path fill="#EDF2EE" d="M25 35h10v14H25z"/><path fill="#46677F" d="M10 31l20-17 20 17-3 3-17-14-17 14z"/></symbol></svg>
+<main id="icerik">
 
-<section class="phero" style="min-height:auto;padding-bottom:40px">
-  <canvas id="net" aria-hidden="true"></canvas>
+<section class="hero">
   <div class="wrap">
-    <div style="max-width:820px;margin:0 auto;text-align:center">
-      <div class="app-id reveal" style="justify-content:center"><img src="../../assets/icons/synapse.png" alt="">
-        <span class="chip hot pulse"><span lang="tr">Beta yakında</span><span lang="en">Beta soon</span> · Android · Mac · Windows · iPhone · iPad</span></div>
-      <h1 class="h-xl split">Synapse</h1>
-      <p class="lede reveal" style="--d:.4s;margin-inline:auto;font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--ink)"><span lang="tr">Telefonunla bilgisayarın arasında <span class="grad">şifreli bir köprü.</span></span><span lang="en">An <span class="grad">encrypted bridge</span> between your phone and your computer.</span></p>
-      <p class="lede reveal" style="--d:.5s;margin-inline:auto"><span lang="tr">Mac'teki ya da Windows'taki pencereleri iPhone, iPad veya Android telefondan kullan. Telefonun ekranını, bildirimlerini, panosunu ve dosyalarını bilgisayarında aç. Sunucu yok, bulut yok; her şey kendi ağında. Evden uzaktayken isteğe bağlı Tailscale ile.</span><span lang="en">Use the windows on your Mac or Windows PC from an iPhone, iPad or Android phone. Bring your phone's screen, notifications, clipboard and files to the computer. No server, no cloud; everything stays on your own network, with optional Tailscale when you're away.</span></p>
+    <div class="name">
+      <h1>Synapse</h1>
+      <div class="say">
+        <p class="lede"><span lang="tr">Telefonunla bilgisayarın arasında şifreli bir köprü.</span><span lang="en">An encrypted bridge between your phone and your computer.</span></p>
+        <p><span lang="tr">Mac'teki ya da Windows'taki pencereleri iPhone, iPad veya Android telefondan kullan. Telefonun ekranını, bildirimlerini, panosunu ve dosyalarını bilgisayarında aç. Arada sunucu ya da bulut yok; her şey kendi ağında. Evden uzaktayken isteğe bağlı Tailscale ile.</span><span lang="en">Use the windows on your Mac or Windows PC from an iPhone, iPad or Android phone. Bring your phone's screen, notifications, clipboard and files to the computer. There is no server or cloud in between; everything stays on your own network, with optional Tailscale when you're away.</span></p>
+        <p class="on"><span lang="tr">Beta yakında: Android, Mac, Windows, iPhone, iPad.</span><span lang="en">Beta soon: Android, Mac, Windows, iPhone, iPad.</span></p>
+        <span class="sr" id="stOsL"><span lang="tr">Aşağıdaki çizimde görünen bilgisayar</span><span lang="en">Computer shown in the drawing below</span></span>
+        <div class="st-os" id="stOs" role="group" aria-labelledby="stOsL"><button type="button" data-w="0" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/></svg>Mac</button><button type="button" data-w="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Windows</button></div>
+      </div>
     </div>
-
-    <div class="st-os" id="stOs" role="group" aria-label="Mac / Windows"></div>
-    <div class="stage-box" id="stage"></div>
-    <div class="st-cap" id="stCap"></div>
-    <div class="st-tabs" id="stTabs"></div>
-    <button class="st-play" id="stPlay" type="button"></button>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Yeni · Bilgisayar telefonda</span><span lang="en">New · Your computer on your phone</span></p>
-      <h2 class="h-l split"><span lang="tr">Bilgisayarını cebinden kullan</span><span lang="en">Use your computer from your pocket</span></h2>
-      <p class="reveal"><span lang="tr">Köprü artık iki yönlü. iPhone, iPad ya da Android telefondan Mac ya da Windows'taki bir pencereyi veya ekranın tamamını aç; dokunarak, yazarak kullan.</span><span lang="en">The bridge now works both ways. Open a window from your Mac or Windows PC, or the whole screen, on an iPhone, iPad or Android phone, and use it by touch and typing.</span></p>
-    </div>
-    <div class="feats" data-stagger=".06">
-      <div class="feat reveal"><div class="ico">🪟</div><h3><span lang="tr">Pencere ya da tüm ekran</span><span lang="en">A window or the whole screen</span></h3><p><span lang="tr">Açık pencerelerden birini seç, telefonun ekranına sığacak biçimde gelsin. İstersen ekranın tamamını yayınla.</span><span lang="en">Pick one of the open windows and it fits your phone's screen. Or stream the whole display.</span></p></div>
-      <div class="feat reveal"><div class="ico">👆</div><h3><span lang="tr">Dokun, yaz, sağ tıkla</span><span lang="en">Tap, type, right-click</span></h3><p><span lang="tr">Dokunmak tıklamaktır; telefon klavyesiyle yaz, kısayolları gönder. Sağ tık menüleri ve uygulamanın menü çubuğu telefonda açılır.</span><span lang="en">A tap is a click; type with the phone keyboard and send shortcuts. Right-click menus and the app's menu bar open on the phone.</span></p></div>
-      <div class="feat reveal"><div class="ico">🚀</div><h3><span lang="tr">Uygulamaları aç ve kapat</span><span lang="en">Open and quit apps</span></h3><p><span lang="tr">Bilgisayardaki uygulamalar simgeleriyle listelenir. Kapalı olanı aç, açık olanı kapat; penceresi açılınca doğrudan gelir.</span><span lang="en">The computer's apps are listed with their icons. Open one that isn't running, quit one that is; its window comes up as soon as it opens.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔑</div><h3><span lang="tr">Mac'te parola pencereleri</span><span lang="en">Password prompts on the Mac</span></h3><p><span lang="tr">macOS bir işlem için parola isterse uyarı telefona gelir. Bilgisayar parolasını kaydettiysen Face ID ya da parmak iziyle onaylarsın.</span><span lang="en">When macOS asks for your password, the prompt shows up on the phone. If you saved the computer's password, approve it with Face ID or a fingerprint.</span></p></div>
-      <div class="feat reveal"><div class="ico">🌍</div><h3><span lang="tr">Evden uzaktayken</span><span lang="en">Away from home</span></h3><p><span lang="tr">İstersen mobil veride de bağlan. Bunun için kendi Tailscale hesabına bir kez giriş yaparsın; VPN kurmana gerek yok.</span><span lang="en">Optionally connect over mobile data too. You sign in to your own Tailscale account once; no VPN to set up.</span></p></div>
-      <div class="feat reveal"><div class="ico">⌚</div><h3><span lang="tr">Saatten kumanda</span><span lang="en">Remote on your watch</span></h3><p><span lang="tr">Apple Watch ve Galaxy Watch'tan medya, sunum, touchpad, açık uygulamalar ve kısayollar. Saat telefon üzerinden bağlanır.</span><span lang="en">Media, presentations, a touchpad, open apps and shortcuts from an Apple Watch or Galaxy Watch. The watch connects through the phone.</span></p></div>
-    </div>
-    <div class="gallery reveal" style="margin-top:40px">
-      <figure><img src="img/ios-bilgisayar.webp" alt="Synapse iPhone: bilgisayar ekranı" loading="lazy"><figcaption><span lang="tr">iPhone: bağlı Mac</span><span lang="en">iPhone: the connected Mac</span></figcaption></figure>
-      <figure><img src="img/ios-uygulamalar.webp" alt="Synapse iPhone: Mac pencereleri" loading="lazy"><figcaption><span lang="tr">Tüm ekran ve açık pencereler</span><span lang="en">The whole screen and open windows</span></figcaption></figure>
-      <figure><img src="img/ios-uygulamalar-alt.webp" alt="Synapse iPhone: Mac uygulamaları" loading="lazy"><figcaption><span lang="tr">Uygulamaları aç ya da kapat</span><span lang="en">Open or quit apps</span></figcaption></figure>
-      <figure><img src="img/ios-bilgisayar-koyu.webp" alt="Synapse iPhone: koyu tema" loading="lazy"><figcaption><span lang="tr">Koyu temada</span><span lang="en">In dark mode</span></figcaption></figure>
-    </div>
-    <div class="gallery reveal" style="margin-top:8px">
-      <figure><img src="img/android-ana.webp" alt="Synapse Android: ana ekran" loading="lazy"><figcaption><span lang="tr">Android: Mac'e bağlı</span><span lang="en">Android: connected to the Mac</span></figcaption></figure>
-      <figure><img src="img/android-uygulamalar.webp" alt="Synapse Android: Mac pencereleri" loading="lazy"><figcaption><span lang="tr">Android'de "Bilgisayarı kullan"</span><span lang="en">"Use the computer" on Android</span></figcaption></figure>
-      <figure><img src="img/android-uygulamalar-alt.webp" alt="Synapse Android: Mac uygulamaları" loading="lazy"><figcaption><span lang="tr">Açık ve kapalı uygulamalar</span><span lang="en">Running and other apps</span></figcaption></figure>
-      <figure><img src="img/android-ana-alt.webp" alt="Synapse Android: eşli bilgisayarlar" loading="lazy"><figcaption><span lang="tr">Eşli bilgisayarlar, ev dışından erişim</span><span lang="en">Paired computers, access from outside</span></figcaption></figure>
-    </div>
-    <p class="reveal" style="text-align:center;color:var(--ink-2);font-size:14px;margin-top:18px"><span lang="tr">Görseller uygulamaların tanıtım kipinden; adlar ve içerik örnek veridir.</span><span lang="en">Taken in the apps' demo mode; names and content are sample data.</span></p>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Telefon bilgisayarda</span><span lang="en">Your phone on the computer</span></p>
-      <h2 class="h-l split"><span lang="tr">İki cihaz, tek masa</span><span lang="en">Two devices, one desk</span></h2>
-      <p class="reveal"><span lang="tr">Android telefon Mac'e ya da Windows'a bağlıyken:</span><span lang="en">With an Android phone connected to a Mac or Windows PC:</span></p>
-    </div>
-    <div class="feats" data-stagger=".06">
-      <div class="feat reveal"><div class="ico">🖥️</div><h3><span lang="tr">Ekran yansıtma</span><span lang="en">Screen mirroring</span></h3><p><span lang="tr">Telefonun ekranı bilgisayarda bir pencerede; fare ve klavyeyle kullan.</span><span lang="en">Your phone's screen in a window on the computer; use it with the mouse and keyboard.</span></p></div>
-      <div class="feat reveal"><div class="ico">🖱️</div><h3><span lang="tr">Uzaktan kontrol</span><span lang="en">Remote control</span></h3><p><span lang="tr">Fareyle dokun, kaydır; geri, ana ekran ve son uygulamalar düğmeleri bilgisayardan.</span><span lang="en">Tap and scroll with the mouse; back, home and recents buttons from the computer.</span></p></div>
-      <div class="feat reveal"><div class="ico">💬</div><h3><span lang="tr">Bildirimler ve yanıt</span><span lang="en">Notifications and replies</span></h3><p><span lang="tr">Telefonun bildirimleri macOS ya da Windows bildirimi olarak, uygulama simgeleriyle. Mesajlara bilgisayardan yanıt ver.</span><span lang="en">Your phone's notifications as macOS or Windows notifications, with app icons. Reply to messages from the computer.</span></p></div>
-      <div class="feat reveal"><div class="ico">📞</div><h3><span lang="tr">Arama ve SMS</span><span lang="en">Calls and SMS</span></h3><p><span lang="tr">Gelen aramalar ve SMS'ler anında bilgisayar ekranında. Bilgisayardan geri ara, SMS yaz.</span><span lang="en">Incoming calls and SMS show up on the computer instantly. Call back and text from there.</span></p></div>
-      <div class="feat reveal"><div class="ico">📋</div><h3><span lang="tr">Ortak pano</span><span lang="en">Shared clipboard</span></h3><p><span lang="tr">Bir yerde kopyala, öbür cihazda yapıştır.</span><span lang="en">Copy on one device, paste on the other.</span></p></div>
-      <div class="feat reveal"><div class="ico">📁</div><h3><span lang="tr">Dosya aktarımı</span><span lang="en">File transfer</span></h3><p><span lang="tr">Finder'dan ya da Dosya Gezgini'nden Synapse'e sürükle; dosya telefonda İndirilenler/Synapse klasörüne düşer.</span><span lang="en">Drag from Finder or File Explorer onto Synapse; the file lands in Downloads/Synapse on the phone.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎵</div><h3><span lang="tr">Şimdi Çalıyor</span><span lang="en">Now Playing</span></h3><p><span lang="tr">Telefonda çalan şarkı kapağıyla bilgisayarda; duraklat, ileri, geri ve ses oradan.</span><span lang="en">What's playing on the phone, with cover art, on the computer; pause, skip and volume from there.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔔</div><h3><span lang="tr">Telefonu bul</span><span lang="en">Find my phone</span></h3><p><span lang="tr">Bilgisayardaki düğmeyle telefon sesi açılıp çalar ve titrer; iki taraftan da durdurulur.</span><span lang="en">One button on the computer turns the volume up and makes the phone ring and vibrate; stop it from either side.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔗</div><h3><span lang="tr">Linkler iki yönde</span><span lang="en">Links both ways</span></h3><p><span lang="tr">Telefonun paylaş menüsünden bir bağlantıyı bilgisayarda aç; bilgisayardan telefona link gönder, bildirime dokununca açılsın.</span><span lang="en">Open a link on the computer from the phone's share menu, or send one to the phone and tap the notification to open it.</span></p></div>
-      <div class="feat reveal"><div class="ico">🖼️</div><h3><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></h3><p><span lang="tr">Telefondaki son fotoğrafları bilgisayarda gör, indir ya da sil.</span><span lang="en">Browse, download or delete your phone's recent photos from the computer.</span></p></div>
-      <div class="feat reveal"><div class="ico">🔋</div><h3><span lang="tr">Pil ve menü çubuğu</span><span lang="en">Battery and menu bar</span></h3><p><span lang="tr">Telefonun pili ve duvar kağıdı bilgisayarda görünür. Mac'te menü çubuğu panelinden sayılar, çalan şarkı ve hızlı işlemler.</span><span lang="en">The phone's battery and wallpaper show on the computer. On the Mac, the menu bar panel has counts, what's playing and quick actions.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎛️</div><h3><span lang="tr">Bildirim filtresi</span><span lang="en">Notification filter</span></h3><p><span lang="tr">Bilgisayara hangi uygulamaların bildirimlerinin gideceğini sen seç.</span><span lang="en">Choose which apps' notifications reach the computer.</span></p></div>
+    <div class="stage-box" id="stage" data-pause></div>
+    <div class="ctl">
+      <div class="ctl-c"><div class="st-cap" id="stCap"></div><button class="st-play" id="stPlay" type="button"></button></div>
+      <div class="st-tabs" id="stTabs"></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="windows" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Yeni platform</span><span lang="en">New platform</span></p>
-      <h2 class="h-l split"><span lang="tr">Şimdi Windows'ta da</span><span lang="en">Now on Windows too</span></h2>
-      <p class="reveal"><span lang="tr">Mac'teki köprünün aynısı, Windows için baştan yazıldı. Yukarıdakilerin yanında:</span><span lang="en">The same bridge as on the Mac, written from scratch for Windows. On top of everything above:</span></p>
-    </div>
-    <div class="feats" data-stagger=".06">
-      <div class="feat reveal"><div class="ico">🎨</div><h3><span lang="tr">Windows 11 görünümü</span><span lang="en">At home on Windows 11</span></h3><p><span lang="tr">Mica zemin, Fluent denetimler, açık ve koyu tema. Pencereyi kapatınca görev çubuğundaki simgesinde çalışmayı sürdürür.</span><span lang="en">Mica, Fluent controls, light and dark themes. Close the window and it keeps running from its taskbar icon.</span></p></div>
-      <div class="feat reveal"><div class="ico">💬</div><h3><span lang="tr">Bildirimden yanıt</span><span lang="en">Reply from the notification</span></h3><p><span lang="tr">Telefona gelen mesaj Windows bildirimi olarak açılır. Yanıtını bildirimin içindeki kutuya yaz, telefondan gitsin.</span><span lang="en">A message on the phone opens as a Windows notification. Type your answer in its reply box and the phone sends it.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎞️</div><h3><span lang="tr">Akıcı aktarım</span><span lang="en">Smooth streaming</span></h3><p><span lang="tr">Görüntü ekran kartında HEVC ya da H.264 olarak kodlanır. Bağlantı zayıflayınca kalite kendiliğinden ayarlanır.</span><span lang="en">Video is encoded on the graphics card as HEVC or H.264, and the quality adapts when the connection gets weaker.</span></p></div>
-      <div class="feat reveal"><div class="ico">🗂️</div><h3><span lang="tr">Menüler ve iletişim kutuları</span><span lang="en">Menus and dialogs</span></h3><p><span lang="tr">Sağ tık menüleri ve klasik uygulamaların menü çubuğu telefonda açılır. Pencerenin önüne çıkan iletişim kutusu da görüntüye katılır.</span><span lang="en">Right-click menus and classic apps' menu bars open on the phone. A dialog that pops up over the window joins the picture too.</span></p></div>
-      <div class="feat reveal"><div class="ico">⚡</div><h3><span lang="tr">Kendi kısayolların</span><span lang="en">Your own shortcuts</span></h3><p><span lang="tr">Ayarlar'da program, dosya, klasör ya da bağlantı ekle; saatindeki kumandadan tek dokunuşla aç.</span><span lang="en">Add programs, files, folders or links in Settings and open them with one tap from the remote on your watch.</span></p></div>
-      <div class="feat reveal"><div class="ico">🌙</div><h3><span lang="tr">Kilitle, uyut, karart</span><span lang="en">Lock, sleep, screen off</span></h3><p><span lang="tr">Bilgisayarı saatten kilitle, uyut ya da ekranını kapat. Ses ve medya tuşları da orada.</span><span lang="en">Lock the PC, put it to sleep or turn its screen off from your watch. Volume and media keys are there too.</span></p></div>
-    </div>
-    <div class="gallery land reveal" style="margin-top:40px">
-      <figure><img src="img/win-pano.webp" alt="Synapse Windows: pano" loading="lazy"><figcaption><span lang="tr">Pano: bağlı telefon, son arama ve mesaj, çalan şarkı</span><span lang="en">Dashboard: the phone, last call and message, now playing</span></figcaption></figure>
-      <figure><img src="img/win-yansitma.webp" alt="Synapse Windows: ekran yansıtma penceresi" loading="lazy"><figcaption><span lang="tr">Telefon, kendi penceresinde</span><span lang="en">The phone in its own window</span></figcaption></figure>
-      <figure><img src="img/win-bildirimler.webp" alt="Synapse Windows: bildirimler" loading="lazy"><figcaption><span lang="tr">Bildirimler ve hızlı yanıt</span><span lang="en">Notifications and quick replies</span></figcaption></figure>
-      <figure><img src="img/win-mesajlar.webp" alt="Synapse Windows: mesajlar" loading="lazy"><figcaption><span lang="tr">Windows'tan SMS</span><span lang="en">Texting from Windows</span></figcaption></figure>
-      <figure><img src="img/win-fotograflar.webp" alt="Synapse Windows: fotoğraflar" loading="lazy"><figcaption><span lang="tr">Telefondaki son fotoğraflar</span><span lang="en">Recent photos on the phone</span></figcaption></figure>
-    </div>
-    <p class="reveal" style="text-align:center;color:var(--ink-2);font-size:14px;margin-top:18px"><span lang="tr">Görsellerdeki adlar, numaralar ve fotoğraflar örnek veridir. Telefondan parola onayı yalnızca Mac'te var; Windows kendi güvenlik pencerelerini öbür uygulamalara kapatır.</span><span lang="en">Names, numbers and photos in the screenshots are sample data. Approving passwords from the phone is Mac only; Windows keeps its security prompts closed to other apps.</span></p>
-  </div>
-</section>
+<section class="strait" id="strait">
+  <svg class="shores" aria-hidden="true"></svg>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></p>
-      <h2 class="h-l split"><span lang="tr">Mac uygulaması</span><span lang="en">The Mac app</span></h2>
-      <p class="reveal"><span lang="tr">Uygulamaların tanıtım kipinden; adlar ve numaralar örnek veridir.</span><span lang="en">Taken in the apps' demo mode; names and numbers are sample data.</span></p>
+  <div class="wrap sc sa s-a0" id="mac-telefonda">
+    <div class="wd" data-park="r">
+      <h2><span lang="tr">Bilgisayarını telefondan kullan</span><span lang="en">Use your computer from your phone</span></h2>
+      <p class="big"><span lang="tr">Köprü artık iki yönlü. iPhone, iPad ya da Android telefondan Mac ya da Windows'taki bir pencereyi veya ekranın tamamını aç; dokunarak, yazarak kullan.</span><span lang="en">The bridge now works both ways. Open a window from your Mac or Windows PC, or the whole screen, on an iPhone, iPad or Android phone, and use it by touch and typing.</span></p>
+      <p><span lang="tr">Aşağıda sol kıyı telefon, sağ kıyı bilgisayar; bu sahnelerde bir Mac. Birindeki düğmelere dokun, öbüründe ne olduğuna bak.</span><span lang="en">Below, the left shore is the phone and the right shore is the computer, a Mac in these scenes. Touch the controls on one and watch the other.</span></p>
     </div>
-    <div class="gallery land reveal">
-      <figure><img src="img/mac-pano.webp" alt="Synapse Mac: pano" loading="lazy"><figcaption><span lang="tr">Pano: bağlı telefon, son arama ve mesaj, çalan şarkı</span><span lang="en">Dashboard: the phone, last call and message, now playing</span></figcaption></figure>
-      <figure><img src="img/mac-menu.webp" alt="Synapse menü çubuğu paneli" loading="lazy"><figcaption><span lang="tr">Menü çubuğu paneli</span><span lang="en">The menu bar panel</span></figcaption></figure>
-      <figure><img src="img/mac-mesajlar.webp" alt="Synapse Mac: mesajlar" loading="lazy"><figcaption><span lang="tr">Mac'ten SMS</span><span lang="en">Texting from the Mac</span></figcaption></figure>
-      <figure><img src="img/mac-bildirimler.webp" alt="Synapse Mac: bildirimler" loading="lazy"><figcaption><span lang="tr">Bildirimler ve hızlı yanıt</span><span lang="en">Notifications and quick replies</span></figcaption></figure>
-      <figure><img src="img/mac-yansitma.webp" alt="Synapse Mac: ekran yansıtma" loading="lazy"><figcaption><span lang="tr">Ekran yansıtmayı başlat</span><span lang="en">Starting screen mirroring</span></figcaption></figure>
-    </div>
+    <div class="wtr" data-tl><canvas aria-hidden="true"></canvas></div>
+    <div class="R"><i class="spr lap" aria-hidden="true"></i></div>
   </div>
-</section>
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Güvenlik</span><span lang="en">Security</span></p>
-      <h2 class="h-l split"><span lang="tr">Verin senin cihazlarında</span><span lang="en">Your data stays on your devices</span></h2>
-      <p class="reveal"><span lang="tr">Synapse'in bir sunucusu yok. Evde trafik yalnızca senin Wi-Fi ağında, senin cihazların arasında akar. Ev dışından erişimi açarsan bağlantı kendi Tailscale hesabın üzerinden kurulur, ama içerik yine uçtan uca şifreli kalır.</span><span lang="en">Synapse has no server of its own. At home, traffic only flows on your Wi-Fi, between your own devices. If you turn on access from outside, the connection is set up through your own Tailscale account, and the content stays end-to-end encrypted.</span></p>
-    </div>
-    <div class="sec-grid" data-stagger=".08">
-      <div class="sec reveal"><b>ECDH + AES-256-GCM</b><span lang="tr">uçtan uca şifreleme</span><span lang="en">end-to-end encryption</span></div>
-      <div class="sec reveal"><b>QR · PIN · PAKE</b><span lang="tr">6 haneli PIN ağda hiçbir biçimde gönderilmez; istersen her bağlantıda sorulur</span><span lang="en">the 6-digit PIN never crosses the network in any form; optionally asked on every connection</span></div>
-      <div class="sec reveal"><b>Keystore · Keychain · DPAPI</b><span lang="tr">bağlantı anahtarı ve kaydettiğin bilgisayar parolası cihazda şifreli; parola Face ID ya da parmak iziyle açılır</span><span lang="en">the pairing token and any saved computer password are encrypted on the device; the password opens with Face ID or a fingerprint</span></div>
-      <div class="sec reveal"><b>0</b><span lang="tr">reklam, izleyici ya da bulut yedeği</span><span lang="en">ads, trackers or cloud backups</span></div>
-    </div>
-  </div>
-</section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Platformlar</span><span lang="en">Platforms</span></p>
-      <h2 class="h-l split"><span lang="tr">Telefon, tablet, saat ve bilgisayar</span><span lang="en">Phone, tablet, watch and computer</span></h2>
-    </div>
-    <div class="stack-row" data-stagger=".1">
-      <div class="plat reveal"><div class="em">🤖</div><h3><span lang="tr">Android ve Galaxy Watch</span><span lang="en">Android and Galaxy Watch</span></h3>
-        <ul><li>Kotlin · Jetpack Compose</li><li><span lang="tr">Telefonu bilgisayara taşır; bilgisayarı telefonda açar</span><span lang="en">Brings the phone to the computer, and the computer to the phone</span></li><li><span lang="tr">Wear OS saat kumandası</span><span lang="en">Wear OS watch remote</span></li><li><span lang="tr">Android 9 ve üstü · Wear OS 3 ve üstü</span><span lang="en">Android 9 or later · Wear OS 3 or later</span></li></ul>
-        <a class="btn" href="https://github.com/serkantkn/Synapse-Android"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span> <span class="arr">↗</span></a></div>
-      <div class="plat reveal"><div class="em">💻</div><h3><span lang="tr">Mac uygulaması</span><span lang="en">Mac app</span></h3>
-        <ul><li>Swift · SwiftUI · ScreenCaptureKit</li><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve menü çubuğu paneli</span><span lang="en">Window plus menu bar panel</span></li><li><span lang="tr">macOS 14 Sonoma ve üstü</span><span lang="en">macOS 14 Sonoma or later</span></li></ul>
-        <a class="btn" href="https://github.com/serkantkn/Synapse-Mac"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span> <span class="arr">↗</span></a></div>
-      <div class="plat reveal"><div class="em">🪟</div><h3><span lang="tr">Windows uygulaması</span><span lang="en">Windows app</span></h3>
-        <ul><li>C# · .NET 9 · WinUI 3</li><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve görev çubuğu simgesi</span><span lang="en">Window plus taskbar icon</span></li><li><span lang="tr">Windows 11 · Windows 10 sürüm 2004 ve üstü</span><span lang="en">Windows 11 · Windows 10 version 2004 or later</span></li></ul>
-        <span class="btn off"><span lang="tr">Beta hazırlanıyor</span><span lang="en">Beta in the works</span></span></div>
-      <div class="plat reveal"><div class="em">📱</div><h3><span lang="tr">iPhone, iPad ve Apple Watch</span><span lang="en">iPhone, iPad and Apple Watch</span></h3>
-        <ul><li>Swift · SwiftUI · Liquid Glass</li><li><span lang="tr">Mac'i ve Windows'u kullanır; Android telefonun kişilerini, fotoğraflarını ve dosyalarını gösterir</span><span lang="en">Uses the Mac or Windows PC; shows the Android phone's contacts, photos and files</span></li><li><span lang="tr">Apple Watch kumandası</span><span lang="en">Apple Watch remote</span></li><li><span lang="tr">iOS 18 ve üstü · watchOS 11 ve üstü</span><span lang="en">iOS 18 or later · watchOS 11 or later</span></li></ul>
-        <span class="btn off"><span lang="tr">TestFlight'ta kapalı test</span><span lang="en">Private TestFlight test</span></span></div>
+  <div class="wrap sc sa s-a1" data-pause>
+    <div class="L"><div class="dev ip ls stand"><div class="scr strm">
+      <div class="cps" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#menu"/></svg></div>
+      <div class="note"><b class="nt"><span lang="tr">Cumartesi</span><span lang="en">Saturday</span></b><span class="ntx"><span class="mk"><span lang="tr">Saat 10'da iskelede buluşalım.</span><span lang="en">Meet at the pier at ten.</span></span></span><input type="text" id="winType" maxlength="22" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buraya yaz" data-ph="Buraya yaz|Type here" aria-label="Nota yaz" data-label="Nota yaz|Add to the note"></div>
+      <div class="ctx" role="group" aria-label="Telefonda açılan sağ tık menüsü" data-label="Telefonda açılan sağ tık menüsü|The right-click menu, open on the phone"><button type="button" data-a="bold" aria-pressed="false"><span lang="tr">Kalın</span><span lang="en">Bold</span></button><button type="button" data-a="mark" aria-pressed="false"><span lang="tr">Vurgula</span><span lang="en">Highlight</span></button><button type="button" data-a="big" aria-pressed="false"><span lang="tr">Büyüt</span><span lang="en">Bigger</span></button><button type="button" data-a="strike" aria-pressed="false"><span lang="tr">Üstünü çiz</span><span lang="en">Strike through</span></button></div>
+      <div class="cps r" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#kb"/></svg></div>
+    </div></div></div>
+    <div class="wtr" data-tl><canvas aria-hidden="true"></canvas></div>
+    <div class="R" aria-hidden="true"><div class="mw stand"><div class="mt"><i class="ktl"></i><span lang="tr">Notlar</span><span lang="en">Notes</span></div><div class="note"><b class="nt"><span lang="tr">Cumartesi</span><span lang="en">Saturday</span></b><span class="ntx"><span class="mk"><span lang="tr">Saat 10'da iskelede buluşalım.</span><span lang="en">Meet at the pier at ten.</span></span></span><span class="nty"><span class="ty"></span><i class="kcar"></i></span></div></div>
+      <svg class="kptr" viewBox="0 0 17 24"><path d="M1.500 1.500v17l4.300-3.900 2.700 6.400 3-1.300-2.700-6.200 5.900-.300z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg></div>
+    <div class="wd two" data-park="r">
+      <div><h3><span lang="tr">Pencere ya da tüm ekran</span><span lang="en">A window or the whole screen</span></h3>
+      <p><span lang="tr">Açık pencerelerden birini seç, telefonun ekranına sığacak biçimde gelsin. İstersen ekranın tamamını yayınla.</span><span lang="en">Pick one of the open windows and it fits your phone's screen. Or stream the whole display.</span></p></div>
+      <div><h3><span lang="tr">Dokun, yaz, sağ tıkla</span><span lang="en">Tap, type, right-click</span></h3>
+      <p><span lang="tr">Dokunmak tıklamaktır; telefon klavyesiyle yaz, kısayolları gönder. Sağ tık menüleri ve uygulamanın menü çubuğu telefonda açılır.</span><span lang="en">A tap is a click; type with the phone keyboard and send shortcuts. Right-click menus and the app's menu bar open on the phone.</span></p></div>
     </div>
   </div>
-</section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="privacy reveal">
-      <div class="shield">🔒</div>
-      <div>
-        <h2 class="h-m" style="margin-bottom:14px"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
-        <p><span lang="tr">Synapse hiçbir kişisel veriyi kendi sunucusuna göndermez ya da saklamaz; böyle bir sunucusu yok. Hassas izinler (erişilebilirlik, ekran kaydı, bildirim, telefon ve SMS) yalnızca kendi cihazların arasında yansıtma ve kontrol için kullanılır.</span><span lang="en">Synapse never sends or stores personal data on a server of its own; it has none. Sensitive permissions (accessibility, screen capture, notifications, phone and SMS) are only used for mirroring and control between your own devices.</span></p>
-        <div class="links"><a class="btn ghost" href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></div>
+  <div class="wrap sc sa s-a2">
+    <div class="wd" data-park="r">
+      <h3><span lang="tr">Uygulamaları aç ve kapat</span><span lang="en">Open and quit apps</span></h3>
+      <p><span lang="tr">Bilgisayardaki uygulamalar simgeleriyle listelenir. Kapalı olanı aç, açık olanı kapat; penceresi açılınca doğrudan gelir.</span><span lang="en">The computer's apps are listed with their icons. Open one that isn't running, quit one that is; its window comes up as soon as it opens.</span></p>
+    </div>
+    <div class="L"><div class="lst"><button type="button" class="ar" data-app="not" aria-pressed="true"><span class="ap not"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lines"/></svg></span><span class="nm"><span lang="tr">Notlar</span><span lang="en">Notes</span><small class="s1"><span lang="tr">Açık, kapatmak için dokun</span><span lang="en">Running, tap to quit</span></small><small class="s0"><span lang="tr">Açmak için dokun</span><span lang="en">Tap to open</span></small></span><svg class="i p" viewBox="0 0 24 24" aria-hidden="true"><use href="#pow"/></svg><svg class="i c" viewBox="0 0 24 24" aria-hidden="true"><use href="#ch"/></svg></button><button type="button" class="ar" data-app="web" aria-pressed="true"><span class="ap web"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#comp"/></svg></span><span class="nm"><span lang="tr">Tarayıcı</span><span lang="en">Browser</span><small class="s1"><span lang="tr">Açık, kapatmak için dokun</span><span lang="en">Running, tap to quit</span></small><small class="s0"><span lang="tr">Açmak için dokun</span><span lang="en">Tap to open</span></small></span><svg class="i p" viewBox="0 0 24 24" aria-hidden="true"><use href="#pow"/></svg><svg class="i c" viewBox="0 0 24 24" aria-hidden="true"><use href="#ch"/></svg></button><button type="button" class="ar" data-app="mus" aria-pressed="false"><span class="ap mus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mus"/></svg></span><span class="nm"><span lang="tr">Müzik</span><span lang="en">Music</span><small class="s1"><span lang="tr">Açık, kapatmak için dokun</span><span lang="en">Running, tap to quit</span></small><small class="s0"><span lang="tr">Açmak için dokun</span><span lang="en">Tap to open</span></small></span><svg class="i p" viewBox="0 0 24 24" aria-hidden="true"><use href="#pow"/></svg><svg class="i c" viewBox="0 0 24 24" aria-hidden="true"><use href="#ch"/></svg></button><button type="button" class="ar" data-app="cha" aria-pressed="false"><span class="ap cha"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg></span><span class="nm"><span lang="tr">Mesajlar</span><span lang="en">Messages</span><small class="s1"><span lang="tr">Açık, kapatmak için dokun</span><span lang="en">Running, tap to quit</span></small><small class="s0"><span lang="tr">Açmak için dokun</span><span lang="en">Tap to open</span></small></span><svg class="i p" viewBox="0 0 24 24" aria-hidden="true"><use href="#pow"/></svg><svg class="i c" viewBox="0 0 24 24" aria-hidden="true"><use href="#ch"/></svg></button><button type="button" class="ar" data-app="set" aria-pressed="false"><span class="ap set"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#gear"/></svg></span><span class="nm"><span lang="tr">Ayarlar</span><span lang="en">Settings</span><small class="s1"><span lang="tr">Açık, kapatmak için dokun</span><span lang="en">Running, tap to quit</span></small><small class="s0"><span lang="tr">Açmak için dokun</span><span lang="en">Tap to open</span></small></span><svg class="i p" viewBox="0 0 24 24" aria-hidden="true"><use href="#pow"/></svg><svg class="i c" viewBox="0 0 24 24" aria-hidden="true"><use href="#ch"/></svg></button></div></div>
+    <div class="wtr" data-r="3.6"><canvas aria-hidden="true"></canvas></div>
+    <div class="R" aria-hidden="true"><div class="dockh"><span class="kdk on" data-app="not"><span class="ap not"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lines"/></svg></span></span><span class="kdk on" data-app="web"><span class="ap web"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#comp"/></svg></span></span><span class="kdk" data-app="mus"><span class="ap mus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mus"/></svg></span></span><span class="kdk" data-app="cha"><span class="ap cha"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg></span></span><span class="kdk" data-app="set"><span class="ap set"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#gear"/></svg></span></span></div></div>
+  </div>
+
+  <div class="wrap sc sa s-a3">
+    <div class="wd" data-park="r">
+      <h3 class="xl"><span lang="tr">Mac'te parola pencereleri</span><span lang="en">Password prompts on the Mac</span></h3>
+      <p><span lang="tr">macOS bir işlem için parola isterse uyarı telefona gelir. Bilgisayar parolasını kaydettiysen Face ID ya da parmak iziyle onaylarsın.</span><span lang="en">When macOS asks for your password, the prompt shows up on the phone. If you saved the computer's password, approve it with Face ID or a fingerprint.</span></p>
+    </div>
+    <div class="L"><div class="sheet2"><b><span lang="tr">MacBook Air parola istiyor</span><span lang="en">MacBook Air wants its password</span></b><p><span lang="tr">Yükleyici değişiklik yapmak istiyor.</span><span lang="en">Installer wants to make changes.</span></p>
+      <button type="button" class="fpr" id="passGo"><span class="fpb"><i></i><svg class="i f0" viewBox="0 0 24 24" aria-hidden="true"><use href="#fp"/></svg><svg class="i f1" viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg></span><span class="q0"><span lang="tr">Parmağını dokundur</span><span lang="en">Touch the sensor</span></span><span class="q1"><span lang="tr">Onaylandı</span><span lang="en">Approved</span></span></button></div></div>
+    <div class="wtr" data-r="1.5"><canvas aria-hidden="true"></canvas></div>
+    <div class="R" aria-hidden="true"><div class="dlg2 stand"><span class="klk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg></span><b><span lang="tr">Yükleyici değişiklik yapmak istiyor.</span><span lang="en">Installer wants to make changes.</span></b><p><span lang="tr">İzin vermek için parolanı gir.</span><span lang="en">Enter your password to allow this.</span></p><div class="pf"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="kbt"><span><span lang="tr">Vazgeç</span><span lang="en">Cancel</span></span><span class="kok"><span lang="tr">Tamam</span><span lang="en">OK</span></span></div></div></div>
+  </div>
+
+  <div class="wrap sc sa s-a4">
+    <div class="wd two" data-park="r">
+      <div><h3><span lang="tr">Evden uzaktayken</span><span lang="en">Away from home</span></h3>
+      <p><span lang="tr">İstersen mobil veride de bağlan. Bunun için kendi Tailscale hesabına bir kez giriş yaparsın; VPN kurmana gerek yok.</span><span lang="en">Optionally connect over mobile data too. You sign in to your own Tailscale account once; no VPN to set up.</span></p></div>
+      <div><h3><span lang="tr">Saatten kumanda</span><span lang="en">Remote on your watch</span></h3>
+      <p><span lang="tr">Apple Watch ve Galaxy Watch'tan medya, sunum, touchpad, açık uygulamalar ve kısayollar. Saat telefon üzerinden bağlanır.</span><span lang="en">Media, presentations, a touchpad, open apps and shortcuts from an Apple Watch or Galaxy Watch. The watch connects through the phone.</span></p></div>
+    </div>
+    <div class="L"><div class="wch"><i class="bnd"></i><i class="bnd b"></i><div class="cs"><i class="crw"></i><div class="fc"><span class="tm"><b>Touchpad</b><span class="kclk"></span></span>
+      <button type="button" class="pad" id="pad" aria-label="Saatin dokunmatik yüzeyi. Ok tuşlarıyla imleci oynat, Enter ile tıkla." data-label="Saatin dokunmatik yüzeyi. Ok tuşlarıyla imleci oynat, Enter ile tıkla.|The watch's touchpad. Move the pointer with the arrow keys, click with Enter."><i class="dotf"></i></button></div></div></div><i class="spr pho" aria-hidden="true"></i></div>
+    <div class="wtr" data-tr><canvas aria-hidden="true"></canvas></div>
+    <div class="R" aria-hidden="true"><div class="dsk" id="dsk"><span class="ic on"><span class="ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg></span><span lang="tr">Belgeler</span><span lang="en">Documents</span></span><span class="ic"><span class="ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg></span><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></span><span class="ic"><span class="kpg x">XLS</span><span lang="tr">bütçe.xlsx</span><span lang="en">budget.xlsx</span></span>
+      <svg class="kptr" viewBox="0 0 17 24"><path d="M1.500 1.500v17l4.300-3.900 2.700 6.400 3-1.300-2.700-6.200 5.900-.300z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg></div></div>
+  </div>
+
+  <div class="wrap sc sb s-b1" id="telefon-macte">
+    <div class="wd a" data-park="l">
+      <h2><span lang="tr">Telefonu bilgisayarda kullan</span><span lang="en">Use your phone on the computer</span></h2>
+      <p class="big"><span lang="tr">Bunlar, Android telefon Mac'e ya da Windows'a bağlıyken çalışır.</span><span lang="en">These work while an Android phone is connected to a Mac or Windows PC.</span></p>
+      <h3><span lang="tr">Ekran yansıtma</span><span lang="en">Screen mirroring</span></h3>
+      <p><span lang="tr">Telefonun ekranı bilgisayarda bir pencerede; fare ve klavyeyle kullan.</span><span lang="en">Your phone's screen in a window on the computer; use it with the mouse and keyboard.</span></p>
+    </div>
+    <div class="L" aria-hidden="true"><div class="dev an stand"><div class="scr" id="mirPhone"></div></div></div>
+    <div class="wtr" data-r="9.4" data-tr><canvas aria-hidden="true"></canvas></div>
+    <div class="R"><div class="mw mir stand"><div class="mt"><i class="ktl"></i><span>Galaxy S24 FE</span></div><div class="scr" id="mirMac"></div>
+      <div class="nav"><button type="button" data-nav="back" aria-label="Geri" data-label="Geri|Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#nb"/></svg></button><button type="button" data-nav="home" aria-label="Ana ekran" data-label="Ana ekran|Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#nh"/></svg></button><button type="button" data-nav="rec" aria-label="Son uygulamalar" data-label="Son uygulamalar|Recents"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#nr"/></svg></button></div></div></div>
+    <div class="wd b aft" data-park="l">
+      <h3><span lang="tr">Uzaktan kontrol</span><span lang="en">Remote control</span></h3>
+      <p><span lang="tr">Fareyle dokun, kaydır; geri, ana ekran ve son uygulamalar düğmeleri bilgisayardan.</span><span lang="en">Tap and scroll with the mouse; back, home and recents buttons from the computer.</span></p>
+    </div>
+  </div>
+
+  <div class="wrap sc sb s-b2">
+    <div class="wd n" data-park="l">
+      <h3><span lang="tr">Bildirimler ve yanıt</span><span lang="en">Notifications and replies</span></h3>
+      <p><span lang="tr">Telefonun bildirimleri macOS ya da Windows bildirimi olarak, uygulama simgeleriyle. Mesajlara bilgisayardan yanıt ver.</span><span lang="en">Your phone's notifications as macOS or Windows notifications, with app icons. Reply to messages from the computer.</span></p>
+    </div>
+    <div class="L"><div class="lst flt"><b class="lh"><span lang="tr">Mac'e giden bildirimler</span><span lang="en">Notifications sent to the Mac</span></b><button type="button" class="kfr" role="switch" aria-checked="true" data-f="cha"><span class="ap cha"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg></span><span class="nm"><span lang="tr">Mesajlar</span><span lang="en">Messages</span></span><i class="ksw"></i></button><button type="button" class="kfr" role="switch" aria-checked="true" data-f="tel"><span class="ap tel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tel"/></svg></span><span class="nm"><span lang="tr">Telefon</span><span lang="en">Phone</span></span><i class="ksw"></i></button><button type="button" class="kfr" role="switch" aria-checked="true" data-f="cal"><span class="ap cal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><span class="nm"><span lang="tr">Takvim</span><span lang="en">Calendar</span></span><i class="ksw"></i></button><button type="button" class="kfr" role="switch" aria-checked="false" data-f="eml"><span class="ap eml"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mail"/></svg></span><span class="nm"><span lang="tr">E-posta</span><span lang="en">Email</span></span><i class="ksw"></i></button></div><div class="sent" hidden></div></div>
+    <div class="wtr" data-tl><canvas aria-hidden="true"></canvas></div>
+    <div class="R"><div class="nc" id="nc"></div>
+      <form class="rpl" id="rpl"><input type="text" maxlength="40" autocomplete="off" placeholder="Yanıt yaz" data-ph="Yanıt yaz|Reply" aria-label="Yanıt" data-label="Yanıt|Reply"><button type="submit" aria-label="Gönder" data-label="Gönder|Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button></form></div>
+    <div class="wd f aft" data-park="l">
+      <h3><span lang="tr">Bildirim filtresi</span><span lang="en">Notification filter</span></h3>
+      <p><span lang="tr">Bilgisayara hangi uygulamaların bildirimlerinin gideceğini sen seç.</span><span lang="en">Choose which apps' notifications reach the computer.</span></p>
+    </div>
+    <div class="wd c aft" data-park="l">
+      <h3><span lang="tr">Arama ve SMS</span><span lang="en">Calls and SMS</span></h3>
+      <p><span lang="tr">Gelen aramalar ve SMS'ler anında bilgisayar ekranında. Bilgisayardan geri ara, SMS yaz.</span><span lang="en">Incoming calls and SMS show up on the computer instantly. Call back and text from there.</span></p>
+    </div>
+  </div>
+
+  <div class="wrap sc sb s-b3">
+    <div class="bank l" data-park="r">
+      <div class="wd two">
+        <div><h3><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></h3>
+        <p><span lang="tr">Telefondaki son fotoğrafları bilgisayarda gör, indir ya da sil.</span><span lang="en">Browse, download or delete your phone's recent photos from the computer.</span></p></div>
+        <div><h3><span lang="tr">Linkler iki yönde</span><span lang="en">Links both ways</span></h3>
+        <p><span lang="tr">Telefonun paylaş menüsünden bir bağlantıyı bilgisayarda aç; bilgisayardan telefona link gönder, bildirime dokununca açılsın.</span><span lang="en">Open a link on the computer from the phone's share menu, or send one to the phone and tap the notification to open it.</span></p></div>
+      </div>
+      <div class="L"><div class="thm"><button type="button" data-p="1" aria-label="Fotoğraf 1" data-label="Fotoğraf 1|Photo 1"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#ph1"/></svg></button><button type="button" data-p="2" aria-label="Fotoğraf 2" data-label="Fotoğraf 2|Photo 2"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#ph2"/></svg></button><button type="button" data-p="3" aria-label="Fotoğraf 3" data-label="Fotoğraf 3|Photo 3"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#ph3"/></svg></button><button type="button" data-p="4" aria-label="Fotoğraf 4" data-label="Fotoğraf 4|Photo 4"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#ph4"/></svg></button></div>
+        <form class="cb" data-side="0"><input type="text" id="cb0" maxlength="40" autocomplete="off" aria-label="Telefonun panosu" data-label="Telefonun panosu|The phone's clipboard"><button type="submit"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></form>
+        <button type="button" class="shr" id="shr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#link"/></svg><span><span lang="tr">Mac'te aç</span><span lang="en">Open on the Mac</span><small>serkantkn.github.io</small></span></button>
+        <div class="fold"><span class="ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg></span><span><b><span lang="tr">İndirilenler/<wbr>Synapse</span><span lang="en">Downloads/<wbr>Synapse</span></b><small id="fold"><span lang="tr">Boş</span><span lang="en">Empty</span></small></span></div></div>
+    </div>
+    <div class="wtr free" data-tl data-tr><canvas aria-hidden="true"></canvas></div>
+    <div class="bank r" data-park="l">
+      <div class="R"><div class="pv" id="pvw" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#ph3"/></svg></div>
+        <div class="fnd"><button type="button" data-file="0"><span class="kpg">PDF</span><span lang="tr">rapor.pdf</span><span lang="en">report.pdf</span></button><button type="button" data-file="1"><span class="kpg x">XLS</span><span lang="tr">bütçe.xlsx</span><span lang="en">budget.xlsx</span></button></div>
+        <form class="cb km" data-side="1"><input type="text" id="cb1" maxlength="40" autocomplete="off" aria-label="Mac'in panosu" data-label="Mac'in panosu|The Mac's clipboard"><button type="submit"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></form>
+        <div class="brw"><div class="mt"><i class="ktl"></i><span class="url" id="url">serkantkn.github.io</span></div><button type="button" id="toPhone"><span lang="tr">Telefona gönder</span><span lang="en">Send to phone</span></button></div></div>
+      <div class="wd two">
+        <div><h3><span lang="tr">Ortak pano</span><span lang="en">Shared clipboard</span></h3>
+        <p><span lang="tr">Bir yerde kopyala, öbür cihazda yapıştır.</span><span lang="en">Copy on one device, paste on the other.</span></p></div>
+        <div><h3><span lang="tr">Dosya aktarımı</span><span lang="en">File transfer</span></h3>
+        <p><span lang="tr">Finder'dan ya da Dosya Gezgini'nden Synapse'e sürükle; dosya telefonda İndirilenler/Synapse klasörüne düşer.</span><span lang="en">Drag from Finder or File Explorer onto Synapse; the file lands in Downloads/Synapse on the phone.</span></p></div>
       </div>
     </div>
   </div>
-</section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow reveal"><span lang="tr">Diğer projeler</span><span lang="en">Other projects</span></p>
-    <div class="pager" data-stagger=".08">
-      <a class="reveal" href="../pocketfarm/index.html" style="--pc:var(--farm)"><img src="../../assets/icons/pocketfarm.png" alt=""><span><b>PocketFarm</b><small lang="tr">Çiftlik oyunu</small><small lang="en">Farming game</small></span></a>
-      <a class="reveal" href="../zeta/index.html" style="--pc:var(--zeta)"><img src="../../assets/icons/zeta.png" alt=""><span><b>Zeta</b><small lang="tr">Arayüz paketi</small><small lang="en">Interface suite</small></span></a>
-      <a class="reveal" href="../runehold/index.html" style="--pc:var(--rune)"><img src="../../assets/icons/runehold.png" alt=""><span><b>Runehold</b><small lang="tr">Aksiyon RPG</small><small lang="en">Action RPG</small></span></a>
+  <div class="wrap sc sb s-b4" data-pause>
+    <div class="wd a" data-park="l">
+      <h3><span lang="tr">Pil ve menü çubuğu</span><span lang="en">Battery and menu bar</span></h3>
+      <p><span lang="tr">Telefonun pili ve duvar kağıdı bilgisayarda görünür. Mac'te menü çubuğu panelinden sayılar, çalan şarkı ve hızlı işlemler.</span><span lang="en">The phone's battery and wallpaper show on the computer. On the Mac, the menu bar panel has counts, what's playing and quick actions.</span></p>
+    </div>
+    <div class="bar" aria-hidden="true"><b>Finder</b><span lang="tr">Dosya</span><span lang="en">File</span><span lang="tr">Düzen</span><span lang="en">Edit</span><span lang="tr">Görünüm</span><span lang="en">View</span><i></i><svg class="i sy" viewBox="0 0 24 24" aria-hidden="true"><use href="#syn"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wifi"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#bat"/></svg><span class="kclk"></span></div>
+    <div class="L"><div class="dev an stand" id="ringDev"><div class="scr plr"><div class="kcov"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mus"/></svg></div><b class="song"></b><small>Mavi Kuşlar</small><div class="kpb"><i></i></div><div class="kring"><span class="kbl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg></span><b><span lang="tr">Telefonun aranıyor</span><span lang="en">Finding your phone</span></b><button type="button" class="stopb"><span lang="tr">Durdur</span><span lang="en">Stop</span></button></div></div></div></div>
+    <div class="wtr" data-tr><canvas aria-hidden="true"></canvas></div>
+    <div class="R"><div class="pan">
+        <div class="ph"><span class="ap syn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#syn"/></svg></span><div><b>Galaxy S24 FE</b><small><span lang="tr">Bağlı, %82</span><span lang="en">Connected, 82%</span></small></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#bat"/></svg></div>
+        <div class="cnt"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tel"/></svg><b>2</b><span lang="tr">Çağrı</span><span lang="en">Calls</span></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg><b>2</b>SMS</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg><b>2</b><span lang="tr">Bildirim</span><span lang="en">Alerts</span></span></div>
+        <div class="now"><span class="kart"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mus"/></svg></span><div><b class="song"></b><small>Mavi Kuşlar</small></div><span class="tra"><button type="button" data-m="prev" aria-label="Önceki" data-label="Önceki|Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv"/></svg></button><button type="button" data-m="play" aria-label="Oynat, duraklat" data-label="Oynat, duraklat|Play, pause"><svg class="i ipa" viewBox="0 0 24 24" aria-hidden="true"><use href="#pau"/></svg><svg class="i ipl" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg></button><button type="button" data-m="next" aria-label="Sonraki" data-label="Sonraki|Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#nx"/></svg></button></span></div>
+        <button type="button" class="find" id="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#spk"/></svg><span class="q0"><span lang="tr">Telefonu bul</span><span lang="en">Find my phone</span></span><span class="q1"><span lang="tr">Durdur</span><span lang="en">Stop</span></span></button>
+      </div></div>
+    <div class="wd two aft" data-park="l">
+      <div><h3><span lang="tr">Şimdi Çalıyor</span><span lang="en">Now Playing</span></h3>
+      <p><span lang="tr">Telefonda çalan şarkı kapağıyla bilgisayarda; duraklat, ileri, geri ve ses oradan.</span><span lang="en">What's playing on the phone, with cover art, on the computer; pause, skip and volume from there.</span></p></div>
+      <div><h3><span lang="tr">Telefonu bul</span><span lang="en">Find my phone</span></h3>
+      <p><span lang="tr">Bilgisayardaki düğmeyle telefon sesi açılıp çalar ve titrer; iki taraftan da durdurulur.</span><span lang="en">One button on the computer turns the volume up and makes the phone ring and vibrate; stop it from either side.</span></p></div>
     </div>
   </div>
 </section>
 
-<script src="../../assets/site.js?v=7"></script>
-<script src="stage.js?v=2"></script>
-<script>
-(function () {
-  var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* neural net background */
-  var cv = document.getElementById("net"), ctx = cv.getContext("2d"), pts = [], W, H, DPR = Math.min(devicePixelRatio || 1, 1.5), run = false;
-  function size() { var r = cv.getBoundingClientRect(); W = cv.width = r.width * DPR; H = cv.height = r.height * DPR; }
-  size(); addEventListener("resize", size);
-  for (var i = 0; i < 60; i++) pts.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0006, vy: (Math.random() - .5) * .0006 });
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    var D = 150 * DPR, D2 = D * D;
-    for (var a = 0; a < pts.length; a++) {
-      var p = pts[a];
-      if (!REDUCED) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > 1) p.vx *= -1; if (p.y < 0 || p.y > 1) p.vy *= -1; }
-      for (var b = a + 1; b < pts.length; b++) {
-        var q = pts[b], dx = (p.x - q.x) * W, dy = (p.y - q.y) * H, d2 = dx * dx + dy * dy;
-        if (d2 < D2) { var d = Math.sqrt(d2); ctx.strokeStyle = "rgba(45,212,191," + (1 - d / D) * .3 + ")"; ctx.lineWidth = DPR; ctx.beginPath(); ctx.moveTo(p.x * W, p.y * H); ctx.lineTo(q.x * W, q.y * H); ctx.stroke(); }
-      }
-      ctx.fillStyle = "rgba(190,240,232,.8)"; ctx.beginPath(); ctx.arc(p.x * W, p.y * H, 2 * DPR, 0, 7); ctx.fill();
-    }
-    if (run) requestAnimationFrame(draw);
-  }
-  if (REDUCED) draw(); else ST.onScreen(cv, function (on) { if (on && !run) { run = true; requestAnimationFrame(draw); } else if (!on) run = false; });
-})();
-</script>
+<section class="strait wx" id="windows">
+  <svg class="shores" aria-hidden="true"></svg>
+
+  <div class="wrap sc sb s-w0" data-park="l" data-always>
+    <div class="wd a">
+      <h2><span lang="tr">Şimdi Windows'ta da</span><span lang="en">Now on Windows too</span></h2>
+      <p class="big"><span lang="tr">Mac'teki köprünün aynısı, Windows için baştan yazıldı. Yukarıdakilerin yanında:</span><span lang="en">The same bridge as on the Mac, written from scratch for Windows. On top of everything above:</span></p>
+    </div>
+    <div class="wd b">
+        <h3><span lang="tr">Windows 11 görünümü</span><span lang="en">At home on Windows 11</span></h3>
+        <p><span lang="tr">Mica zemin, Fluent denetimler, açık ve koyu tema. Pencereyi kapatınca görev çubuğundaki simgesinde çalışmayı sürdürür.</span><span lang="en">Mica, Fluent controls, light and dark themes. Close the window and it keeps running from its taskbar icon.</span></p>
+    </div>
+    <i class="wx-shd stand" aria-hidden="true"></i>
+    <div class="wx-app" id="wxApp">
+      <img class="on" data-zoom src="img/win-pano.webp" alt="Synapse Windows: pano" data-alt="Synapse Windows: pano|Synapse on Windows: dashboard" width="1086" height="773" loading="lazy">
+      <img class="" data-zoom src="img/win-bildirimler.webp" alt="Synapse Windows: bildirimler" data-alt="Synapse Windows: bildirimler|Synapse on Windows: notifications" width="1086" height="773" loading="lazy">
+      <img class="" data-zoom src="img/win-mesajlar.webp" alt="Synapse Windows: mesajlar" data-alt="Synapse Windows: mesajlar|Synapse on Windows: messages" width="1086" height="773" loading="lazy">
+      <img class="" data-zoom src="img/win-fotograflar.webp" alt="Synapse Windows: fotoğraflar" data-alt="Synapse Windows: fotoğraflar|Synapse on Windows: photos" width="1086" height="773" loading="lazy">
+      <div class="wx-side" aria-hidden="true"><i data-w="0"></i><i data-w="2"></i><i data-w="1"></i><i data-w="3"></i><i data-w="m"></i></div>
+      <button type="button" class="wx-x" aria-label="Pencereyi kapat" data-label="Pencereyi kapat|Close the window"><i></i></button>
+      <svg class="wx-ptr" viewBox="0 0 17 24" aria-hidden="true"><path d="M1.500 1.500v17l4.300-3.900 2.700 6.400 3-1.300-2.700-6.200 5.900-.300z" fill="#fff" stroke="#111" stroke-width="1.300" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="wx-mir stand" id="wxMir"><img class="on" data-zoom src="img/win-yansitma.webp" alt="Synapse Windows: ekran yansıtma penceresi" data-alt="Synapse Windows: ekran yansıtma penceresi|Synapse on Windows: the screen mirroring window" width="366" height="742" loading="lazy"></div>
+    <div class="wx-bar" id="wxBar" role="group" aria-label="Görev çubuğu" data-label="Görev çubuğu|Taskbar">
+      <button type="button" data-w="0" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#hom"/></svg><span class="cp"><span lang="tr">Pano: bağlı telefon, son arama ve mesaj, çalan şarkı</span><span lang="en">Dashboard: the phone, last call and message, now playing</span></span></button>
+      <button type="button" data-w="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg><span class="cp"><span lang="tr">Bildirimler ve hızlı yanıt</span><span lang="en">Notifications and quick replies</span></span></button>
+      <button type="button" data-w="2" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg><span class="cp"><span lang="tr">Windows'tan SMS</span><span lang="en">Texting from Windows</span></span></button>
+      <button type="button" data-w="3" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#pic"/></svg><span class="cp"><span lang="tr">Telefondaki son fotoğraflar</span><span lang="en">Recent photos on the phone</span></span></button>
+      <button type="button" data-w="m" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mir"/></svg><span class="cp"><span lang="tr">Telefon, kendi penceresinde</span><span lang="en">The phone in its own window</span></span></button>
+      <button type="button" class="wx-tray" id="wxTray" aria-label="Synapse çalışıyor. Penceresini aç" data-label="Synapse çalışıyor. Penceresini aç|Synapse is running. Open its window"><span class="ap syn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#syn"/></svg></span><span class="wx-tip" aria-hidden="true"><span lang="tr">Synapse çalışıyor</span><span lang="en">Synapse is running</span></span></button>
+      <span class="wx-ck" aria-hidden="true"><span class="kclk"></span></span>
+    </div>
+  </div>
+
+  <div class="wrap sc s-w1">
+    <div class="wd p two" data-park="r">
+      <div><h3><span lang="tr">Akıcı aktarım</span><span lang="en">Smooth streaming</span></h3>
+        <p><span lang="tr">Görüntü ekran kartında HEVC ya da H.264 olarak kodlanır. Bağlantı zayıflayınca kalite kendiliğinden ayarlanır.</span><span lang="en">Video is encoded on the graphics card as HEVC or H.264, and the quality adapts when the connection gets weaker.</span></p></div>
+      <div><h3><span lang="tr">Menüler ve iletişim kutuları</span><span lang="en">Menus and dialogs</span></h3>
+        <p><span lang="tr">Sağ tık menüleri ve klasik uygulamaların menü çubuğu telefonda açılır. Pencerenin önüne çıkan iletişim kutusu da görüntüye katılır.</span><span lang="en">Right-click menus and classic apps' menu bars open on the phone. A dialog that pops up over the window joins the picture too.</span></p></div>
+      <div><h3><span lang="tr">Kendi kısayolların</span><span lang="en">Your own shortcuts</span></h3>
+        <p><span lang="tr">Ayarlar'da program, dosya, klasör ya da bağlantı ekle; saatindeki kumandadan tek dokunuşla aç.</span><span lang="en">Add programs, files, folders or links in Settings and open them with one tap from the remote on your watch.</span></p></div>
+      <div><h3><span lang="tr">Kilitle, uyut, karart</span><span lang="en">Lock, sleep, screen off</span></h3>
+        <p><span lang="tr">Bilgisayarı saatten kilitle, uyut ya da ekranını kapat. Ses ve medya tuşları da orada.</span><span lang="en">Lock the PC, put it to sleep or turn its screen off from your watch. Volume and media keys are there too.</span></p></div>
+    </div>
+    <div class="L">
+      <div class="dev an stand wx-ph"><div class="scr">
+        <div class="cps" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#kb"/></svg></div>
+        <div class="wx-np"><div class="wx-tt"><span><span lang="tr">*liste.txt</span><span lang="en">*list.txt</span></span></div><div class="wx-mb" aria-hidden="true"><span lang="tr">Dosya</span><span lang="en">File</span><span lang="tr">Düzen</span><span lang="en">Edit</span><span lang="tr">Görünüm</span><span lang="en">View</span><span lang="tr">Yardım</span><span lang="en">Help</span></div><p><span lang="tr">Ekmek, peynir, zeytin</span><span lang="en">Bread, cheese, olives</span></p></div>
+        <div class="wx-mn" role="group" aria-label="Telefonda açılan Dosya menüsü" data-label="Telefonda açılan Dosya menüsü|The File menu, open on the phone"><button type="button" data-m="new"><span lang="tr">Yeni pencere</span><span lang="en">New window</span></button><button type="button" data-m="prt"><span lang="tr">Yazdır</span><span lang="en">Print</span></button><button type="button" data-m="cls"><span lang="tr">Kapat</span><span lang="en">Close</span></button></div>
+        <div class="wx-dg"><b></b><span><button type="button" class="y"></button><button type="button" class="n"></button></span></div>
+      </div><div class="sent" hidden></div></div>
+      <div class="wx-wa"><i class="bnd"></i><i class="bnd b"></i><div class="cs"><div class="fc" role="group" aria-label="Saatteki kumanda" data-label="Saatteki kumanda|The remote on the watch"><button type="button" data-k="lock" aria-label="Bilgisayarı kilitle" data-label="Bilgisayarı kilitle|Lock the PC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg></button><button type="button" data-k="app" aria-label="Programı aç: Hesap Makinesi" data-label="Programı aç: Hesap Makinesi|Open a program: Calculator"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#calc"/></svg></button><button type="button" data-k="doc" aria-label="Dosyayı aç: bütçe.xlsx" data-label="Dosyayı aç: bütçe.xlsx|Open a file: budget.xlsx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#doc"/></svg></button><button type="button" data-k="fol" aria-label="Klasörü aç: Belgeler" data-label="Klasörü aç: Belgeler|Open a folder: Documents"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg></button><button type="button" data-k="web" aria-label="Bağlantıyı aç: serkantkn.github.io" data-label="Bağlantıyı aç: serkantkn.github.io|Open a link: serkantkn.github.io"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#link"/></svg></button><button type="button" data-k="slp" aria-label="Bilgisayarı uyut" data-label="Bilgisayarı uyut|Put the PC to sleep"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon"/></svg></button><button type="button" data-k="off" aria-label="Ekranı kapat" data-label="Ekranı kapat|Turn the screen off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#scoff"/></svg></button></div></div></div>
+    </div>
+    <div class="wtr" data-level data-tr><canvas aria-hidden="true"></canvas></div>
+    <div class="wd r aft" data-park="l">
+        <h3><span lang="tr">Bildirimden yanıt</span><span lang="en">Reply from the notification</span></h3>
+        <p><span lang="tr">Telefona gelen mesaj Windows bildirimi olarak açılır. Yanıtını bildirimin içindeki kutuya yaz, telefondan gitsin.</span><span lang="en">A message on the phone opens as a Windows notification. Type your answer in its reply box and the phone sends it.</span></p>
+      <p class="small"><span lang="tr">Görsellerdeki adlar, numaralar ve fotoğraflar örnek veridir. Telefondan parola onayı yalnızca Mac'te var; Windows kendi güvenlik pencerelerini öbür uygulamalara kapatır.</span><span lang="en">Names, numbers and photos in the screenshots are sample data. Approving passwords from the phone is Mac only; Windows keeps its security prompts closed to other apps.</span></p>
+    </div>
+    <div class="R"><div class="wx-pc stand" data-pause><div class="wx-sc" id="wxSc">
+      <svg class="wal" viewBox="0 0 320 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0F3D5C" d="M0 0h320v280H0z"/><path fill="#164F75" d="M0 74l40 20 60-30 40 20 80-40 60 30 40-20v226H0z"/><path fill="#1C6A9A" d="M0 134l60-30 40 20 60-30 60 30 40-20 60 30v146H0z"/><path fill="#5C9FC6" d="M0 176l40 20 80-40 60 30 60-30 80 40v84H0z"/><path fill="#DCEBF3" d="M0 236l60-30 60 30 40-20 60 30 60-30 40 20v44H0z"/></svg>
+      <div class="wx-desk" aria-hidden="true">
+        <div class="wx-np m1"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lines"/></svg><span><span lang="tr">*liste.txt - Not Defteri</span><span lang="en">*list.txt - Notepad</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-mb"><span lang="tr">Dosya</span><span lang="en">File</span><span lang="tr">Düzen</span><span lang="en">Edit</span><span lang="tr">Görünüm</span><span lang="en">View</span><span lang="tr">Yardım</span><span lang="en">Help</span></div><p><span lang="tr">Ekmek, peynir, zeytin</span><span lang="en">Bread, cheese, olives</span></p><div class="wx-dg"><b></b><span><i class="y"></i><i class="n"></i></span></div></div>
+        <div class="wx-ow" data-k="new"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lines"/></svg><span><span lang="tr">Adsız - Not Defteri</span><span lang="en">Untitled - Notepad</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-mb"><span lang="tr">Dosya</span><span lang="en">File</span><span lang="tr">Düzen</span><span lang="en">Edit</span><span lang="tr">Görünüm</span><span lang="en">View</span><span lang="tr">Yardım</span><span lang="en">Help</span></div><p></p></div>
+        <div class="wx-ow" data-k="app"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#calc"/></svg><span><span lang="tr">Hesap Makinesi</span><span lang="en">Calculator</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-ca"><b>1.086</b><i>7</i><i>8</i><i>9</i><i>4</i><i>5</i><i>6</i><i>1</i><i>2</i><i>3</i></div></div>
+        <div class="wx-ow" data-k="doc"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#doc"/></svg><span><span lang="tr">bütçe.xlsx</span><span lang="en">budget.xlsx</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-xl"><i></i></div></div>
+        <div class="wx-ow" data-k="fol"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg><span><span lang="tr">Belgeler</span><span lang="en">Documents</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-fo"><span class="kpg">PDF</span><span class="kpg x">XLS</span></div></div>
+        <div class="wx-ow" data-k="web"><div class="wx-tt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#comp"/></svg><span>serkantkn.github.io</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></div><div class="wx-we"><b>Serkan Tiken</b></div></div>
+      </div>
+      <div class="wx-to"><div class="hd"><span class="ap cha"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#msg"/></svg></span><span><span lang="tr">Mesajlar</span><span lang="en">Messages</span></span></div><b class="wn"></b><p class="wm2"></p>
+        <form class="wx-re"><input type="text" maxlength="40" autocomplete="off" placeholder="Yanıt yaz" data-ph="Yanıt yaz|Reply" aria-label="Bildirimdeki yanıt kutusu" data-label="Bildirimdeki yanıt kutusu|Reply box in the notification"><button type="submit" aria-label="Gönder" data-label="Gönder|Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button></form></div>
+      <div class="wx-tb" aria-hidden="true"><span class="c"><svg class="i st" viewBox="0 0 24 24" aria-hidden="true"><use href="#sta"/></svg><span class="ap fol"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#fol"/></svg></span><span class="ap web"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#comp"/></svg></span><span class="ap not on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lines"/></svg></span></span><span class="t"><span class="ap syn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#syn"/></svg></span><span class="kclk"></span></span></div>
+      <div class="wx-lk" aria-hidden="true"><b class="kclk"></b><span id="wxDate"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg></div>
+      <i class="wx-of" aria-hidden="true"></i>
+    </div><i class="wx-led" aria-hidden="true"></i></div></div>
+  </div>
+</section>
+
+<section class="shots" id="ekranlar">
+  <div class="wrap">
+    <div class="sh-h">
+      <h2><span lang="tr">Mac uygulaması</span><span lang="en">The Mac app</span></h2>
+      <p><span lang="tr">Görseller uygulamaların tanıtım kipinden; adlar, numaralar ve içerik örnek veridir.</span><span lang="en">Taken in the apps' demo mode; names, numbers and content are sample data.</span></p>
+    </div>
+    <div class="pile" id="pile"><div class="pls">
+      <img class="p-mir" data-zoom src="img/mac-yansitma.webp" alt="Synapse Mac: ekran yansıtma" data-alt="Synapse Mac: ekran yansıtma|Synapse on the Mac: screen mirroring" width="1600" height="1058" loading="lazy">
+      <img class="p-not" data-zoom src="img/mac-bildirimler.webp" alt="Synapse Mac: bildirimler" data-alt="Synapse Mac: bildirimler|Synapse on the Mac: notifications" width="1600" height="1159" loading="lazy">
+      <img class="p-msg" data-zoom src="img/mac-mesajlar.webp" alt="Synapse Mac: mesajlar" data-alt="Synapse Mac: mesajlar|Synapse on the Mac: messages" width="1600" height="1159" loading="lazy">
+      <img class="p-pan" data-zoom src="img/mac-pano.webp" alt="Synapse Mac: pano" data-alt="Synapse Mac: pano|Synapse on the Mac: dashboard" width="1600" height="1159" loading="lazy">
+      <img class="p-men" data-zoom src="img/mac-menu.webp" alt="Synapse menü çubuğu paneli" data-alt="Synapse menü çubuğu paneli|The Synapse menu bar panel" width="680" height="830" loading="lazy">
+      </div>
+      <div class="wm" role="group" aria-label="Pencereler" data-label="Pencereler|Windows">
+        <button type="button" data-w="p-pan" aria-pressed="true"><span lang="tr">Pano: bağlı telefon, son arama ve mesaj, çalan şarkı</span><span lang="en">Dashboard: the phone, last call and message, now playing</span></button>
+        <button type="button" data-w="p-men" aria-pressed="false"><span lang="tr">Menü çubuğu paneli</span><span lang="en">The menu bar panel</span></button>
+        <button type="button" data-w="p-msg" aria-pressed="false"><span lang="tr">Mac'ten SMS</span><span lang="en">Texting from the Mac</span></button>
+        <button type="button" data-w="p-not" aria-pressed="false"><span lang="tr">Bildirimler ve hızlı yanıt</span><span lang="en">Notifications and quick replies</span></button>
+        <button type="button" data-w="p-mir" aria-pressed="false"><span lang="tr">Ekran yansıtmayı başlat</span><span lang="en">Starting screen mirroring</span></button>
+      </div>
+    </div>
+    <h2 class="h-ph"><span lang="tr">Telefondaki uygulama</span><span lang="en">The phone app</span></h2>
+  </div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telefon ekran görüntüleri" data-label="Telefon ekran görüntüleri|Phone screenshots">
+    <figure><div class="dev ip"><img src="img/ios-bilgisayar.webp" alt="Synapse iPhone: bilgisayar ekranı" data-alt="Synapse iPhone: bilgisayar ekranı|Synapse on iPhone: the computer screen" width="600" height="1304" loading="lazy" data-zoom></div><figcaption><span lang="tr">iPhone: bağlı Mac</span><span lang="en">iPhone: the connected Mac</span></figcaption></figure>
+    <figure><div class="dev ip"><img src="img/ios-uygulamalar.webp" alt="Synapse iPhone: Mac pencereleri" data-alt="Synapse iPhone: Mac pencereleri|Synapse on iPhone: the Mac's windows" width="600" height="1304" loading="lazy" data-zoom></div><figcaption><span lang="tr">Tüm ekran ve açık pencereler</span><span lang="en">The whole screen and open windows</span></figcaption></figure>
+    <figure><div class="dev ip"><img src="img/ios-uygulamalar-alt.webp" alt="Synapse iPhone: Mac uygulamaları" data-alt="Synapse iPhone: Mac uygulamaları|Synapse on iPhone: the Mac's apps" width="600" height="1304" loading="lazy" data-zoom></div><figcaption><span lang="tr">Uygulamaları aç ya da kapat</span><span lang="en">Open or quit apps</span></figcaption></figure>
+    <figure><div class="dev ip"><img src="img/ios-bilgisayar-koyu.webp" alt="Synapse iPhone: koyu tema" data-alt="Synapse iPhone: koyu tema|Synapse on iPhone: dark mode" width="600" height="1304" loading="lazy" data-zoom></div><figcaption><span lang="tr">Koyu temada</span><span lang="en">In dark mode</span></figcaption></figure>
+    <figure><div class="dev an"><img src="img/android-ana.webp" alt="Synapse Android: ana ekran" data-alt="Synapse Android: ana ekran|Synapse on Android: home screen" width="600" height="1333" loading="lazy" data-zoom></div><figcaption><span lang="tr">Android: Mac'e bağlı</span><span lang="en">Android: connected to the Mac</span></figcaption></figure>
+    <figure><div class="dev an"><img src="img/android-uygulamalar.webp" alt="Synapse Android: Mac pencereleri" data-alt="Synapse Android: Mac pencereleri|Synapse on Android: the Mac's windows" width="600" height="1333" loading="lazy" data-zoom></div><figcaption><span lang="tr">Android'de "Bilgisayarı kullan"</span><span lang="en">"Use the computer" on Android</span></figcaption></figure>
+    <figure><div class="dev an"><img src="img/android-uygulamalar-alt.webp" alt="Synapse Android: Mac uygulamaları" data-alt="Synapse Android: Mac uygulamaları|Synapse on Android: the Mac's apps" width="600" height="1333" loading="lazy" data-zoom></div><figcaption><span lang="tr">Açık ve kapalı uygulamalar</span><span lang="en">Running and other apps</span></figcaption></figure>
+    <figure><div class="dev an"><img src="img/android-ana-alt.webp" alt="Synapse Android: eşli bilgisayarlar" data-alt="Synapse Android: eşli bilgisayarlar|Synapse on Android: paired computers" width="600" height="1333" loading="lazy" data-zoom></div><figcaption><span lang="tr">Eşli bilgisayarlar, ev dışından erişim</span><span lang="en">Paired computers, access from outside</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="plot secu" id="guvenlik">
+  <i class="edge" data-seed="17"></i>
+  <div class="sealbox"><div class="wrap"><div class="say2">
+    <h2><span lang="tr">Verin senin cihazlarında</span><span lang="en">Your data stays on your devices</span></h2>
+    <p class="big"><span lang="tr">Synapse'in bir sunucusu yok. Evde trafik yalnızca senin <span class="nb">Wi-Fi</span> ağında, senin cihazların arasında akar. Ev dışından erişimi açarsan bağlantı kendi Tailscale hesabın üzerinden kurulur, ama içerik yine uçtan uca şifreli kalır.</span><span lang="en">Synapse has no server of its own. At home, traffic only flows on your Wi-Fi, between your own devices. If you turn on access from outside, the connection is set up through your own Tailscale account, and the content stays <span class="nb">end-to-end</span> encrypted.</span></p></div></div>
+    <div class="sealc" aria-hidden="true"><canvas id="sealStill"></canvas><canvas id="seal"></canvas></div>
+  </div>
+  <div class="wrap">
+    <form class="cry" id="cry">
+      <div><label for="cryIn"><span lang="tr">Telefonda yazdığın</span><span lang="en">What you write on the phone</span></label><div class="cin"><input id="cryIn" type="text" maxlength="48" autocomplete="off" spellcheck="false"><button class="btn" type="submit"><span lang="tr">Gönder</span><span lang="en">Send</span></button></div></div>
+      <div><p class="cl"><span lang="tr">Yolda görünen</span><span lang="en">What travels</span></p><p class="res" id="cryMid"></p></div>
+      <div><p class="cl"><span lang="tr">Bilgisayarda açılan</span><span lang="en">What the computer opens</span></p><p class="res" id="cryOut"></p></div>
+    </form>
+    <p class="small cn"><span lang="tr">Bu örneği tarayıcın aynı iki yöntemle şifreler: anahtar için ECDH, metin için AES-256-GCM. Yazdığın hiçbir yere gönderilmez.</span><span lang="en">Your browser encrypts this example with the same two methods: ECDH for the key, AES-256-GCM for the text. What you type isn't sent anywhere.</span></p>
+    <dl class="fac">
+      <div><dt>ECDH + AES-256-GCM</dt><dd><span lang="tr">Uçtan uca şifreleme.</span><span lang="en">End-to-end encryption.</span></dd></div>
+      <div><dt><span lang="tr">QR, PIN ve PAKE</span><span lang="en">QR, PIN and PAKE</span></dt><dd><span lang="tr">6 haneli PIN ağda hiçbir biçimde gönderilmez; istersen her bağlantıda sorulur.</span><span lang="en">The 6-digit PIN never crosses the network in any form; optionally asked on every connection.</span></dd></div>
+      <div><dt><span lang="tr">Keystore, Keychain ve DPAPI</span><span lang="en">Keystore, Keychain and DPAPI</span></dt><dd><span lang="tr">Bağlantı anahtarı ve kaydettiğin bilgisayar parolası cihazda şifreli; parola Face ID ya da parmak iziyle açılır.</span><span lang="en">The pairing token and any saved computer password are encrypted on the device; the password opens with Face ID or a fingerprint.</span></dd></div>
+      <div><dt><span lang="tr">Uygulamada olmayanlar</span><span lang="en">What the app leaves out</span></dt><dd><span lang="tr">Reklam, izleyici ya da bulut yedeği.</span><span lang="en">Ads, trackers or cloud backups.</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="plot plat" id="platformlar">
+  <i class="edge" data-seed="26"></i>
+  <div class="wrap">
+    <h2><span lang="tr">Telefon, tablet, saat ve bilgisayar</span><span lang="en">Phone, tablet, watch and computer</span></h2>
+    <div class="ptab" id="fleet">
+      <div class="prow g-and">
+        <div class="grd" data-g="and"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>
+        <h3><span lang="tr">Android ve Galaxy Watch</span><span lang="en">Android and Galaxy Watch</span></h3>
+        <ul><li><span lang="tr">Telefonu bilgisayara taşır; bilgisayarı telefonda açar</span><span lang="en">Brings the phone to the computer, and the computer to the phone</span></li><li><span lang="tr">Wear OS saat kumandası</span><span lang="en">Wear OS watch remote</span></li><li>Kotlin, Jetpack Compose</li></ul>
+        <p class="rq"><span lang="tr">Android 9 ve üstü, Wear OS 3 ve üstü</span><span lang="en">Android 9 or later, Wear OS 3 or later</span></p>
+        <a class="btn" href="https://github.com/serkantkn/Synapse-Android"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span></a>
+      </div>
+      <div class="prow g-mac">
+        <div class="grd" data-g="mac"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>
+        <h3><span lang="tr">Mac uygulaması</span><span lang="en">Mac app</span></h3>
+        <ul><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve menü çubuğu paneli</span><span lang="en">Window plus menu bar panel</span></li><li>Swift, SwiftUI, ScreenCaptureKit</li></ul>
+        <p class="rq"><span lang="tr">macOS 14 Sonoma ve üstü</span><span lang="en">macOS 14 Sonoma or later</span></p>
+        <a class="btn" href="https://github.com/serkantkn/Synapse-Mac"><span lang="tr">GitHub sayfası</span><span lang="en">GitHub page</span></a>
+      </div>
+      <div class="prow g-win">
+        <div class="grd" data-g="win"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>
+        <h3><span lang="tr">Windows uygulaması</span><span lang="en">Windows app</span></h3>
+        <ul><li><span lang="tr">Aynı anda bir Android telefon, bir iPhone ve bir iPad</span><span lang="en">An Android phone, an iPhone and an iPad at once</span></li><li><span lang="tr">Pencere ve görev çubuğu simgesi</span><span lang="en">Window plus taskbar icon</span></li><li>C#, .NET 9, WinUI 3</li></ul>
+        <p class="rq"><span lang="tr">Windows 11, Windows 10 sürüm 2004 ve üstü</span><span lang="en">Windows 11, Windows 10 version 2004 or later</span></p>
+        <span class="tf"><span lang="tr">Beta hazırlanıyor</span><span lang="en">Beta in the works</span></span>
+      </div>
+      <div class="prow g-ios">
+        <div class="grd" data-g="ios"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div>
+        <h3><span lang="tr">iPhone, iPad ve Apple Watch</span><span lang="en">iPhone, iPad and Apple Watch</span></h3>
+        <ul><li><span lang="tr">Mac'i ve Windows'u kullanır; Android telefonun kişilerini, fotoğraflarını ve dosyalarını gösterir</span><span lang="en">Uses the Mac or Windows PC; shows the Android phone's contacts, photos and files</span></li><li><span lang="tr">Apple Watch kumandası</span><span lang="en">Apple Watch remote</span></li><li>Swift, SwiftUI, Liquid Glass</li></ul>
+        <p class="rq"><span lang="tr">iOS 18 ve üstü, watchOS 11 ve üstü</span><span lang="en">iOS 18 or later, watchOS 11 or later</span></p>
+        <span class="tf"><span lang="tr">TestFlight'ta kapalı test</span><span lang="en">Private TestFlight test</span></span>
+      </div>
+    </div>
+    <div class="prv" id="gizlilik">
+      <h2><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
+      <div><p><span lang="tr">Synapse hiçbir kişisel veriyi kendi sunucusuna göndermez ya da saklamaz; böyle bir sunucusu yok. Hassas izinler (erişilebilirlik, ekran kaydı, bildirim, telefon ve SMS) yalnızca kendi cihazların arasında yansıtma ve kontrol için kullanılır.</span><span lang="en">Synapse never sends or stores personal data on a server of its own; it has none. Sensitive permissions (accessibility, screen capture, notifications, phone and SMS) are only used for mirroring and control between your own devices.</span></p>
+      <div class="acts"><a class="btn" href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></div></div>
+    </div>
+  </div>
+</section>
+<div class="plot fin"><i class="edge" data-seed="41"></i></div>
+
+</main>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/iso.js?v=8"></script>
+<script src="stage.js?v=8"></script>
+<script src="page.js?v=8"></script>
 </body>
 </html>

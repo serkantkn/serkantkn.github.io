@@ -5,238 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Runehold: izometrik fantastik aksiyon RPG · Android — Serkan Tiken</title>
 <meta name="description" content="Runehold: Android için izometrik fantastik aksiyon RPG ve hafif RTS. Tapınakları uyandır, köy kur, ordunu ateşe, buza ve toprağa karşı savaşa götür. Godot 4 ile yapıldı. Kapalı beta çok yakında; erken kayıt açık.">
-<meta name="theme-color" content="#0d0b0a">
+<meta name="theme-color" content="#35302A">
 <meta property="og:title" content="Runehold — Tapınakları uyandır, ordunu kur">
 <meta property="og:image" content="https://serkantkn.github.io/assets/img/runehold.jpg?v=2">
 <link rel="icon" href="../../assets/icons/runehold.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
-<style>
-  body { --c: var(--rune); --c2: var(--rune-2); --ember: #ff8a3d; --frost: #6fd3ff; --gold: #f2c35b; }
-  .phero { background: radial-gradient(80% 70% at 75% 45%, #3a1a0c 0%, #1a0f0a 45%, var(--bg) 100%); }
-  #embers { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
-  .title-rh { font-family: "Cinzel Decorative", "Cinzel", serif; font-weight: 900; letter-spacing: .01em;
-    background: linear-gradient(180deg, #ffe7a8 0%, var(--gold) 45%, #c9721f 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 4px 0 #4a2208) drop-shadow(0 18px 40px rgba(255,120,40,.35)); }
-  .title-rh .ch { background: inherit; -webkit-background-clip: text; background-clip: text; }
-  .cinzel { font-family: "Cinzel", serif; letter-spacing: .02em; }
-
-  /* sprite strips (filled in by JS from sprites.json) */
-  .spr { display: inline-block; flex-shrink: 0; height: var(--h, 100px); background-repeat: no-repeat; background-size: auto 100%; image-rendering: auto; }
-  @keyframes spr { to { background-position-x: var(--x); } }
-  .flip { transform: scaleX(-1); }
-
-  /* hero stage: tablet in landscape with a slideshow + live sprites */
-  .stage { position: relative; padding: 0 0 70px; }
-  .tab { position: relative; border-radius: 26px; padding: 12px; background: #15110f; border: 1px solid #3a2a20;
-    box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 80px -20px rgba(255,138,61,.35); transform: rotate(-2deg); }
-  .tab .scr { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #000; }
-  .tab .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 6s linear; }
-  .tab .scr img.on { opacity: 1; transform: scale(1); }
-  .stage .actor { position: absolute; z-index: 3; }
-  .stage .a1 { left: -4%; bottom: 0; }
-  .stage .a2 { right: -2%; bottom: 8px; }
-  .stage .obel { position: absolute; z-index: 2; left: 34%; bottom: -6px; width: 92px; animation: float 6s ease-in-out infinite; background: radial-gradient(closest-side, rgba(111,211,255,.32), transparent); }
-
-  /* trailer */
-  .film { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #4a3522; background: #000; aspect-ratio: 16/9;
-    box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 90px -20px rgba(255,138,61,.4); }
-  .film video { width: 100%; height: 100%; object-fit: contain; background: #000; }
-  .film .playb { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.25), rgba(0,0,0,.6)); font: 600 16px/1.3 var(--sans); transition: background .3s; }
-  .film .playb i { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffe7a8, var(--gold) 45%, #c9721f); box-shadow: 0 12px 40px rgba(255,120,40,.5); transition: transform .4s var(--spring); }
-  .film .playb i::after { content: ""; border-left: 28px solid #1a1208; border-top: 17px solid transparent; border-bottom: 17px solid transparent; margin-left: 8px; }
-  .film .playb:hover i { transform: scale(1.1); }
-  .film .playb:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
-  .film.playing .playb { display: none; }
-
-  /* beta call */
-  .beta { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 60px); border-radius: 32px; border: 1px solid #5a4024;
-    background: radial-gradient(90% 130% at 50% 0%, rgba(242,195,91,.2), transparent 60%), radial-gradient(60% 90% at 100% 100%, rgba(255,138,61,.16), transparent 70%), #14100c; }
-  .beta .head { text-align: center; max-width: 720px; margin: 0 auto; }
-  .beta .head p { color: var(--ink-2); }
-  .beta ol { list-style: none; counter-reset: b; margin: 34px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .beta li { counter-increment: b; padding: 22px; border-radius: 20px; background: rgba(0,0,0,.3); border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); }
-  .beta li::before { content: counter(b, upper-roman); display: block; font: 700 26px/1 "Cinzel", serif; color: var(--gold); margin-bottom: 12px; }
-  .beta li b { display: block; color: var(--ink); font: 700 18px/1.25 var(--display); margin-bottom: 6px; }
-  .beta .btns { justify-content: center; }
-  .beta .fine { text-align: center; font-size: 13.5px; color: var(--muted); max-width: 680px; margin: 22px auto 0; }
-
-  /* rune ring */
-  .runes { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-  .runes img { width: 64px; height: 64px; object-fit: contain; background: radial-gradient(closest-side, rgba(242,195,91,.28), transparent); animation: bob 4s ease-in-out infinite; }
-  .runes img:nth-child(2) { animation-delay: -1s; } .runes img:nth-child(3) { animation-delay: -2s; } .runes img:nth-child(4) { animation-delay: -3s; }
-
-  /* loop steps */
-  .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: st; }
-  .lp { position: relative; padding: 26px; border-radius: 22px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; transition: transform .5s var(--spring), border-color .3s; }
-  .lp:hover { transform: translateY(-8px); border-color: var(--ember); }
-  .lp::before { counter-increment: st; content: counter(st, upper-roman); position: absolute; right: 14px; top: 6px; font: 700 64px/1 "Cinzel", serif; color: rgba(242,195,91,.09); }
-  .lp .pic { height: 180px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
-  .lp .pic img { max-height: 140px; max-width: 100%; object-fit: contain; }
-  .lp h3 { font-size: 20px; margin: 0 0 6px; }
-  .lp p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
-
-  /* temple awakening */
-  .awake { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: 32px; border: 1px solid var(--line-2);
-    background: radial-gradient(100% 120% at 100% 0%, rgba(242,195,91,.14), transparent 60%), #12100e; }
-  .shrine { position: relative; height: 340px; display: flex; align-items: center; justify-content: center; }
-  .shrine::before { content: ""; position: absolute; width: 360px; height: 180px; bottom: 40px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(242,195,91,.0), transparent); transition: background 1s; }
-  .shrine.on::before { background: radial-gradient(closest-side, rgba(242,195,91,.45), transparent); }
-  .shrine img { position: absolute; width: min(330px, 90%); transition: opacity 1s ease, transform 1s var(--spring), filter 1s; }
-  .shrine .dormant { filter: grayscale(.5) brightness(.75); }
-  .shrine .active { opacity: 0; transform: scale(.92); }
-  .shrine.on .dormant { opacity: 0; }
-  .shrine.on .active { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 30px rgba(242,195,91,.5)); }
-  .shrine .guard { position: absolute; transition: opacity .6s, transform .6s; }
-  .shrine.on .guard { opacity: 0; transform: translateY(20px) scale(.6); }
-  .shrine .g1 { left: 2%; bottom: 30px; } .shrine .g2 { right: 4%; bottom: 60px; } .shrine .g3 { right: 26%; bottom: 0; }
-  .shrine .burst { position: absolute; inset: 0; pointer-events: none; }
-  .shrine .burst i { position: absolute; left: 50%; top: 55%; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); opacity: 0; }
-  .shrine.flash .burst i { animation: spark 1.1s ease-out forwards; }
-  @keyframes spark { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) translateY(0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)) translateY(-170px) scale(.3); } }
-  .state { font: 700 22px/1.3 var(--display); margin: 18px 0 4px; }
-  .state small { display: block; font: 500 15px/1.5 var(--sans); color: var(--ink-2); margin-top: 6px; }
-
-  /* element duel */
-  .duel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 32px; border: 1px solid var(--line-2);
-    background: linear-gradient(90deg, rgba(255,138,61,.12), rgba(111,211,255,.12)), #0f0f12; }
-  .arena { position: relative; height: 340px; border-radius: 24px; overflow: hidden; background: radial-gradient(circle at 50% 120%, #2a2420, #121014 70%); border: 1px solid var(--line); }
-  .arena .hero { position: absolute; left: 6%; bottom: 26px; }
-  .arena .foe { position: absolute; right: 8%; bottom: 30px; transition: transform .2s; }
-  .arena .foe.hit { animation: hit .35s ease; }
-  @keyframes hit { 30% { transform: translateX(10px); filter: brightness(2.2); } }
-  .arena .bolt { position: absolute; width: 22px; height: 22px; border-radius: 50%; left: 26%; bottom: 120px; opacity: 0; }
-  .arena .bolt.fire { background: radial-gradient(circle, #fff3c4, #ff8a3d 50%, transparent 72%); box-shadow: 0 0 30px 10px rgba(255,138,61,.6); }
-  .arena .bolt.ice { background: radial-gradient(circle, #ffffff, #6fd3ff 50%, transparent 72%); box-shadow: 0 0 30px 10px rgba(111,211,255,.6); }
-  .arena .ring { position: absolute; left: 13%; bottom: 40px; width: 40px; height: 16px; border-radius: 50%; border: 3px solid var(--frost); opacity: 0; }
-  .arena .pop { position: absolute; right: 14%; bottom: 190px; font: 800 34px/1 var(--display); opacity: 0; text-shadow: 0 4px 14px rgba(0,0,0,.7); }
-  .pick { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-  .pick button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; transition: transform .3s var(--spring), border-color .2s, background .2s; }
-  .pick button img { width: 34px; height: 34px; object-fit: contain; }
-  .pick button .dot { width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
-  .pick button:hover { transform: translateY(-3px); }
-  .pick button.sel { border-color: var(--ember); background: color-mix(in srgb, var(--ember) 16%, var(--bg-2)); }
-  .pick.ice button.sel { border-color: var(--frost); background: color-mix(in srgb, var(--frost) 14%, var(--bg-2)); }
-  .calc { font: 800 clamp(36px, 5vw, 60px)/1 var(--display); letter-spacing: -.03em; margin-top: 10px; }
-  .calc small { display: block; font: 500 15px/1.5 var(--sans); color: var(--ink-2); letter-spacing: 0; margin-top: 8px; }
-  .mult { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
-  .mult div { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
-  .mult b { display: block; font: 800 22px/1.1 var(--display); color: var(--ink); }
-
-  /* hero builder */
-  .builder { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; align-items: center; }
-  .portrait { position: relative; height: 380px; display: flex; align-items: flex-end; justify-content: center; border-radius: 28px; overflow: hidden;
-    background: radial-gradient(70% 60% at 50% 70%, rgba(242,195,91,.22), transparent 70%), #121014; border: 1px solid var(--line-2); }
-  .portrait img { position: absolute; bottom: 24px; height: 300px; transition: opacity .5s, transform .6s var(--spring); }
-  .portrait img.off { opacity: 0; transform: translateY(16px) scale(.96); }
-  .portrait .seg { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(0,0,0,.45); border: 1px solid var(--line-2); }
-  .seg button { border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--sans); padding: 8px 14px; border-radius: 99px; cursor: pointer; }
-  .seg button.sel { background: var(--gold); color: #1a1208; }
-  .attrs { display: grid; gap: 10px; }
-  .attr { display: grid; grid-template-columns: 130px 1fr 92px; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); }
-  .attr b { font: 700 15px/1.2 var(--display); }
-  .attr small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; font-family: var(--sans); margin-top: 3px; }
-  .pips { display: flex; gap: 5px; }
-  .pips i { flex: 1; height: 10px; border-radius: 4px; background: rgba(255,255,255,.08); transition: background .3s, transform .3s var(--spring); }
-  .pips i.on { background: linear-gradient(90deg, var(--gold), var(--ember)); transform: scaleY(1.25); }
-  .pm { display: flex; gap: 6px; justify-content: flex-end; }
-  .pm button { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); font: 700 18px/1 var(--sans); cursor: pointer; }
-  .pm button:disabled { opacity: .3; cursor: default; }
-  .left { font: 600 15px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 12px; }
-  .left b { color: var(--gold); font-size: 20px; }
-
-  .trees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-  .tree { padding: 24px; border-radius: 22px; background: var(--bg-2); border: 1px solid var(--line); }
-  .tree h3 { font-size: 20px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-  .tree h3 img { width: 34px; }
-  .tree ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .tree li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
-  .tree li > span:not(.r) { min-width: 0; overflow-wrap: anywhere; }
-  .trees > * { min-width: 0; }
-  .tree li span.r { display: flex; gap: 3px; }
-  .tree li span.r i { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); border: 1px solid var(--tc); }
-  .tree li span.r i.f { background: var(--tc); }
-  .tree .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
-
-  .slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 16px; }
-  .slot { aspect-ratio: 1; border-radius: 18px; background: radial-gradient(circle at 50% 35%, rgba(242,195,91,.12), transparent 70%), #141114; border: 1px solid #3a2e22;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform .4s var(--spring); }
-  .slot:hover { transform: translateY(-6px) rotate(-2deg); }
-  .slot img { width: 54%; height: 54%; object-fit: contain; }
-  .slot span { font-size: 12px; color: var(--muted); }
-
-  /* armies */
-  .races { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-  .races button { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 700 15px/1 var(--display); cursor: pointer; transition: border-color .2s, background .2s, transform .3s var(--spring); }
-  .races button img { width: 32px; height: 32px; object-fit: contain; }
-  .races button.sel { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 14%, var(--bg-2)); transform: translateY(-2px); }
-  .race { display: none; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-  .race .rinfo { grid-column: 1 / -1; }
-  .race.on { display: grid; animation: rin .6s var(--spring); }
-  @keyframes rin { from { opacity: 0; transform: translateY(16px); } }
-  .rinfo { padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent 70%), var(--bg-2); }
-  .rinfo h3 { font-size: 26px; margin: 0 0 6px; }
-  .rinfo p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 10px; }
-  .rinfo .tag { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--ink-2); }
-  .unit { position: relative; padding: 22px; border-radius: 22px; background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .unit .pad { height: 190px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; border-radius: 16px; margin-bottom: 14px;
-    background: radial-gradient(60% 40% at 50% 85%, color-mix(in srgb, var(--rc) 25%, transparent), transparent 70%), #121014; }
-  .unit h4 { margin: 0 0 4px; font: 700 18px/1.2 var(--display); }
-  .unit p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
-  .bar { display: grid; grid-template-columns: 54px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
-  .bar i { height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
-  .bar i::after { content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--rc); border-radius: 4px; transform-origin: left; animation: grow 1s var(--spring); }
-  @keyframes grow { from { transform: scaleX(0); } }
-  .bar b { text-align: right; color: var(--ink); }
-  .rlv { position: absolute; top: 16px; right: 16px; font: 700 12px/1 var(--sans); padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.45); color: var(--gold); border: 1px solid #4a3a22; }
-
-  /* chapters */
-  .chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .chap { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2); min-height: 500px; background: #0f0c0c; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; transition: transform .6s var(--spring); }
-  .chap:hover { transform: translateY(-8px); }
-  .chap > img.bg { position: absolute; inset: 0; width: 100%; height: 74%; object-fit: cover; z-index: -2; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); transition: transform 1.2s ease; }
-  .chap:hover > img.bg { transform: scale(1.07); }
-  .chap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,8,0) 30%, rgba(10,8,8,.6) 56%, rgba(10,8,8,.96) 78%); }
-  .chap .in { padding: 26px; }
-  .chap .no { font: 700 13px/1 "Cinzel", serif; letter-spacing: .14em; color: var(--chc); }
-  .chap h3 { font: 700 28px/1.1 "Cinzel", serif; margin: 10px 0 10px; }
-  .chap p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 14px; }
-  .chap .boss { display: flex; overflow: hidden; align-items: flex-end; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }
-  .chap .boss small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-  .chap .boss b { font: 700 15px/1.3 var(--display); }
-  .chap .el { position: absolute; top: 18px; right: 18px; font: 700 12px/1 var(--sans); padding: 7px 10px; border-radius: 99px; background: rgba(0,0,0,.5); border: 1px solid var(--chc); color: var(--chc); }
-
-  /* parade */
-  .parade { position: relative; height: 210px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    background: linear-gradient(180deg, transparent, rgba(255,138,61,.05)); }
-  .parade .w { position: absolute; bottom: 18px; left: 100%; animation: walk var(--t) linear infinite; animation-delay: var(--dl); }
-  @keyframes walk { to { transform: translateX(calc(-100vw - 360px)); } }
-  .parade .lbl { position: absolute; left: 24px; top: 16px; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-
-  .tech { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 1020px) {
-    .awake, .duel, .builder { grid-template-columns: 1fr; }
-    .loop, .trees { grid-template-columns: repeat(2, 1fr); }
-    .race.on { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .chapters { grid-template-columns: 1fr 1fr; } .chap { min-height: 440px; }
-    .tech { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    .loop, .trees, .tech, .chapters, .beta ol { grid-template-columns: 1fr; } .film { border-radius: 16px; } .beta .runes { gap: 10px; } .beta .runes img { width: 52px; height: 52px; } .film .playb i { width: 68px; height: 68px; }
-    .race.on { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .unit { padding: 12px; } .unit h4 { font-size: 15px; } .unit .pad { height: 130px; } .unit .pad .spr { --h: 118px !important; } .bar { grid-template-columns: 46px minmax(0, 1fr) 24px; gap: 6px; font-size: 11px; }
-    .slots { grid-template-columns: repeat(3, 1fr); }
-    .attr { grid-template-columns: 1fr 92px; } .attr .pips { grid-column: 1 / -1; grid-row: 2; }
-    .mult { grid-template-columns: 1fr; }
-    .stage .obel { width: 64px; }
-    .stage .a1 { transform: scale(.6); transform-origin: left bottom; } .stage .a2 { transform: scale(.6); transform-origin: right bottom; }
-    .arena { height: 280px; } .arena .hero { transform: scale(.65); transform-origin: left bottom; left: 2%; } .arena .foe { transform: scale(.65); transform-origin: right bottom; right: 2%; }
-  }
-  @media (prefers-reduced-motion: reduce) { .spr, .parade .w { animation: none !important; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600..900&family=Familjen+Grotesk:wght@400;500;600;700&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="page.css?v=8">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/runehold/">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/runehold/">
@@ -251,594 +28,370 @@
 <!-- /seo -->
 </head>
 <body>
-<section class="phero">
-  <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true" style="--a1:#7a2e0e;--a2:var(--ember);--a3:#1c3a52;--a4:var(--gold)"><b></b><b></b><b></b><b></b></div>
+<main id="icerik">
+
+<section class="hold" id="hold" data-pause>
+  <canvas class="layer" id="ground" aria-hidden="true"></canvas>
+  <canvas class="layer" id="lit" aria-hidden="true"></canvas>
+  <h1>Runehold</h1>
+  <canvas class="layer" id="field" aria-hidden="true"></canvas>
+  <button type="button" class="ui" id="rouse"><span lang="tr">Tapınağı uyandır</span><span lang="en">Wake the temple</span></button>
+  <div class="say">
+    <p class="lede"><span lang="tr">Tapınağı uyandır, köyünü kur, ordunu savaşa götür</span><span lang="en">Wake the temple, build your village, lead your army</span></p>
+    <p class="on"><span lang="tr">Android için. Beta çok yakında başlıyor, erken kayıt açık.</span><span lang="en">For Android. The beta starts very soon, early sign-up is open.</span></p>
+    <div class="acts"><a class="btn" href="#beta"><span lang="tr">Betaya erken kaydol</span><span lang="en">Sign up early for the beta</span></a><a class="go" href="#fragman"><span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a></div>
+    <p class="more"><span lang="tr">Android için izometrik bir fantastik aksiyon RPG; içinde hafif bir strateji oyunu saklı. Büyük haritalarda kahramanınla savaşarak ilerle, antik tapınakları koruyucularından kurtar, köy kur, asker yetiştir ve ateşe karşı buzla, buza karşı ateşle dövüş.</span><span lang="en">An isometric fantasy action RPG for Android with a light strategy game hidden inside. Fight your way across large maps with your hero, free ancient temples from their guardians, build a village, train soldiers, and fight fire with ice and ice with fire.</span></p>
+  </div>
+</section>
+
+<section class="plot gate" id="fragman">
+  <i class="edge" data-seed="12"></i>
+  <div class="wrap top-row">
+    <h2><span lang="tr">Fragman</span><span lang="en">Trailer</span></h2>
+    <p><span lang="tr">90 saniye, tamamı oyunun içinden. Seslendirme ve altyazılar İngilizce.</span><span lang="en">90 seconds, all of it in-game. Voiced and subtitled in English.</span></p>
+  </div>
+  <div class="portal" id="portal">
+    <div class="film" id="film">
+      <video id="trailer" poster="img/trailer_poster.jpg" preload="none" playsinline width="1280" height="720" src="media/runehold_trailer_720p.mp4"></video>
+      <button type="button" class="playb" id="playb"><i></i><b><span lang="tr">Fragmanı oynat</span><span lang="en">Play the trailer</span></b></button>
+    </div>
+  </div>
+</section>
+
+<section class="plot way" id="nasil">
+  <svg class="road" id="road" aria-hidden="true"></svg>
+  <i class="edge" data-seed="5"></i>
   <div class="wrap">
-    <div class="phero-grid">
+    <div class="intro">
+      <h2><span lang="tr">Nasıl oynanır</span><span lang="en">How it plays</span></h2>
+      <p><span lang="tr">Her bölüm 160×160 karelik büyük bir harita. Bir antik rün geçidinden girersin; amaç haritanın öbür ucuna ulaşıp bölümün boss'unu yenmek.</span><span lang="en">Every chapter is a large 160×160 map. You enter through an ancient rune gate; the goal is to reach the far side and beat the chapter boss.</span></p>
+    </div>
+    <ol class="stops">
+      <li class="st s1">
+        <div class="spot"><canvas id="fight" aria-hidden="true"></canvas></div>
+        <div class="txt"><h3><span lang="tr">Savaş</span><span lang="en">Fight</span></h3>
+        <p><span lang="tr">Yere dokun, yürü; düşmana dokun, saldır. Öldürdüğün her yaratık ve bitirdiğin her görev deneyim kazandırır.</span><span lang="en">Tap the ground to walk, tap an enemy to attack. Every creature you slay and every quest you finish earns experience.</span></p></div>
+      </li>
+      <li class="st s2">
+        <div class="spot" id="shrine"><canvas aria-hidden="true"></canvas></div>
+        <div class="txt"><h3><span lang="tr">Tapınağı uyandır</span><span lang="en">Wake the temple</span></h3>
+        <p><span lang="tr">Koruyucuları ölmeden tapınak uyanmaz. Uyanınca yeniden doğma noktan ve köyünün kalbi olur.</span><span lang="en">A temple won't wake while its guardians live. Once awake it becomes your respawn point and the heart of your village.</span></p>
+        <p class="state" id="tstate" aria-live="polite"></p>
+        <button class="btn" id="wake" type="button"><span lang="tr">Koruyucuları yen</span><span lang="en">Defeat the guardians</span></button>
+        <p><span lang="tr">Tapınaklar kendiliğinden asker üretmez. Uyandırınca ona dokunursun; o ırkın işçi ve askerleri listelenir, köy kaynağı ve süre karşılığında sıraya koyarsın. Kahraman ölürse en son uyandırdığı tapınakta yeniden doğar ama ordu kayıpları kalıcıdır.</span><span lang="en">Temples don't produce soldiers on their own. Once awake you tap it, that race's workers and soldiers are listed, and you queue them for village resources and time. If the hero dies, they respawn at the last temple they woke, but fallen soldiers stay fallen.</span></p></div>
+      </li>
+      <li class="st s3">
+        <div class="spot"><canvas id="village" aria-hidden="true"></canvas></div>
+        <div class="txt"><h3><span lang="tr">Köyünü kur</span><span lang="en">Build your village</span></h3>
+        <p><span lang="tr">İşçiler odun, taş ve yiyecek toplar. İşçiyi seç, kurabileceği binalar altta listelenir; dokun, yerleşsin. Bina ve askerler, yolda bulduğun planlar ve sözleşmelerle açılır.</span><span lang="en">Workers gather wood, stone and food. Select a worker and the buildings they can raise appear below; tap one and it's placed. Buildings and soldiers unlock with plans and contracts found on the way.</span></p></div>
+      </li>
+      <li class="st s4">
+        <div class="spot"><canvas id="ranks" aria-hidden="true"></canvas></div>
+        <div class="txt"><h3><span lang="tr">Ordunu kur</span><span lang="en">Raise your army</span></h3>
+        <p><span lang="tr">Askerler seni takip eder. Takip et, Saldır, Bekle; okçuları ya da piyadeleri ayrı gruplar hâlinde yönet.</span><span lang="en">Soldiers follow you. Follow, Attack, Hold; command archers and infantry as separate groups.</span></p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="plot elem" id="elementler">
+  <i class="edge" data-seed="17"></i>
+  <div class="wrap">
+    <h2><span lang="tr">Ateş, buz ve toprak</span><span lang="en">Fire, ice and earth</span></h2>
+    <div class="law">
       <div>
-        <div class="app-id reveal"><img src="../../assets/icons/runehold.png" alt="">
-          <span class="chip hot pulse"><span lang="tr">Beta çok yakında başlıyor</span><span lang="en">The beta starts very soon</span> · Android</span></div>
-        <h1 class="h-xl title-rh reveal" style="--d:.2s">Runehold</h1>
-        <p class="lede reveal" style="--d:.4s;font-size:clamp(20px,2.4vw,28px);font-weight:600;color:var(--ink)"><span lang="tr">Tapınağı uyandır · Köyünü kur · Ordunu savaşa götür</span><span lang="en">Wake the temple · Build your village · Lead your army</span></p>
-        <p class="lede reveal" style="--d:.5s"><span lang="tr">Android için izometrik bir fantastik aksiyon RPG; içinde hafif bir strateji oyunu saklı. Büyük haritalarda kahramanınla savaşarak ilerle, antik tapınakları koruyucularından kurtar, köy kur, asker yetiştir ve ateşe karşı buzla, buza karşı ateşle dövüş.</span><span lang="en">An isometric fantasy action RPG for Android with a light strategy game hidden inside. Fight your way across large maps with your hero, free ancient temples from their guardians, build a village, train soldiers, and fight fire with ice and ice with fire.</span></p>
-        <div class="btns reveal" style="--d:.65s">
-          <a class="btn" href="#beta" data-magnet><span lang="tr">Betaya erken kaydol</span><span lang="en">Sign up early for the beta</span></a>
-          <a class="btn ghost" href="#fragman" data-magnet>▶ <span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a>
+        <p class="lede"><span lang="tr">Düşmanın ırkı değil, elementi önemli</span><span lang="en">An enemy's element matters, not its race</span></p>
+        <p><span lang="tr">Her harita tek bir elemente ait: ateş, buz ya da toprak. Buz büyüleri ateş yaratıklarını yakar geçer, ateş büyüleri buz yaratıklarını parçalar; her element kendine karşı zayıf kalır. Toprak, ateşe ve buza karşı nötrdür. Aynı ırk bir haritada düşman, ötekinde müttefik olabilir.</span><span lang="en">Every map belongs to one element: fire, ice or earth. Ice spells burn through fire creatures and fire spells shatter ice ones, and every element is weak against itself. Earth is neutral towards fire and ice. The same race can be your enemy on one map and your ally on the next.</span></p>
+      </div>
+      <dl class="slab">
+        <div><dt>×<span lang="tr">1,5</span><span lang="en">1.5</span></dt><dd><span lang="tr">Karşıt elemente büyü: buz ateşe, ateş buza</span><span lang="en">Spell against the opposite element: ice on fire, fire on ice</span></dd></div>
+        <div><dt>×<span lang="tr">0,75</span><span lang="en">0.75</span></dt><dd><span lang="tr">Aynı elemente büyü: ateş ateşe, buz buza</span><span lang="en">Spell against the same element: fire on fire, ice on ice</span></dd></div>
+        <div><dt>×<span lang="tr">1,5</span><span lang="en">1.5</span><br>×<span lang="tr">0,75</span><span lang="en">0.75</span></dt><dd><span lang="tr">İnsan ve elf askerleri ateşe, cüce ve orklar buza karşı güçlü ve dayanıklı</span><span lang="en">Human and elf soldiers are strong and resistant against fire; dwarves and orcs against ice</span></dd></div>
+      </dl>
+    </div>
+    <div class="duel">
+      <canvas id="arena" aria-hidden="true"></canvas>
+      <div class="foes" id="foes" role="group" aria-label="Hedefini seç" data-en="Pick a target"></div>
+    </div>
+    <div class="desk">
+      <div class="bar" id="spells" role="group" aria-label="Büyünü seç" data-en="Pick a spell"></div>
+      <div class="calc" id="calc" aria-live="polite"></div>
+      <button class="btn" id="cast" type="button"><span lang="tr">Büyü at</span><span lang="en">Cast</span></button>
+    </div>
+    <p class="small"><span lang="tr">Önce büyünü, sonra hedefini seç. Yaratıklara dokunman da yeter.</span><span lang="en">Pick a spell, then a target. You can also tap the creatures themselves.</span></p>
+  </div>
+</section>
+
+<section class="plot hero-s" id="kahraman">
+  <i class="edge" data-seed="8"></i>
+  <div class="wrap">
+    <div class="intro">
+      <h2><span lang="tr">Kahraman</span><span lang="en">The hero</span></h2>
+      <p><span lang="tr">Kahraman her zaman insan ve giydiğini oyunda gösterir. Cinsiyetini seçer, başlangıç puanlarını dağıtırsın; her seviyede 3 özellik puanı ve yetenek puanı gelir. Seviye, yetenekler, ekipman, büyüler ve altın bölümden bölüme taşınır.</span><span lang="en">The hero is always human and visibly wears their gear. You pick a gender and spend the starting points; every level brings 3 attribute points and a skill point. Level, skills, gear, spells and gold carry over from chapter to chapter.</span></p>
+    </div>
+    <div class="panel sheet">
+      <b class="gem"></b><b class="gem"></b><b class="gem"></b><b class="gem"></b>
+      <h3 class="pt"><span lang="tr">Kahramanını yarat</span><span lang="en">Create your hero</span></h3>
+      <div class="doll">
+        <ul class="slots">
+          <li><i><img src="img/art/iron_sword.webp?v=2" alt="" width="128" height="160" loading="lazy"></i><span lang="tr">Silah</span><span lang="en">Weapon</span></li>
+          <li><i><img src="img/art/iron_helm.webp?v=2" alt="" width="160" height="117" loading="lazy"></i><span lang="tr">Kask</span><span lang="en">Helmet</span></li>
+          <li><i><img src="img/art/ring_of_embers.webp?v=2" alt="" width="130" height="160" loading="lazy"></i><span lang="tr">Yüzük</span><span lang="en">Ring</span></li>
+          <li><i><img src="img/art/iron_shield.webp?v=2" alt="" width="121" height="160" loading="lazy"></i><span lang="tr">Kalkan</span><span lang="en">Shield</span></li>
+          <li><i><img src="img/art/plate_armor.webp?v=2" alt="" width="159" height="160" loading="lazy"></i><span lang="tr">Zırh takımı ya da üst ve pantolon</span><span lang="en">Full armour, or top and trousers</span></li>
+          <li><i><img src="img/art/ring_of_frost.webp?v=2" alt="" width="130" height="160" loading="lazy"></i><span lang="tr">Yüzük</span><span lang="en">Ring</span></li>
+        </ul>
+        <div class="body">
+          <svg class="base" viewBox="0 0 280 172" width="280" height="172" aria-hidden="true"><path d="M140 172L0 102V78L140 148L280 78V102z" fill="#2B2620"/><path d="M0 78L140 8L280 78L140 148z" fill="#6E6355"/><path d="M0 78L140 148V172L0 102z" fill="#4E463C"/><path d="M36 62L140 114V138L36 86z" fill="#5C5347"/><path d="M244 62L140 114V138L244 86z" fill="#3B342C"/><path d="M36 62L140 10L244 62L140 114z" fill="#978C7C"/><path d="M36 62L140 10L244 62" fill="none" stroke="#C4BAAC" stroke-width="2"/><g fill="none" stroke="#211B15" stroke-width="2.4" stroke-linecap="square"><path d="M58 90V78L66 85L58 86L66 96"/><path d="M80 101V88L88 95V105"/><path d="M106 101V115M100 102L111 112"/><path d="M122 122V109L127 116L132 114V127"/></g></svg>
+          <img id="pm" src="img/art/hero_s.webp?v=2" alt="" width="166" height="130" loading="lazy">
+          <img id="pf" class="off" src="img/art/hero_female_s.webp?v=2" alt="" width="161" height="127" loading="lazy">
         </div>
+        <div class="seg" role="group" aria-label="Kahraman" data-en="The hero"><button type="button" class="ui sel" data-g="m" aria-pressed="true"><span lang="tr">Erkek</span><span lang="en">Male</span></button><button type="button" class="ui" data-g="f" aria-pressed="false"><span lang="tr">Kadın</span><span lang="en">Female</span></button></div>
       </div>
-      <div class="stage reveal zoom" style="--d:.3s">
-        <div class="tab"><div class="scr" id="slides">
-          <img class="on" src="img/shots/ashen_wall_battle.webp" alt="Runehold: battle">
-          <img src="img/shots/09_dwarf_village.webp" alt="Runehold: dwarf village">
-          <img src="img/shots/elven_rune_gate.webp" alt="Runehold: The Elven Wilds">
-          <img src="img/shots/13_stone_kraken.webp" alt="Runehold: the Stone Kraken">
-          <img src="img/shots/human_village.webp" alt="Runehold: human village">
-        </div></div>
-        <img class="obel" src="img/art/rune_obelisk_awake.webp?v=2" alt="">
-        <i class="actor a1 spr" data-s="hero" data-a="cast_se" style="--h:225px"></i>
-        <i class="actor a2 spr" data-s="imp_chieftain" data-a="attack_sw" style="--h:180px"></i>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true"></div>
-</section>
-
-<div class="parade" data-pause aria-hidden="true" id="parade"><span class="lbl"><span lang="tr">Yolda karşılaşacakların</span><span lang="en">Who you'll meet on the road</span></span></div>
-
-<section class="section" id="fragman">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Fragman</span><span lang="en">Trailer</span></p>
-      <h2 class="h-l split"><span lang="tr">Tapınaklar uyanıyor</span><span lang="en">The temples are waking</span></h2>
-      <p class="reveal"><span lang="tr">90 saniye, tamamı oyunun içinden. Seslendirme ve altyazılar İngilizce.</span><span lang="en">90 seconds, all of it in-game. Voiced and subtitled in English.</span></p>
-    </div>
-    <div class="film reveal zoom" id="film">
-      <video id="trailer" poster="img/trailer_poster.jpg" preload="none" playsinline src="media/runehold_trailer_720p.mp4"></video>
-      <button type="button" class="playb" id="playb"><i></i><span lang="tr">Fragmanı oynat</span><span lang="en">Play the trailer</span></button>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="nasil" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Nasıl oynanır</span><span lang="en">How it plays</span></p>
-      <h2 class="h-l split"><span lang="tr">Kılıçla başlar, orduyla biter</span><span lang="en">It starts with a sword, ends with an army</span></h2>
-      <p class="reveal"><span lang="tr">Her bölüm 160×160 karelik büyük bir harita. Bir antik rün geçidinden girersin; amaç haritanın öbür ucuna ulaşıp bölümün boss'unu yenmek.</span><span lang="en">Every chapter is a large 160×160 map. You enter through an ancient rune gate; the goal is to reach the far side and beat the chapter boss.</span></p>
-    </div>
-    <div class="loop" data-stagger=".1">
-      <div class="lp reveal"><div class="pic"><i class="spr" data-s="hero" data-a="attack_se" style="--h:180px"></i></div><h3><span lang="tr">Savaş</span><span lang="en">Fight</span></h3><p><span lang="tr">Yere dokun, yürü; düşmana dokun, saldır. Öldürdüğün her yaratık ve bitirdiğin her görev deneyim kazandırır.</span><span lang="en">Tap the ground to walk, tap an enemy to attack. Every creature you slay and every quest you finish earns experience.</span></p></div>
-      <div class="lp reveal"><div class="pic"><img src="img/art/human_temple_active.webp?v=2" alt=""></div><h3><span lang="tr">Tapınağı uyandır</span><span lang="en">Wake the temple</span></h3><p><span lang="tr">Koruyucuları ölmeden tapınak uyanmaz. Uyanınca yeniden doğma noktan ve köyünün kalbi olur.</span><span lang="en">A temple won't wake while its guardians live. Once awake it becomes your respawn point and the heart of your village.</span></p></div>
-      <div class="lp reveal"><div class="pic"><img src="img/art/human_blacksmith.webp?v=2" alt=""></div><h3><span lang="tr">Köyünü kur</span><span lang="en">Build your village</span></h3><p><span lang="tr">İşçiler odun, taş ve yiyecek toplar. İşçiyi seç, kurabileceği binalar altta listelenir; dokun, yerleşsin. Bina ve askerler, yolda bulduğun planlar ve sözleşmelerle açılır.</span><span lang="en">Workers gather wood, stone and food. Select a worker and the buildings they can raise appear below; tap one and it's placed. Buildings and soldiers unlock with plans and contracts found on the way.</span></p></div>
-      <div class="lp reveal"><div class="pic"><i class="spr" data-s="swordsman" data-a="attack_se" style="--h:150px"></i><i class="spr" data-s="archer" data-a="attack_se" style="--h:144px;margin-left:-14px"></i></div><h3><span lang="tr">Ordunu kur</span><span lang="en">Raise your army</span></h3><p><span lang="tr">Askerler seni takip eder. Takip et, Saldır, Bekle; okçuları ya da piyadeleri ayrı gruplar hâlinde yönet.</span><span lang="en">Soldiers follow you. Follow, Attack, Hold; command archers and infantry as separate groups.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="awake reveal zoom">
-      <div>
-        <p class="eyebrow"><span lang="tr">Tapınaklar</span><span lang="en">Temples</span></p>
-        <h2 class="h-l"><span lang="tr">Önce koruyucular</span><span lang="en">Guardians first</span></h2>
-        <p class="lede" style="font-size:17px"><span lang="tr">Tapınaklar kendiliğinden asker üretmez. Uyandırınca ona dokunursun; o ırkın işçi ve askerleri listelenir, köy kaynağı ve süre karşılığında sıraya koyarsın. Kahraman ölürse en son uyandırdığı tapınakta yeniden doğar ama ordu kayıpları kalıcıdır.</span><span lang="en">Temples don't produce soldiers on their own. Once awake you tap it, that race's workers and soldiers are listed, and you queue them for village resources and time. If the hero dies, they respawn at the last temple they woke, but fallen soldiers stay fallen.</span></p>
-        <div class="state" id="tstate"></div>
-        <div class="btns"><button class="btn" id="wake" type="button" data-magnet>✨ <span lang="tr">Koruyucuları yen</span><span lang="en">Defeat the guardians</span></button></div>
-      </div>
-      <div class="shrine" id="shrine" aria-hidden="true">
-        <img class="dormant" src="img/art/human_temple_dormant.webp?v=2" alt="">
-        <img class="active" src="img/art/human_temple_active.webp?v=2" alt="">
-        <i class="guard g1 spr" data-s="fire_imp" data-a="idle_sw" style="--h:120px"></i>
-        <i class="guard g2 spr" data-s="orc_warrior" data-a="idle_sw" style="--h:165px"></i>
-        <i class="guard g3 spr" data-s="fire_salamander" data-a="idle_sw" style="--h:69px"></i>
-        <div class="burst"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="elementler" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Ateş, buz ve toprak</span><span lang="en">Fire, ice and earth</span></p>
-      <h2 class="h-l split"><span lang="tr">Düşmanın ırkı değil, elementi önemli</span><span lang="en">An enemy's element matters, not its race</span></h2>
-      <p class="reveal"><span lang="tr">Her harita tek bir elemente ait: ateş, buz ya da toprak. Buz büyüleri ateş yaratıklarını yakar geçer, ateş büyüleri buz yaratıklarını parçalar; her element kendine karşı zayıf kalır. Toprak, ateşe ve buza karşı nötrdür. Aynı ırk bir haritada düşman, ötekinde müttefik olabilir.</span><span lang="en">Every map belongs to one element: fire, ice or earth. Ice spells burn through fire creatures and fire spells shatter ice ones, and every element is weak against itself. Earth is neutral towards fire and ice. The same race can be your enemy on one map and your ally on the next.</span></p>
-    </div>
-    <div class="duel reveal zoom">
-      <div class="arena" id="arena" aria-hidden="true">
-        <i class="hero spr" id="caster" data-s="hero" data-a="cast_se" style="--h:225px"></i>
-        <div class="ring" id="fring"></div>
-        <div class="bolt" id="bolt"></div>
-        <i class="foe spr" id="foe" data-s="ice_golem" data-a="idle_sw" style="--h:195px"></i>
-        <div class="pop" id="pop"></div>
-      </div>
-      <div>
-        <p class="eyebrow" style="margin:0"><span lang="tr">Büyünü seç</span><span lang="en">Pick a spell</span></p>
-        <div class="pick" id="spells"></div>
-        <p class="eyebrow" style="margin:18px 0 0"><span lang="tr">Hedefini seç</span><span lang="en">Pick a target</span></p>
-        <div class="pick" id="foes"></div>
-        <div class="calc" id="calc"></div>
-        <div class="btns"><button class="btn" id="cast" type="button" data-magnet>🔥 <span lang="tr">Büyü at</span><span lang="en">Cast</span></button></div>
-      </div>
-    </div>
-    <div class="mult" data-stagger=".08">
-      <div class="reveal"><b>×1,5</b><span lang="tr">Karşıt elemente büyü: buz → ateş, ateş → buz</span><span lang="en">Spell vs the opposite element: ice → fire, fire → ice</span></div>
-      <div class="reveal"><b>×0,75</b><span lang="tr">Aynı elemente büyü: ateş → ateş, buz → buz</span><span lang="en">Spell vs the same element: fire → fire, ice → ice</span></div>
-      <div class="reveal"><b>×1,5 · ×0,75</b><span lang="tr">İnsan ve elf askerleri ateşe, cüce ve orklar buza karşı güçlü ve dayanıklı</span><span lang="en">Human and elf soldiers are strong and resistant against fire; dwarves and orcs against ice</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="kahraman" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Kahraman</span><span lang="en">The hero</span></p>
-      <h2 class="h-l split"><span lang="tr">Seninle birlikte büyür</span><span lang="en">Grows along with you</span></h2>
-      <p class="reveal"><span lang="tr">Kahraman her zaman insan ve giydiğini oyunda gösterir. Cinsiyetini seçer, başlangıç puanlarını dağıtırsın; her seviyede 3 özellik puanı ve yetenek puanı gelir. Seviye, yetenekler, ekipman, büyüler ve altın bölümden bölüme taşınır.</span><span lang="en">The hero is always human and visibly wears their gear. You pick a gender and spend the starting points; every level brings 3 attribute points and a skill point. Level, skills, gear, spells and gold carry over from chapter to chapter.</span></p>
-    </div>
-    <div class="builder">
-      <div class="portrait reveal zoom">
-        <div class="seg" role="group"><button type="button" class="sel" data-g="m"><span lang="tr">Erkek</span><span lang="en">Male</span></button><button type="button" data-g="f"><span lang="tr">Kadın</span><span lang="en">Female</span></button></div>
-        <img id="pm" src="img/art/hero_s.webp?v=2" alt="">
-        <img id="pf" class="off" src="img/art/hero_female_s.webp?v=2" alt="">
-      </div>
-      <div class="reveal">
-        <p class="left"><span lang="tr">Dağıtılacak puan:</span><span lang="en">Points to spend:</span> <b id="left">5</b></p>
+      <div class="stats">
+        <p class="left"><span lang="tr">Dağıtılacak puan:</span><span lang="en">Points to spend:</span> <b id="left" aria-live="polite">5</b></p>
         <div class="attrs" id="attrs"></div>
       </div>
+      <p class="bag"><span lang="tr">Silah, kalkan, kask, iki yüzük ve zırh takımı ya da ayrı üst ve pantolon; çantaya 300 eşya sığar.</span><span lang="en">Weapon, shield, helmet, two rings, and full armour or a separate top and trousers; the bag holds 300 items.</span></p>
     </div>
-    <div class="trees" data-stagger=".08">
-      <div class="tree reveal" style="--tc:var(--gold)"><h3><img src="img/art/iron_sword.webp?v=2" alt=""><span lang="tr">Savaş</span><span lang="en">Combat</span></h3>
-        <ul><li><span lang="tr">Hafif Silahlar</span><span lang="en">Light Weapons</span><span class="r"></span></li><li><span lang="tr">Ağır Silahlar</span><span lang="en">Heavy Weapons</span><span class="r"></span></li><li><span lang="tr">Kalkan</span><span lang="en">Shield</span><span class="r"></span></li><li><span lang="tr">Hafif Zırh</span><span lang="en">Light Armor</span><span class="r"></span></li><li><span lang="tr">Ağır Zırh</span><span lang="en">Heavy Armor</span><span class="r"></span></li></ul>
-        <p class="note"><span lang="tr">Ağır Zırh açılmadan plaka zırh giyilmez.</span><span lang="en">No plate armor until Heavy Armor is unlocked.</span></p></div>
-      <div class="tree reveal" style="--tc:var(--ember)"><h3><img src="img/art/tome_fireball.webp?v=2" alt=""><span lang="tr">Büyü okulları</span><span lang="en">Schools of magic</span></h3>
+    <div class="slab trees">
+      <div class="tree"><h3><span lang="tr">Savaş</span><span lang="en">Combat</span></h3>
+        <ul><li><span lang="tr">Hafif Silahlar</span><span lang="en">Light Weapons</span><span class="sr">, <span lang="tr">5 kademe</span><span lang="en">5 ranks</span></span><span class="r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Ağır Silahlar</span><span lang="en">Heavy Weapons</span><span class="sr">, <span lang="tr">5 kademe</span><span lang="en">5 ranks</span></span><span class="r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Kalkan</span><span lang="en">Shield</span><span class="sr">, <span lang="tr">5 kademe</span><span lang="en">5 ranks</span></span><span class="r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Hafif Zırh</span><span lang="en">Light Armor</span><span class="sr">, <span lang="tr">5 kademe</span><span lang="en">5 ranks</span></span><span class="r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Ağır Zırh</span><span lang="en">Heavy Armor</span><span class="sr">, <span lang="tr">5 kademe</span><span lang="en">5 ranks</span></span><span class="r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li></ul>
+        <p><span lang="tr">Ağır Zırh açılmadan plaka zırh giyilmez.</span><span lang="en">No plate armor until Heavy Armor is unlocked.</span></p></div>
+      <div class="tree"><h3><span lang="tr">Büyü okulları</span><span lang="en">Schools of magic</span></h3>
         <ul><li><span lang="tr">Ak Büyüler: İyileştirme, Doğa</span><span lang="en">White Magic: Healing, Nature</span></li><li><span lang="tr">Element Büyüleri: Ateş, Buz, Toprak</span><span lang="en">Elemental Magic: Fire, Ice, Earth</span></li><li><span lang="tr">Kara Büyüler: Ölü Çağırma, Ölüm, Akıl</span><span lang="en">Black Magic: Necromancy, Death, Mind</span></li></ul>
-        <p class="note"><span lang="tr">Sekiz okul, her biri 5 kademe ve kademe başına +%10 büyü gücü. Toplam 28 büyü; 10 tanesi büyü çubuğuna dizilir.</span><span lang="en">Eight schools, 5 ranks each, +10% spell power per rank. 28 spells in all; 10 fit on the spell bar.</span></p></div>
-      <div class="tree reveal" style="--tc:var(--frost)"><h3><img src="img/art/tome_frost_ring.webp?v=2" alt=""><span lang="tr">İlk büyüler</span><span lang="en">First spells</span></h3>
-        <ul><li><span lang="tr">Ateş Oku</span><span lang="en">Fire Bolt</span><span class="r" data-need="1"></span></li><li><span lang="tr">Ateş Topu</span><span lang="en">Fireball</span><span class="r" data-need="2"></span></li><li><span lang="tr">Buz Kıymığı</span><span lang="en">Ice Shard</span><span class="r" data-need="1"></span></li><li><span lang="tr">Ayaz Halkası</span><span lang="en">Frost Ring</span><span class="r" data-need="2"></span></li></ul>
-        <p class="note"><span lang="tr">Kara büyüyle ölüleri kaldırır, düşmanı korkutur ya da kendi safına çevirirsin. Açtığın kademe, tüccarda alabileceğin büyüyü belirler.</span><span lang="en">Black magic raises the dead, terrifies foes or turns them to your side. The ranks you unlock decide which spells merchants will sell you.</span></p></div>
-    <div class="slots" data-stagger=".06">
-      <div class="slot reveal"><img src="img/art/iron_sword.webp?v=2" alt=""><span lang="tr">Silah</span><span lang="en">Weapon</span></div>
-      <div class="slot reveal"><img src="img/art/iron_shield.webp?v=2" alt=""><span lang="tr">Kalkan</span><span lang="en">Shield</span></div>
-      <div class="slot reveal"><img src="img/art/plate_armor.webp?v=2" alt=""><span lang="tr">Zırh takımı ya da üst ve pantolon</span><span lang="en">Full armour, or top and trousers</span></div>
-      <div class="slot reveal"><img src="img/art/iron_helm.webp?v=2" alt=""><span lang="tr">Kask</span><span lang="en">Helmet</span></div>
-      <div class="slot reveal"><img src="img/art/ring_of_embers.webp?v=2" alt=""><span lang="tr">Yüzük</span><span lang="en">Ring</span></div>
-      <div class="slot reveal"><img src="img/art/ring_of_frost.webp?v=2" alt=""><span lang="tr">Yüzük</span><span lang="en">Ring</span></div>
+        <p><span lang="tr">Sekiz okul, her biri 5 kademe ve kademe başına +%10 büyü gücü. Toplam 28 büyü; 10 tanesi büyü çubuğuna dizilir.</span><span lang="en">Eight schools, 5 ranks each, +10% spell power per rank. 28 spells in all; 10 fit on the spell bar.</span></p></div>
+      <div class="tree"><h3><span lang="tr">İlk büyüler</span><span lang="en">First spells</span></h3>
+        <ul><li><span lang="tr">Ateş Oku</span><span lang="en">Fire Bolt</span><span class="sr">, <span lang="tr">1. kademede açılır</span><span lang="en">unlocks at rank 1</span></span><span class="r" aria-hidden="true"><i class="f"></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Ateş Topu</span><span lang="en">Fireball</span><span class="sr">, <span lang="tr">2. kademede açılır</span><span lang="en">unlocks at rank 2</span></span><span class="r" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></li><li><span lang="tr">Buz Kıymığı</span><span lang="en">Ice Shard</span><span class="sr">, <span lang="tr">1. kademede açılır</span><span lang="en">unlocks at rank 1</span></span><span class="r" aria-hidden="true"><i class="f"></i><i></i><i></i><i></i><i></i></span></li><li><span lang="tr">Ayaz Halkası</span><span lang="en">Frost Ring</span><span class="sr">, <span lang="tr">2. kademede açılır</span><span lang="en">unlocks at rank 2</span></span><span class="r" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></li></ul>
+        <p class="key"><i aria-hidden="true"></i><span lang="tr">Kırmızı, büyünün açıldığı kademe</span><span lang="en">Red marks the rank that unlocks the spell</span></p>
+        <p><span lang="tr">Kara büyüyle ölüleri kaldırır, düşmanı korkutur ya da kendi safına çevirirsin. Açtığın kademe, tüccarda alabileceğin büyüyü belirler.</span><span lang="en">Black magic raises the dead, terrifies foes or turns them to your side. The ranks you unlock decide which spells merchants will sell you.</span></p></div>
     </div>
-    <p class="reveal" style="margin:14px 0 0;color:var(--muted);font-size:14px"><span lang="tr">Silah, kalkan, kask, iki yüzük ve zırh takımı ya da ayrı üst ve pantolon; çantaya 300 eşya sığar.</span><span lang="en">Weapon, shield, helmet, two rings, and full armour or a separate top and trousers; the bag holds 300 items.</span></p>
   </div>
 </section>
 
-<section class="section" id="ordu" style="padding-top:0">
+<section class="plot army" id="ordu">
+  <i class="edge" data-seed="26"></i>
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Dört ırk, dört ordu</span><span lang="en">Four races, four armies</span></p>
-      <h2 class="h-l split"><span lang="tr">Rün taşı olmadan tek asker yok</span><span lang="en">No rune stone, no soldiers</span></h2>
-      <p class="reveal"><span lang="tr">Kahramanın rün tahtasında her ırk için bir yuva var. O ırkın rün taşı tahtada değilse tek bir birim bile üretemezsin. Taşın seviyesi işçi sayısını, ordu sınırını (1. seviyede 5, 5. seviyede 13 asker), açılan asker türlerini ve askerlerin gücünü belirler. Her ırkın 4–5 asker türü var; şifacılar dahil.</span><span lang="en">The hero's rune board has one slot per race. Without that race's rune stone on the board you can't produce a single unit. The stone's level sets the worker count, the army cap (5 soldiers at level 1, 13 at level 5), which soldier types unlock and how strong they are. Every race has 4–5 soldier types, healers included.</span></p>
-    </div>
-    <div class="races reveal" id="races">
-      <button type="button" class="sel" data-r="human" style="--rc:#f2c35b"><img src="img/art/rune_human.webp?v=2" alt=""><span lang="tr">İnsan</span><span lang="en">Human</span></button>
-      <button type="button" data-r="orc" style="--rc:#9be15d"><img src="img/art/rune_orc.webp?v=2" alt=""><span lang="tr">Ork</span><span lang="en">Orc</span></button>
-      <button type="button" data-r="elf" style="--rc:#7fe0c8"><img src="img/art/rune_elf.webp?v=2" alt=""><span lang="tr">Elf</span><span lang="en">Elf</span></button>
-      <button type="button" data-r="dwarf" style="--rc:#ffb36b"><img src="img/art/rune_dwarf.webp?v=2" alt=""><span lang="tr">Cüce</span><span lang="en">Dwarf</span></button>
+    <div class="intro">
+      <div>
+      <h2><span lang="tr">Dört ırkın askerleri</span><span lang="en">Soldiers of the four races</span></h2>
+      <p><span lang="tr">Kahramanın rün tahtasında her ırk için bir yuva var. O ırkın rün taşı tahtada değilse tek bir birim bile üretemezsin. Taşın seviyesi işçi sayısını, ordu sınırını (1. seviyede 5, 5. seviyede 13 asker), açılan asker türlerini ve askerlerin gücünü belirler. Her ırkın 4–5 asker türü var; şifacılar dahil.</span><span lang="en">The hero's rune board has one slot per race. Without that race's rune stone on the board you can't produce a single unit. The stone's level sets the worker count, the army cap (5 soldiers at level 1, 13 at level 5), which soldier types unlock and how strong they are. Every race has 4–5 soldier types, healers included.</span></p>
+      </div>
+      <div class="slab board" id="races" role="group" aria-label="Irk seç" data-en="Pick a race">
+        <button type="button" data-r="human" aria-pressed="true" class=sel><i><img src="img/art/rune_human.webp?v=2" alt="" width="142" height="160"></i><span lang="tr">İnsan</span><span lang="en">Human</span></button><button type="button" data-r="orc" aria-pressed="false"><i><img src="img/art/rune_orc.webp?v=2" alt="" width="126" height="160"></i><span lang="tr">Ork</span><span lang="en">Orc</span></button><button type="button" data-r="elf" aria-pressed="false"><i><img src="img/art/rune_elf.webp?v=2" alt="" width="125" height="160"></i><span lang="tr">Elf</span><span lang="en">Elf</span></button><button type="button" data-r="dwarf" aria-pressed="false"><i><img src="img/art/rune_dwarf.webp?v=2" alt="" width="154" height="160"></i><span lang="tr">Cüce</span><span lang="en">Dwarf</span></button>
+      </div>
     </div>
     <div id="raceViews"></div>
   </div>
 </section>
 
-<section class="section" id="bolumler" style="padding-top:0">
+<section class="plot nine" id="bolumler">
+  <i class="edge" data-seed="31"></i>
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Bölümler</span><span lang="en">Chapters</span></p>
-      <h2 class="h-l split"><span lang="tr">Dokuz harita, her biri ayrı bir oyun</span><span lang="en">Nine maps, each a different game</span></h2>
-      <p class="reveal"><span lang="tr">Ordu, işçiler ve köy bir sonraki haritaya taşınmaz; her bölümde sıfırdan kurulur. Her bölümün sonundaki sandıkta bir sonraki ırkın rün taşı seni bekler. Haritalarda gizli hazine sandıkları da var; düşman köylerinin sandıkları köy temizlenince açılır.</span><span lang="en">Your army, workers and village don't carry over; each chapter you build again from scratch. A chest at the end of each chapter holds the next race's rune stone. Maps also hide treasure caches; an enemy village's chests open once the village is cleared.</span></p>
+    <h2><span lang="tr">Dokuz bölüm</span><span lang="en">Nine chapters</span></h2>
+    <div class="two">
+      <p><span lang="tr">Ordu, işçiler ve köy bir sonraki haritaya taşınmaz; her bölümde sıfırdan kurulur. Her bölümün sonundaki sandıkta bir sonraki ırkın rün taşı seni bekler. Haritalarda gizli hazine sandıkları da var; düşman köylerinin sandıkları köy temizlenince açılır.</span><span lang="en">Your army, workers and village don't carry over; each chapter you build again from scratch. A chest at the end of each chapter holds the next race's rune stone. Maps also hide treasure caches; an enemy village's chests open once the village is cleared.</span></p>
+      <div><h3><span lang="tr">Görevler ve diyaloglar</span><span lang="en">Quests and dialogue</span></h3><p><span lang="tr">Seçenekli diyaloglar, ilan tahtası ödülleri, tüccarlar, sandıklar ve köyüne gelen baskınlar.</span><span lang="en">Dialogue with choices, notice-board bounties, merchants, treasure chests and raids on your village.</span></p></div>
     </div>
-    <div class="chapters" data-stagger=".06">
-      <article class="chap reveal" style="--chc:var(--ember)">
-        <img class="bg" src="img/chapters/ch1.webp" alt="" loading="lazy">
-        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM I</span><span lang="en">CHAPTER I</span></div>
-          <h3><span lang="tr">Yanan Vadi</span><span lang="en">The Burning Valley</span></h3>
-          <p><span lang="tr">Bir insan köyünü ateş yaratıklarına ve orklara karşı savun. Surdaki kapıyı aç, kuşatılmış köyü kurtar, kaleyi yık.</span><span lang="en">Defend a human village against fire creatures and orcs. Open the gate in the wall, free the besieged town, tear down the fortress.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">İblis Reisi · Ork Savaş Beyi</span><span lang="en">Imp Chieftain · Orc Warlord</span></b></div></div>
+  </div>
+  <div class="march"><canvas id="parade" aria-hidden="true"></canvas></div>
+  <div class="wrap"><p class="cap"><span lang="tr">Yolda karşılaşacakların</span><span lang="en">Who you'll meet on the road</span></p></div>
+</section>
+
+<article class="plot ch c1 g-fire">
+  <i class="edge" data-seed="43" data-tile="46" data-depth="58" data-steps="3"></i>
+  <div class="wrap in">
+    <div class="map" data-seed="7"><img src="img/chapters/ch1.webp" alt="" width="760" height="954" loading="lazy"><i class="fig" data-s="orc_warrior" data-a="idle_sw" data-k="1.05" style="left:52%;top:79%" aria-hidden="true"></i></div>
+    <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>I</span> <span lang="tr">Yanan Vadi</span><span lang="en">The Burning Valley</span></h3>
+        <p><span lang="tr">Bir insan köyünü ateş yaratıklarına ve orklara karşı savun. Surdaki kapıyı aç, kuşatılmış köyü kurtar, kaleyi yık.</span><span lang="en">Defend a human village against fire creatures and orcs. Open the gate in the wall, free the besieged town, tear down the fortress.</span></p>
+        <dl><div class="fire"><dt>Element</dt><dd><span lang="tr">Ateş</span><span lang="en">Fire</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">İblis Reisi ve Ork Savaş Beyi</span><span lang="en">Imp Chieftain and Orc Warlord</span></dd></div></dl>
+    </div>
+  </div>
+</article>
+
+<article class="plot ch c2 g-ice">
+  <i class="edge" data-seed="46" data-tile="46" data-depth="58" data-steps="3"></i>
+  <div class="wrap in">
+    <div class="map" data-seed="12"><img src="img/chapters/ch2.webp" alt="" width="760" height="954" loading="lazy"><i class="fig" data-s="ice_golem" data-a="idle_sw" data-k="1.08" style="left:77%;top:74%" aria-hidden="true"></i><i class="fig" data-s="frost_wolf" data-a="idle_sw" data-k="1.05" style="left:70%;top:97%" aria-hidden="true"></i></div>
+    <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>II</span> <span lang="tr">Elf Diyarı</span><span lang="en">The Elven Wilds</span></h3>
+        <p><span lang="tr">Donmuş bir orman. Bu kez orkları yönetiyorsun: asi elflere, ayaz kurtlarına ve buz golemlerine karşı.</span><span lang="en">A frozen forest. This time you lead orcs, against rebel elves, frost wolves and ice golems.</span></p>
+        <dl><div class="ice"><dt>Element</dt><dd><span lang="tr">Buz</span><span lang="en">Ice</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Gaspçı Vaelis</span><span lang="en">Vaelis the Usurper</span></dd></div></dl>
+    </div>
+  </div>
+</article>
+
+<article class="plot ch full c3 g-ember">
+  <div class="terr">
+    <div class="land"><picture><source media="(max-width: 760px)" srcset="img/chapters/ch3.webp" width="760" height="954"><img src="img/shots/azhrael.webp" alt="" width="1280" height="720" loading="lazy"></picture></div>
+    <div class="wrap"><div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>III</span> <span lang="tr">Kül Sürgünü</span><span lang="en">The Ash Exile</span></h3>
+        <p><span lang="tr">Köy yok, ordu yok. Kül kanyonlarından oluşan bir labirentte yalnızsın; kontrol noktan, canını ve mananı dolduran rün dikilitaşları.</span><span lang="en">No village, no army. You're alone in a maze of ash canyons; your checkpoints are rune obelisks that refill health and mana.</span></p>
+        <dl><div class="fire"><dt>Element</dt><dd><span lang="tr">Ateş</span><span lang="en">Fire</span></dd></div><div><dt><span lang="tr">Tür</span><span lang="en">Kind</span></dt><dd><span lang="tr">saf RPG</span><span lang="en">pure RPG</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Skarra, Morvane, Gorrak ve Köz Prensi Azhrael</span><span lang="en">Skarra, Morvane, Gorrak and Azhrael, the Ember Prince</span></dd></div></dl>
+    </div></div>
+  </div>
+  <i class="edge" data-seed="49" data-tile="46" data-depth="58" data-steps="3"></i>
+  <img class="obel" src="img/art/rune_obelisk_awake.webp?v=2" alt="" width="230" height="180" loading="lazy">
+</article>
+
+<section class="plot ch duo g-ice">
+  <div class="terr">
+    <div class="slabf" data-seed="15"></div>
+    <div class="wrap">
+      <article class="c4 g-fire">
+        <div class="map" data-seed="22"><img src="img/chapters/ch4.webp" alt="" width="760" height="954" loading="lazy"></div>
+        <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>IV</span> <span lang="tr">Bölünmüş Klan</span><span lang="en">The Sundered Clan</span></h3>
+        <p><span lang="tr">Elf köyünü kur, bataklık orklarına ve cehennem tazılarına karşı dur.</span><span lang="en">Build an elf village and hold out against mire orcs and hellhounds.</span></p>
+        <dl><div class="fire"><dt>Element</dt><dd><span lang="tr">Ateş</span><span lang="en">Fire</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Kanlıdiş Gorza</span><span lang="en">Gorza Bloodtusk</span></dd></div></dl>
         </div>
       </article>
-      <article class="chap reveal" style="--chc:var(--frost)">
-        <img class="bg" src="img/chapters/ch2.webp" alt="" loading="lazy">
-        <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM II</span><span lang="en">CHAPTER II</span></div>
-          <h3><span lang="tr">Elf Diyarı</span><span lang="en">The Elven Wilds</span></h3>
-          <p><span lang="tr">Donmuş bir orman. Bu kez orkları yönetiyorsun: asi elflere, ayaz kurtlarına ve buz golemlerine karşı.</span><span lang="en">A frozen forest. This time you lead orcs, against rebel elves, frost wolves and ice golems.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Gaspçı Vaelis</span><span lang="en">Vaelis the Usurper</span></b></div></div>
+      <article class="c5 g-ice">
+        <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>V</span> <span lang="tr">Donmuş Ocak</span><span lang="en">The Frozen Forge</span></h3>
+        <p><span lang="tr">Cücelerle donmuş kuzeye yürü; zirvelerde taş golemler bekliyor.</span><span lang="en">Lead dwarves into the frozen north, with stone golems waiting on the peaks.</span></p>
+        <dl><div class="ice"><dt>Element</dt><dd><span lang="tr">Buz</span><span lang="en">Ice</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Donmuş Titan Hrimvald</span><span lang="en">Hrimvald the Frozen Titan</span></dd></div></dl>
         </div>
-      </article>
-      <article class="chap reveal" style="--chc:var(--gold)">
-        <img class="bg" src="img/chapters/ch3.webp" alt="" loading="lazy">
-        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span><span lang="tr"> · saf RPG</span><span lang="en"> · pure RPG</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM III</span><span lang="en">CHAPTER III</span></div>
-          <h3><span lang="tr">Kül Sürgünü</span><span lang="en">The Ash Exile</span></h3>
-          <p><span lang="tr">Köy yok, ordu yok. Kül kanyonlarından oluşan bir labirentte yalnızsın; kontrol noktan, canını ve mananı dolduran rün dikilitaşları.</span><span lang="en">No village, no army. You're alone in a maze of ash canyons; your checkpoints are rune obelisks that refill health and mana.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Skarra · Morvane · Gorrak · Köz Prensi Azhrael</span><span lang="en">Skarra · Morvane · Gorrak · Azhrael, the Ember Prince</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:var(--ember)">
-        <img class="bg" src="img/chapters/ch4.webp" alt="" loading="lazy">
-        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM IV</span><span lang="en">CHAPTER IV</span></div>
-          <h3><span lang="tr">Bölünmüş Klan</span><span lang="en">The Sundered Clan</span></h3>
-          <p><span lang="tr">Elf köyünü kur, bataklık orklarına ve cehennem tazılarına karşı dur.</span><span lang="en">Build an elf village and hold out against mire orcs and hellhounds.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kanlıdiş Gorza</span><span lang="en">Gorza Bloodtusk</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:var(--frost)">
-        <img class="bg" src="img/chapters/ch5.webp" alt="" loading="lazy">
-        <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM V</span><span lang="en">CHAPTER V</span></div>
-          <h3><span lang="tr">Donmuş Ocak</span><span lang="en">The Frozen Forge</span></h3>
-          <p><span lang="tr">Cücelerle donmuş kuzeye yürü; zirvelerde taş golemler bekliyor.</span><span lang="en">Lead dwarves into the frozen north, with stone golems waiting on the peaks.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Donmuş Titan Hrimvald</span><span lang="en">Hrimvald the Frozen Titan</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:var(--ember)">
-        <img class="bg" src="img/chapters/ch6.webp" alt="" loading="lazy">
-        <span class="el">🔥 <span lang="tr">Ateş</span><span lang="en">Fire</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM VI</span><span lang="en">CHAPTER VI</span></div>
-          <h3><span lang="tr">Kül Suru</span><span lang="en">The Ashen Wall</span></h3>
-          <p><span lang="tr">İnsan ordusuyla Kül Lejyonu'nun surunu aş.</span><span lang="en">Break the Ashen Legion's wall with a human army.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kül Mareşali Vorrak</span><span lang="en">Vorrak, Ash-Marshal</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:var(--frost)">
-        <img class="bg" src="img/chapters/ch7.webp" alt="" loading="lazy">
-        <span class="el">❄️ <span lang="tr">Buz</span><span lang="en">Ice</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM VII</span><span lang="en">CHAPTER VII</span></div>
-          <h3><span lang="tr">Kar Yutan Yol</span><span lang="en">The Snowbound Road</span></h3>
-          <p><span lang="tr">Orklarla Solgun Lejyon'a karşı; ölenler yakılmazsa yeniden kalkar.</span><span lang="en">Orcs against the Pale Legion, where the dead rise again unless burned.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kırağı Lich'i Veyl</span><span lang="en">Veyl, the Rime Lich</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:#d4a35a">
-        <img class="bg" src="img/chapters/ch8.webp" alt="" loading="lazy">
-        <span class="el">🪨 <span lang="tr">Toprak</span><span lang="en">Earth</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM VIII</span><span lang="en">CHAPTER VIII</span></div>
-          <h3><span lang="tr">Kum Mezarı</span><span lang="en">The Sand Tomb</span></h3>
-          <p><span lang="tr">Çölde cücelerle gömülü kapı mekanizmasını kazıp çıkar.</span><span lang="en">Dig out a buried gate mechanism in the desert with your dwarves.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Kum Kralı Ozrak</span><span lang="en">Ozrak, the Sand King</span></b></div></div>
-        </div>
-      </article>
-      <article class="chap reveal" style="--chc:#d4a35a">
-        <img class="bg" src="img/chapters/ch9.webp" alt="" loading="lazy">
-        <span class="el">🪨 <span lang="tr">Toprak</span><span lang="en">Earth</span><span lang="tr"> · saf RPG</span><span lang="en"> · pure RPG</span></span>
-        <div class="in">
-          <div class="no"><span lang="tr">BÖLÜM IX</span><span lang="en">CHAPTER IX</span></div>
-          <h3><span lang="tr">Batık Tapınak</span><span lang="en">The Sunken Temple</span></h3>
-          <p><span lang="tr">Ordusuz, yanında yalnızca buz büyücüsü Ilyra. Savak çarklarıyla suyu yükselt ya da alçalt, rün sütunlarının sırasını çöz, tapınağın dibine in.</span><span lang="en">No army, only the ice mage Ilyra at your side. Raise and lower the water with sluice wheels, solve the order of the rune pillars and descend to the bottom of the temple.</span></p>
-          <div class="boss"><div><small>Boss</small><b><span lang="tr">Taş Kraken</span><span lang="en">The Stone Kraken</span></b></div></div>
-        </div>
+        <div class="map" data-seed="27"><img src="img/chapters/ch5.webp" alt="" width="760" height="954" loading="lazy"></div>
       </article>
     </div>
   </div>
+  <i class="edge" data-seed="52" data-tile="46" data-depth="58" data-steps="3"></i>
+  <div class="over" aria-hidden="true"><i class="fig" data-s="hellhound" data-a="idle_sw" data-k="1.05" style="" aria-hidden="true"></i><i class="fig" data-s="hellhound" data-a="idle_sw" data-k="1.05" style="" aria-hidden="true"></i><i class="fig" data-s="dwarf_guard" data-a="attack_se" data-k="1.05" style="" aria-hidden="true"></i><i class="fig" data-s="dwarf_axeman" data-a="attack_se" data-k="1.05" style="" aria-hidden="true"></i></div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></p>
-      <h2 class="h-l split"><span lang="tr">Oyundan kareler</span><span lang="en">From the game</span></h2>
-      <p class="reveal"><span lang="tr">Güncel geliştirme sürümünden, Türkçe arayüzle. Oyun İngilizce de oynanır; beta öncesinde ayrıntılar değişebilir.</span><span lang="en">From the current development build, shown in Turkish. The game is in English too; details may still change before the beta.</span></p>
-    </div>
-    <div class="gallery land reveal">
-      <figure><img src="img/shots/ashen_wall_battle.webp" alt="A field battle and a Meteor at the Ashen Wall" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kül Suru'nda meydan savaşı ve Meteor</span><span lang="en">A field battle and a Meteor at the Ashen Wall</span></figcaption></figure>
-      <figure><img src="img/shots/human_village.webp" alt="A human village and its temple" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İnsan köyü ve tapınak</span><span lang="en">A human village and its temple</span></figcaption></figure>
-      <figure><img src="img/shots/10_frozen_forge.webp" alt="Frost Ring in front of the dwarf village" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Cüce köyünün önünde Ayaz Halkası</span><span lang="en">Frost Ring in front of the dwarf village</span></figcaption></figure>
-      <figure><img src="img/shots/13_stone_kraken.webp" alt="The Stone Kraken in its drained pool" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Suyu çekilmiş havuzda Taş Kraken</span><span lang="en">The Stone Kraken in its drained pool</span></figcaption></figure>
-      <figure><img src="img/shots/07_orc_village.webp" alt="An orc village in the snow" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Karda ork köyü</span><span lang="en">An orc village in the snow</span></figcaption></figure>
-      <figure><img src="img/shots/azhrael.webp" alt="Azhrael, the Ember Prince" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Köz Prensi Azhrael</span><span lang="en">Azhrael, the Ember Prince</span></figcaption></figure>
-      <figure><img src="img/shots/08_elf_village.webp" alt="An elf village among the trees" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Ağaçlarla iç içe elf köyü</span><span lang="en">An elf village among the trees</span></figcaption></figure>
-      <figure><img src="img/shots/11_divine_shield.webp" alt="Divine Shield covering the soldiers" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İlahi Kalkan askerleri koruyor</span><span lang="en">Divine Shield covering the soldiers</span></figcaption></figure>
-      <figure><img src="img/shots/12_sand_tomb.webp" alt="Defending the village in the Sand Tomb" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kum Mezarı'nda köy savunması</span><span lang="en">Defending the village in the Sand Tomb</span></figcaption></figure>
-      <figure><img src="img/shots/elven_rune_gate.webp" alt="The rune gate in the Elven Wilds" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Elf Diyarı'nda rün geçidi</span><span lang="en">The rune gate in the Elven Wilds</span></figcaption></figure>
-      <figure><img src="img/shots/burning_valley_battle.webp" alt="Ice and fire in the Burning Valley" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Yanan Vadi'de buz ve ateş</span><span lang="en">Ice and fire in the Burning Valley</span></figcaption></figure>
-      <figure><img src="img/shots/hero_creation.webp" alt="Create your hero" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kahramanını yarat</span><span lang="en">Create your hero</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Nasıl yapıldı</span><span lang="en">How it's made</span></p>
-      <h2 class="h-l split"><span lang="tr">Godot 4, Blender ve parmaklar</span><span lang="en">Godot 4, Blender and fingers</span></h2>
-    </div>
-    <div class="tech" data-stagger=".08">
-      <div class="feat reveal"><div class="ico">🧊</div><h3><span lang="tr">Blender'da kod ile modellendi</span><span lang="en">Modelled in Blender with code</span></h3><p><span lang="tr">Karakterler, binalar ve eşyalar Python betikleriyle Blender'da üretilip 8 yönden sprite olarak çizildi. Bu sayfadaki her figür oyunun kendi animasyon karesi.</span><span lang="en">Characters, buildings and items are generated in Blender with Python scripts and rendered as sprites from 8 directions. Every figure on this page is a frame from the game itself.</span></p></div>
-      <div class="feat reveal"><div class="ico">👆</div><h3><span lang="tr">Dokunmatik için tasarlandı</span><span lang="en">Designed for touch</span></h3><p><span lang="tr">Dokun yürü, sürükle seç, iki parmakla kaydır ve yakınlaştır. Ordu komutları ve büyüler için büyük düğmeler.</span><span lang="en">Tap to walk, drag to select, two fingers to pan and zoom. Big buttons for army commands and spells.</span></p></div>
-      <div class="feat reveal"><div class="ico">⚙️</div><h3><span lang="tr">Orta seviye cihazlarda da</span><span lang="en">Runs on mid-range devices</span></h3><p><span lang="tr">Düşük, Orta ve Yüksek grafik ayarı; orta seviye telefon ve tabletler için.</span><span lang="en">Low, Medium and High graphics settings, for mid-range phones and tablets.</span></p></div>
-      <div class="feat reveal"><div class="ico">📜</div><h3><span lang="tr">Görevler ve diyaloglar</span><span lang="en">Quests and dialogue</span></h3><p><span lang="tr">Seçenekli diyaloglar, ilan tahtası ödülleri, tüccarlar, sandıklar ve köyüne gelen baskınlar.</span><span lang="en">Dialogue with choices, notice-board bounties, merchants, treasure chests and raids on your village.</span></p></div>
-      <div class="feat reveal"><div class="ico">💾</div><h3><span lang="tr">Otomatik ve elle kayıt</span><span lang="en">Auto and manual saves</span></h3><p><span lang="tr">Önemli anlarda otomatik kayıt, yanında üç elle kayıt yuvası. Köy, ordu, açılan sandıklar; haritanın tamamı kaydedilir.</span><span lang="en">An autosave at important moments plus three manual slots. Village, army, opened chests: the whole map is saved.</span></p></div>
-      <div class="feat reveal"><div class="ico">🌍</div><h3><span lang="tr">Türkçe ve İngilizce</span><span lang="en">Turkish and English</span></h3><p><span lang="tr">Oyunun tüm metinleri iki dilde.</span><span lang="en">All of the game's text in both languages.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="beta" style="padding-top:0">
-  <div class="wrap">
-    <div class="beta reveal zoom">
-      <div class="runes" style="margin-bottom:26px" aria-hidden="true">
-        <img src="img/art/rune_human.webp?v=2" alt=""><img src="img/art/rune_orc.webp?v=2" alt=""><img src="img/art/rune_elf.webp?v=2" alt=""><img src="img/art/rune_dwarf.webp?v=2" alt="">
+<section class="plot ch trio g-earth">
+  <div class="terr">
+    <article class="c6 g-fire"><div class="land" data-seed="32"><img src="img/chapters/ch6.webp" alt="" width="760" height="954" loading="lazy"></div>
+      <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>VI</span> <span lang="tr">Kül Suru</span><span lang="en">The Ashen Wall</span></h3>
+        <p><span lang="tr">İnsan ordusuyla Kül Lejyonu'nun surunu aş.</span><span lang="en">Break the Ashen Legion's wall with a human army.</span></p>
+        <dl><div class="fire"><dt>Element</dt><dd><span lang="tr">Ateş</span><span lang="en">Fire</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Kül Mareşali Vorrak</span><span lang="en">Vorrak, Ash-Marshal</span></dd></div></dl>
       </div>
-      <div class="head">
-        <p class="eyebrow"><span lang="tr">Kapalı beta · Android</span><span lang="en">Closed beta · Android</span></p>
-        <h2 class="h-l"><span lang="tr">Beta çok yakında başlıyor</span><span lang="en">The beta starts very soon</span></h2>
-        <p><span lang="tr">Runehold'u herkesten önce oynamak ve son hâlini birlikte vermek ister misin? Erken kayıt açık: Runehold Beta grubuna katıl, beta başladığında test eden listesinde yerin hazır olsun.</span><span lang="en">Want to play Runehold before everyone else and help shape it? Early sign-up is open: join the Runehold Beta group and your place on the testers' list is ready when the beta starts.</span></p>
+    </article>
+    <article class="c7 g-ice"><div class="land" data-seed="38"><img src="img/chapters/ch7.webp" alt="" width="760" height="954" loading="lazy"></div>
+      <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>VII</span> <span lang="tr">Kar Yutan Yol</span><span lang="en">The Snowbound Road</span></h3>
+        <p><span lang="tr">Orklarla Solgun Lejyon'a karşı; ölenler yakılmazsa yeniden kalkar.</span><span lang="en">Orcs against the Pale Legion, where the dead rise again unless burned.</span></p>
+        <dl><div class="ice"><dt>Element</dt><dd><span lang="tr">Buz</span><span lang="en">Ice</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Kırağı Lich'i Veyl</span><span lang="en">Veyl, the Rime Lich</span></dd></div></dl>
       </div>
-      <ol>
-        <li><b><span lang="tr">Gruba katıl</span><span lang="en">Join the group</span></b><span lang="tr">Google Gruplar'da "Gruba katıl"a bas. Android cihazında, Play Store'da kullandığın Google hesabıyla katıl.</span><span lang="en">Press "Join group" on Google Groups. Use the Google account you use on the Play Store of your Android device.</span></li>
-        <li><b><span lang="tr">Haberi bekle</span><span lang="en">Wait for the news</span></b><span lang="tr">Beta açılınca kurulum bağlantısı grupta ve bu sayfada duyurulur.</span><span lang="en">When the beta opens, the install link is announced in the group and on this page.</span></li>
-        <li><b><span lang="tr">Kur, oyna, anlat</span><span lang="en">Install, play, tell</span></b><span lang="tr">Dokuz bölümü oyna, takıldığın ya da sevdiğin yerleri bildir.</span><span lang="en">Play the nine chapters and report what trips you up and what you love.</span></li>
-      </ol>
-      <div class="btns"><a class="btn" href="https://groups.google.com/g/runehold-beta" target="_blank" rel="noopener" data-magnet><span><span lang="tr">Runehold Beta grubuna katıl</span><span lang="en">Join the Runehold Beta group</span></span> <span class="arr">→</span></a></div>
-      <p class="fine"><span lang="tr">Ücretsiz. Üye listesini ve e-posta adreslerini yalnızca ben görürüm; gruptan istediğin zaman ayrılabilirsin. İş ve okul hesapları bazen Google Gruplar'a katılamaz, kişisel hesabını kullan.</span><span lang="en">Free. Only I can see the member list and email addresses; you can leave the group whenever you like. Work and school accounts sometimes cannot join Google Groups, so use a personal one.</span></p>
+    </article>
+    <article class="c8 g-earth"><div class="land" data-seed="42"><img src="img/chapters/ch8.webp" alt="" width="760" height="954" loading="lazy"></div>
+      <div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>VIII</span> <span lang="tr">Kum Mezarı</span><span lang="en">The Sand Tomb</span></h3>
+        <p><span lang="tr">Çölde cücelerle gömülü kapı mekanizmasını kazıp çıkar.</span><span lang="en">Dig out a buried gate mechanism in the desert with your dwarves.</span></p>
+        <dl><div class="earth"><dt>Element</dt><dd><span lang="tr">Toprak</span><span lang="en">Earth</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Kum Kralı Ozrak</span><span lang="en">Ozrak, the Sand King</span></dd></div></dl>
+      </div>
+    </article>
+  </div>
+  <i class="edge" data-seed="58" data-tile="46" data-depth="58" data-steps="3"></i>
+</section>
+
+<article class="plot ch full c9 g-stone">
+  <div class="terr">
+    <div class="land"><picture><source media="(max-width: 760px)" srcset="img/chapters/ch9.webp" width="760" height="955"><img src="img/shots/13_stone_kraken.webp" alt="" width="1280" height="720" loading="lazy"></picture></div>
+    <div class="wrap"><div class="txt">
+        <h3><span class="num"><span class="sr"><span lang="tr">Bölüm</span><span lang="en">Chapter</span> </span>IX</span> <span lang="tr">Batık Tapınak</span><span lang="en">The Sunken Temple</span></h3>
+        <p><span lang="tr">Ordusuz, yanında yalnızca buz büyücüsü Ilyra. Savak çarklarıyla suyu yükselt ya da alçalt, rün sütunlarının sırasını çöz, tapınağın dibine in.</span><span lang="en">No army, only the ice mage Ilyra at your side. Raise and lower the water with sluice wheels, solve the order of the rune pillars and descend to the bottom of the temple.</span></p>
+        <dl><div class="earth"><dt>Element</dt><dd><span lang="tr">Toprak</span><span lang="en">Earth</span></dd></div><div><dt><span lang="tr">Tür</span><span lang="en">Kind</span></dt><dd><span lang="tr">saf RPG</span><span lang="en">pure RPG</span></dd></div><div><dt>Boss</dt><dd><span lang="tr">Taş Kraken</span><span lang="en">The Stone Kraken</span></dd></div></dl>
+    </div></div>
+  </div>
+  <i class="edge" data-seed="67" data-tile="46" data-depth="58" data-steps="3"></i>
+</article>
+
+<section class="plot shots" id="goruntuler">
+  <i class="edge" data-seed="77"></i>
+  <div class="wrap">
+    <div class="intro">
+      <h2><span lang="tr">Oyundan görüntüler</span><span lang="en">Screenshots</span></h2>
+      <p><span lang="tr">Güncel geliştirme sürümünden, Türkçe arayüzle. Oyunun tüm metinleri Türkçe ve İngilizce, iki dilde; beta öncesinde ayrıntılar değişebilir.</span><span lang="en">From the current development build, shown in Turkish. All of the game's text is in both languages, Turkish and English; details may still change before the beta.</span></p>
+    </div>
+    <div class="gallery">
+      <figure class="f1"><img src="img/shots/ashen_wall_battle.webp" alt="Kül Suru'nda meydan savaşı ve Meteor" data-en="A field battle and a Meteor at the Ashen Wall" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kül Suru'nda meydan savaşı ve Meteor</span><span lang="en">A field battle and a Meteor at the Ashen Wall</span></figcaption></figure>
+      <figure class="f2"><img src="img/shots/human_village.webp" alt="İnsan köyü ve tapınak" data-en="A human village and its temple" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İnsan köyü ve tapınak</span><span lang="en">A human village and its temple</span></figcaption></figure>
+      <figure class="f3"><img src="img/shots/10_frozen_forge.webp" alt="Cüce köyünün önünde Ayaz Halkası" data-en="Frost Ring in front of the dwarf village" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Cüce köyünün önünde Ayaz Halkası</span><span lang="en">Frost Ring in front of the dwarf village</span></figcaption></figure>
+      <figure class="f4"><img src="img/shots/13_stone_kraken.webp" alt="Suyu çekilmiş havuzda Taş Kraken" data-en="The Stone Kraken in its drained pool" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Suyu çekilmiş havuzda Taş Kraken</span><span lang="en">The Stone Kraken in its drained pool</span></figcaption></figure>
+      <figure class="f5"><img src="img/shots/07_orc_village.webp" alt="Karda ork köyü" data-en="An orc village in the snow" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Karda ork köyü</span><span lang="en">An orc village in the snow</span></figcaption></figure>
+      <figure class="f6"><img src="img/shots/azhrael.webp" alt="Köz Prensi Azhrael" data-en="Azhrael, the Ember Prince" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Köz Prensi Azhrael</span><span lang="en">Azhrael, the Ember Prince</span></figcaption></figure>
+      <figure class="f7"><img src="img/shots/08_elf_village.webp" alt="Ağaçlarla iç içe elf köyü" data-en="An elf village among the trees" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Ağaçlarla iç içe elf köyü</span><span lang="en">An elf village among the trees</span></figcaption></figure>
+      <figure class="f8"><img src="img/shots/11_divine_shield.webp" alt="İlahi Kalkan askerleri koruyor" data-en="Divine Shield covering the soldiers" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">İlahi Kalkan askerleri koruyor</span><span lang="en">Divine Shield covering the soldiers</span></figcaption></figure>
+      <figure class="f9"><img src="img/shots/12_sand_tomb.webp" alt="Kum Mezarı'nda köy savunması" data-en="Defending the village in the Sand Tomb" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kum Mezarı'nda köy savunması</span><span lang="en">Defending the village in the Sand Tomb</span></figcaption></figure>
+      <figure class="f10"><img src="img/shots/elven_rune_gate.webp" alt="Elf Diyarı'nda rün geçidi" data-en="The rune gate in the Elven Wilds" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Elf Diyarı'nda rün geçidi</span><span lang="en">The rune gate in the Elven Wilds</span></figcaption></figure>
+      <figure class="f11"><img src="img/shots/burning_valley_battle.webp" alt="Yanan Vadi'de buz ve ateş" data-en="Ice and fire in the Burning Valley" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Yanan Vadi'de buz ve ateş</span><span lang="en">Ice and fire in the Burning Valley</span></figcaption></figure>
+      <figure class="f12"><img src="img/shots/hero_creation.webp" alt="Kahramanını yarat" data-en="Create your hero" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Kahramanını yarat</span><span lang="en">Create your hero</span></figcaption></figure>
+      <figure class="f13"><img src="img/shots/09_dwarf_village.webp" alt="Cüce köyü" data-en="Dwarf village" loading="lazy" width="1280" height="720"><figcaption><span lang="tr">Cüce köyü</span><span lang="en">Dwarf village</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="plot made" id="yapim">
+  <i class="edge" data-seed="52"></i>
   <div class="wrap">
-    <div class="privacy reveal">
-      <div class="shield">🔒</div>
-      <div>
-        <h2 class="h-m" style="margin-bottom:14px"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
-        <p><span lang="tr">Runehold internete bağlanmaz ve hiçbir izin istemez. Reklam, analiz ya da izleme yok; hesap yok.</span><span lang="en">Runehold doesn't connect to the internet and asks for no permissions. No ads, analytics or tracking; no account.</span></p>
-        <p><span lang="tr">Kayıtların ve ayarların yalnızca cihazında, oyunun kendi klasöründe durur.</span><span lang="en">Your saves and settings stay on your device, in the game's own folder.</span></p>
-        <p><a href="privacy.html" style="color:var(--c)"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
+    <div class="lead">
+      <div><h2><span lang="tr">Nasıl yapıldı</span><span lang="en">How it's made</span></h2>
+      <h3><span lang="tr">Blender'da kod ile modellendi</span><span lang="en">Modelled in Blender with code</span></h3>
+      <p><span lang="tr">Karakterler, binalar ve eşyalar Python betikleriyle Blender'da üretilip 8 yönden sprite olarak çizildi. Bu sayfadaki her figür oyunun kendi animasyon karesi. Oyun Godot 4 ile, görselleri Blender ile yapıldı.</span><span lang="en">Characters, buildings and items are generated in Blender with Python scripts and rendered as sprites from 8 directions. Every figure on this page is a frame from the game itself. The game is made with Godot 4, its art with Blender.</span></p></div>
+      <figure class="reel"><canvas id="reelfig" aria-hidden="true"></canvas></figure>
+    </div>
+  </div>
+  <div class="strip" id="strip"><canvas aria-hidden="true"></canvas>
+    <label class="sr" for="frame"><span lang="tr">Animasyon karesi</span><span lang="en">Animation frame</span></label><input type="range" id="frame" min="0" max="11" value="0" step="1"></div>
+  <div class="wrap">
+    <p class="cap"><span lang="tr">Şövalyenin saldırısı on iki kare. Üzerinde gezinip kareleri kendin oynat.</span><span lang="en">The knight's attack is twelve frames. Move across them to play it yourself.</span></p>
+    <div class="play">
+      <div class="phone" id="phone" aria-hidden="true"><div class="scr"><img class="world" src="img/shots/ashen_wall_battle.webp" alt="" width="1280" height="720" loading="lazy" draggable="false"></div></div>
+      <div class="touch">
+        <h3><span lang="tr">Dokunmatik için tasarlandı</span><span lang="en">Designed for touch</span></h3>
+        <p><span lang="tr">Dokun yürü, sürükle seç, iki parmakla kaydır ve yakınlaştır. Ordu komutları ve büyüler için büyük düğmeler.</span><span lang="en">Tap to walk, drag to select, two fingers to pan and zoom. Big buttons for army commands and spells.</span></p>
+        <div class="ges" id="ges" role="group" aria-label="Hareketi göster" data-en="Show the gesture"><button type="button" class="ui"><span lang="tr">Dokun</span><span lang="en">Tap</span></button><button type="button" class="ui"><span lang="tr">Sürükle</span><span lang="en">Drag</span></button><button type="button" class="ui"><span lang="tr">İki parmak</span><span lang="en">Two fingers</span></button></div>
+        <p><span lang="tr">Düşük, Orta ve Yüksek grafik ayarı; orta seviye telefon ve tabletler için.</span><span lang="en">Low, Medium and High graphics settings, for mid-range phones and tablets.</span></p>
+      </div>
+      <div class="keep">
+        <h3><span lang="tr">Otomatik ve elle kayıt</span><span lang="en">Auto and manual saves</span></h3>
+        <p><span lang="tr">Önemli anlarda otomatik kayıt, yanında üç elle kayıt yuvası. Köy, ordu, açılan sandıklar; haritanın tamamı kaydedilir.</span><span lang="en">An autosave at important moments plus three manual slots. Village, army, opened chests: the whole map is saved.</span></p>
+        <ul class="saves" aria-hidden="true"><li class="auto"><i style="--p:url(img/shots/08_elf_village.webp);--x:47%;--y:44%"></i><span lang="tr">Otomatik</span><span lang="en">Auto</span></li><li><i style="--p:url(img/shots/human_village.webp);--x:50%;--y:52%"></i>1</li><li><i style="--p:url(img/shots/07_orc_village.webp);--x:54%;--y:46%"></i>2</li><li><i style="--p:url(img/shots/09_dwarf_village.webp);--x:51%;--y:46%"></i>3</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="plot beta" id="beta">
+  <i class="edge" data-seed="61"></i>
   <div class="wrap">
-    <p class="eyebrow reveal"><span lang="tr">Diğer projeler</span><span lang="en">Other projects</span></p>
-    <div class="pager" data-stagger=".08">
-      <a class="reveal" href="../pocketfarm/index.html" style="--pc:var(--farm)"><img src="../../assets/icons/pocketfarm.png" alt=""><span><b>PocketFarm</b><small lang="tr">Çiftlik oyunu</small><small lang="en">Farming game</small></span></a>
-      <a class="reveal" href="../synapse/index.html" style="--pc:var(--syn)"><img src="../../assets/icons/synapse.png" alt=""><span><b>Synapse</b><small lang="tr">Telefon ↔ Mac</small><small lang="en">Phone ↔ Mac</small></span></a>
-      <a class="reveal" href="../zeta/index.html" style="--pc:var(--zeta)"><img src="../../assets/icons/zeta.png" alt=""><span><b>Zeta</b><small lang="tr">Arayüz paketi</small><small lang="en">Interface suite</small></span></a>
+    <div class="stones" aria-hidden="true"><div class="st4"><svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true"><path d="M110 40L220 95L110 150L0 95z" fill="#C05A1E"/><path d="M110 52L196 95L110 138L24 95z" fill="#3A1808"/><path d="M24 95L110 52V68L56 95z" fill="#5B270D"/><path d="M196 95L110 52V68L164 95z" fill="#4A1F0A"/></svg><b></b><img src="img/art/rune_human.webp?v=2" alt="" width="142" height="160" loading="lazy"></div><div class="st4"><svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true"><path d="M110 40L220 95L110 150L0 95z" fill="#C05A1E"/><path d="M110 52L196 95L110 138L24 95z" fill="#3A1808"/><path d="M24 95L110 52V68L56 95z" fill="#5B270D"/><path d="M196 95L110 52V68L164 95z" fill="#4A1F0A"/></svg><b></b><img src="img/art/rune_orc.webp?v=2" alt="" width="126" height="160" loading="lazy"></div><div class="st4"><svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true"><path d="M110 40L220 95L110 150L0 95z" fill="#C05A1E"/><path d="M110 52L196 95L110 138L24 95z" fill="#3A1808"/><path d="M24 95L110 52V68L56 95z" fill="#5B270D"/><path d="M196 95L110 52V68L164 95z" fill="#4A1F0A"/></svg><b></b><img src="img/art/rune_elf.webp?v=2" alt="" width="125" height="160" loading="lazy"></div><div class="st4"><svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true"><path d="M110 40L220 95L110 150L0 95z" fill="#C05A1E"/><path d="M110 52L196 95L110 138L24 95z" fill="#3A1808"/><path d="M24 95L110 52V68L56 95z" fill="#5B270D"/><path d="M196 95L110 52V68L164 95z" fill="#4A1F0A"/></svg><b></b><img src="img/art/rune_dwarf.webp?v=2" alt="" width="154" height="160" loading="lazy"></div></div>
+    <div class="two">
+    <div class="call">
+      <h2><span lang="tr">Beta çok yakında başlıyor</span><span lang="en">The beta starts very soon</span></h2>
+      <p><span lang="tr">Runehold'u herkesten önce oynamak ve son hâlini birlikte vermek ister misin? Erken kayıt açık: Runehold Beta grubuna katıl, beta başladığında test eden listesinde yerin hazır olsun.</span><span lang="en">Want to play Runehold before everyone else and help shape it? Early sign-up is open: join the Runehold Beta group and your place on the testers' list is ready when the beta starts.</span></p>
+      <div class="acts"><a class="btn" href="https://groups.google.com/g/runehold-beta" target="_blank" rel="noopener"><span lang="tr">Runehold Beta grubuna katıl</span><span lang="en">Join the Runehold Beta group</span></a><span class="on"><span lang="tr">Kapalı beta, Android</span><span lang="en">Closed beta, Android</span></span></div>
+    </div>
+    <ol>
+      <li><h3><span lang="tr">Gruba katıl</span><span lang="en">Join the group</span></h3><p><span lang="tr">Google Gruplar'da "Gruba katıl"a bas. Android cihazında, Play Store'da kullandığın Google hesabıyla katıl.</span><span lang="en">Press "Join group" on Google Groups. Use the Google account you use on the Play Store of your Android device.</span></p></li>
+      <li><h3><span lang="tr">Haberi bekle</span><span lang="en">Wait for the news</span></h3><p><span lang="tr">Beta açılınca kurulum bağlantısı grupta ve bu sayfada duyurulur.</span><span lang="en">When the beta opens, the install link is announced in the group and on this page.</span></p></li>
+      <li><h3><span lang="tr">Kur, oyna, anlat</span><span lang="en">Install, play, tell</span></h3><p><span lang="tr">Dokuz bölümü oyna, takıldığın ya da sevdiğin yerleri bildir.</span><span lang="en">Play the nine chapters and report what trips you up and what you love.</span></p></li>
+    </ol>
+    </div>
+    <p class="fine"><span lang="tr">Ücretsiz. Üye listesini ve e-posta adreslerini yalnızca ben görürüm; gruptan istediğin zaman ayrılabilirsin. İş ve okul hesapları bazen Google Gruplar'a katılamaz, kişisel hesabını kullan.</span><span lang="en">Free. Only I can see the member list and email addresses; you can leave the group whenever you like. Work and school accounts sometimes cannot join Google Groups, so use a personal one.</span></p>
+  </div>
+</section>
+
+<section class="plot priv" id="gizlilik">
+  <i class="edge" data-seed="70"></i>
+  <div class="wrap">
+    <img src="img/art/iron_shield.webp?v=2" alt="" width="121" height="160" loading="lazy">
+    <div>
+      <h2><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
+      <p><span lang="tr">Runehold internete bağlanmaz ve hiçbir izin istemez. Reklam, analiz ya da izleme yok; hesap yok.</span><span lang="en">Runehold doesn't connect to the internet and asks for no permissions. No ads, analytics or tracking; no account.</span></p>
+      <p><span lang="tr">Kayıtların ve ayarların yalnızca cihazında, oyunun kendi klasöründe durur.</span><span lang="en">Your saves and settings stay on your device, in the game's own folder.</span></p>
+      <p class="acts"><a class="go" href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
     </div>
   </div>
 </section>
-<script src="../../assets/site.js?v=7"></script>
-<script>
-(function () {
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tr = function () { return document.documentElement.dataset.lang === "tr"; };
-  var SP = null;
 
-  /* ---- sprite strips ---- */
-  function paint(el) {
-    var d = SP && SP[el.dataset.s] && SP[el.dataset.s][el.dataset.a]; if (!d) return;
-    // --h sizes the standing body (about 80 % of it), so a wide swing does not shrink the figure
-    var k = (parseFloat(getComputedStyle(el).getPropertyValue("--h")) || 100) * .8 / d.b, w = Math.round(d.w * k);
-    el.style.width = w + "px"; el.style.height = d.h * k + "px"; el.style.marginBottom = -Math.max(0, d.f) * k + "px";
-    if (el.closest(".pad, .pic")) el.style.marginRight = (2 * d.c - d.w) * k + "px"; // centre the feet, not the shadow
-    el.style.backgroundImage = "url(img/sprites/" + d.file + "?v=2)";
-    el.style.setProperty("--x", (-w * d.n) + "px");
-    var once = el.dataset.once;
-    el.style.animation = reduce ? "none" : "spr " + (d.n / d.fps) + "s steps(" + d.n + ") " + (once ? "1" : "infinite");
-  }
-  function play(el, anim, cb) { // run an animation once, then fall back
-    var back = el.dataset.a; el.dataset.a = anim; el.dataset.once = "1"; el.style.animation = "none"; void el.offsetWidth; paint(el);
-    var d = SP[el.dataset.s][anim];
-    setTimeout(function () { delete el.dataset.once; el.dataset.a = back; paint(el); cb && cb(); }, d.n / d.fps * 1000);
-  }
-  function setSprite(el, s, a) { el.dataset.s = s; el.dataset.a = a; paint(el); }
-
-  fetch("img/sprites/sprites.json?v=2").then(function (r) { return r.json(); }).then(function (j) {
-    SP = j; document.querySelectorAll(".spr").forEach(paint); buildParade(); buildRaces(); duel(); });
-
-  /* ---- trailer: the video file loads only on play ---- */
-  var film = document.getElementById("film"), tv = document.getElementById("trailer");
-  document.getElementById("playb").addEventListener("click", function () { film.classList.add("playing"); tv.controls = true; tv.play(); tv.focus(); });
-
-  /* ---- slideshow ---- */
-  var slides = document.querySelectorAll("#slides img"), si = 0;
-  if (!reduce) setInterval(function () { slides[si].classList.remove("on"); si = (si + 1) % slides.length; slides[si].classList.add("on"); }, 4200);
-
-  /* ---- embers ---- */
-  var cv = document.getElementById("embers"), cx = cv.getContext("2d"), P = [], DPR = Math.min(devicePixelRatio || 1, 1.5), run = false;
-  function size() { cv.width = cv.offsetWidth * DPR; cv.height = cv.offsetHeight * DPR; }
-  size(); addEventListener("resize", size);
-  // each glow is drawn once into a small sprite; per frame we only stamp it (shadowBlur per particle was the expensive part)
-  function glow(rgb) { var c = document.createElement("canvas"), g, n = 32; c.width = c.height = n; g = c.getContext("2d");
-    var gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); gr.addColorStop(0, "rgba(" + rgb + ",1)"); gr.addColorStop(.25, "rgba(" + rgb + ",.85)"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
-    g.fillStyle = gr; g.fillRect(0, 0, n, n); return c; }
-  var G = { fire: glow("255,150,60"), ice: glow("140,220,255") };
-  for (var i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2.2, v: .0006 + Math.random() * .0016, s: Math.random() * 6, ice: Math.random() < .22 });
-  function tick(t) {
-    cx.clearRect(0, 0, cv.width, cv.height);
-    P.forEach(function (p) {
-      p.y -= p.v; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-      var x = (p.x + Math.sin(t / 1400 + p.s) * .012) * cv.width, y = p.y * cv.height, d = p.r * DPR * 7;
-      cx.globalAlpha = .35 + .45 * Math.sin(t / 500 + p.s * 3) ** 2;
-      cx.drawImage(p.ice ? G.ice : G.fire, x - d / 2, y - d / 2, d, d);
-    });
-    if (run) requestAnimationFrame(tick);
-  }
-  if (reduce) tick(0); else ST.onScreen(cv, function (on) { if (on && !run) { run = true; requestAnimationFrame(tick); } else if (!on) run = false; });
-
-  /* ---- enemy parade ---- */
-  function buildParade() {
-    var pr = document.getElementById("parade");
-    var list = [["fire_imp", 74], ["frost_wolf", 56], ["orc_warrior", 120], ["hellhound", 62], ["ice_golem", 110], ["cinder_cultist", 96], ["fire_salamander", 42], ["rebel_mage", 96], ["ash_ghoul", 74], ["brute_warlord", 130], ["elf_raider", 104], ["drowned_dwarf", 84], ["demon_prince", 140]];
-    var dur = 34; list.forEach(function (e) { e[1] = Math.round(e[1] * 1.45); });
-    list.forEach(function (e, k) {
-      var w = document.createElement("i"); w.dataset.s = e[0]; w.dataset.a = "walk_sw";
-      w.style.setProperty("--h", e[1] + "px");
-      var wrap = document.createElement("div"); wrap.className = "w"; wrap.style.setProperty("--t", dur + "s"); wrap.style.setProperty("--dl", (-dur * k / list.length) + "s");
-      w.className = "spr"; wrap.appendChild(w); pr.appendChild(wrap); paint(w);
-    });
-  }
-
-  /* ---- temple ---- */
-  var shrine = document.getElementById("shrine"), ts = document.getElementById("tstate"), wake = document.getElementById("wake");
-  var burst = shrine.querySelector(".burst");
-  for (var b = 0; b < 18; b++) { var s = document.createElement("i"); s.style.setProperty("--r", (b * 20) + "deg"); s.style.animationDelay = (b % 3) * .05 + "s"; burst.appendChild(s); }
-  function tstate() {
-    var on = shrine.classList.contains("on");
-    ts.innerHTML = on
-      ? (tr() ? "Tapınak uyandı<small>Artık yeniden doğma noktan. Dokun: işçi ve asker sıraya koy.</small>" : "The temple is awake<small>It's your respawn point now. Tap it to queue workers and soldiers.</small>")
-      : (tr() ? "Tapınak uyuyor<small>Çevresinde 3 koruyucu var; hepsi ölmeden uyanmaz.</small>" : "The temple sleeps<small>Three guardians stand around it; it won't wake until they all fall.</small>");
-    wake.innerHTML = on ? (tr() ? "↺ Baştan" : "↺ Reset") : (tr() ? "✨ Koruyucuları yen" : "✨ Defeat the guardians");
-  }
-  wake.addEventListener("click", function () {
-    if (!shrine.classList.contains("on")) { shrine.classList.remove("flash"); void shrine.offsetWidth; shrine.classList.add("on", "flash"); }
-    else shrine.classList.remove("on", "flash");
-    tstate();
-  });
-  tstate(); document.addEventListener("langchange", tstate);
-
-  /* ---- element duel ---- */
-  var SPELLS = [
-    { id: "fire_bolt", tr: "Ateş Oku", en: "Fire Bolt", el: "fire", dmg: 18, mana: 8 },
-    { id: "fireball", tr: "Ateş Topu", en: "Fireball", el: "fire", dmg: 30, mana: 22 },
-    { id: "ice_shard", tr: "Buz Kıymığı", en: "Ice Shard", el: "ice", dmg: 14, mana: 8 },
-    { id: "frost_ring", tr: "Ayaz Halkası", en: "Frost Ring", el: "ice", dmg: 20, mana: 25 }];
-  var FOES = [
-    { id: "fire_imp", tr: "Ateş İblisi", en: "Fire Imp", el: "fire", hp: 45, h: 135 },
-    { id: "hellhound", tr: "Cehennem Tazısı", en: "Hellhound", el: "fire", hp: 55, h: 120 },
-    { id: "frost_wolf", tr: "Ayaz Kurdu", en: "Frost Wolf", el: "ice", hp: 40, h: 110 },
-    { id: "ice_golem", tr: "Buz Golemi", en: "Ice Golem", el: "ice", hp: 160, h: 195 }];
-  var cur = { s: SPELLS[0], f: FOES[3] };
-  function duel() {
-    var sp = document.getElementById("spells"), fo = document.getElementById("foes");
-    SPELLS.forEach(function (s, k) {
-      var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<img src="img/art/tome_' + s.id + '.webp?v=2" alt="">' + '<span lang="tr">' + s.tr + '</span><span lang="en">' + s.en + "</span>";
-      b.onclick = function () { cur.s = s; sync(); }; b.dataset.k = k; sp.appendChild(b);
-    });
-    FOES.forEach(function (f, k) {
-      var b = document.createElement("button"); b.type = "button";
-      b.innerHTML = '<span class="dot" style="background:' + (f.el === "fire" ? "var(--ember)" : "var(--frost)") + '"></span><span lang="tr">' + f.tr + '</span><span lang="en">' + f.en + "</span>";
-      b.onclick = function () { cur.f = f; sync(); }; b.dataset.k = k; fo.appendChild(b);
-    });
-    document.getElementById("cast").onclick = cast;
-    sync();
-  }
-  function mult() { return cur.s.el === cur.f.el ? .75 : 1.5; }
-  function fmt(n) { var s = (Math.round(n * 100) / 100).toString(); return tr() ? s.replace(".", ",") : s; }
-  function sync() {
-    document.querySelectorAll("#spells button").forEach(function (b) { b.classList.toggle("sel", SPELLS[b.dataset.k] === cur.s); });
-    document.querySelectorAll("#foes button").forEach(function (b) { b.classList.toggle("sel", FOES[b.dataset.k] === cur.f); });
-    document.getElementById("spells").classList.toggle("ice", cur.s.el === "ice");
-    var foe = document.getElementById("foe"); foe.style.setProperty("--h", cur.f.h + "px"); setSprite(foe, cur.f.id, "idle_sw");
-    var m = mult(), d = cur.s.dmg * m;
-    document.getElementById("calc").innerHTML = '<span style="color:' + (m > 1 ? "var(--gold)" : "var(--muted)") + '">' + fmt(d) + "</span>" +
-      "<small>" + (tr() ? "taban hasar " : "base damage ") + cur.s.dmg + " × " + fmt(m) + " · " + cur.s.mana + " mana · " +
-      (tr() ? (m > 1 ? "karşıt element, güçlü" : "aynı element, zayıf") : (m > 1 ? "opposite element, strong" : "same element, weak")) + "</small>";
-    document.getElementById("cast").innerHTML = (cur.s.el === "fire" ? "🔥 " : "❄️ ") + (tr() ? "Büyü at" : "Cast");
-  }
-  document.addEventListener("langchange", function () { if (SP) sync(); });
-  function cast() {
-    var caster = document.getElementById("caster"), bolt = document.getElementById("bolt"), foe = document.getElementById("foe"), pop = document.getElementById("pop"), ring = document.getElementById("fring");
-    var arena = document.getElementById("arena"), W = arena.clientWidth;
-    play(caster, "cast_se");
-    var land = function () {
-      foe.classList.remove("hit"); void foe.offsetWidth; foe.classList.add("hit");
-      pop.textContent = "-" + fmt(cur.s.dmg * mult()); pop.style.color = mult() > 1 ? "var(--gold)" : "var(--ink-2)";
-      pop.animate([{ opacity: 0, transform: "translateY(10px) scale(.6)" }, { opacity: 1, transform: "translateY(-10px) scale(1.15)", offset: .3 }, { opacity: 0, transform: "translateY(-50px) scale(1)" }], { duration: 1100, easing: "ease-out" });
-    };
-    if (cur.s.id === "frost_ring") {
-      ring.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(" + (W / 40 * 1.6) + ",6)" }], { duration: 700, easing: "ease-out", delay: 250 });
-      setTimeout(land, 650); return;
-    }
-    bolt.className = "bolt " + cur.s.el;
-    var big = cur.s.id === "fireball" ? 1.8 : 1;
-    bolt.animate([{ opacity: 0, transform: "translate(0,0) scale(" + big * .4 + ")" }, { opacity: 1, offset: .15 }, { opacity: 1, transform: "translate(" + (W * .52) + "px, 30px) scale(" + big + ")" }],
-      { duration: 520, delay: 260, easing: "cubic-bezier(.4,0,.8,.6)" }).onfinish = function () {
-        bolt.animate([{ opacity: 1, transform: "translate(" + (W * .52) + "px, 30px) scale(" + big + ")" }, { opacity: 0, transform: "translate(" + (W * .52) + "px, 30px) scale(" + big * 3 + ")" }], { duration: 300 });
-        land();
-      };
-  }
-
-  /* ---- hero builder ---- */
-  var ATTR = [
-    ["str", "Güç", "Strength", "Puan başına +2 yakın dövüş hasarı", "+2 melee damage per point"],
-    ["agi", "Çeviklik", "Agility", "+%5 saldırı hızı, daha hızlı yürüyüş", "+5% attack speed, faster walking"],
-    ["int", "Zekâ", "Intelligence", "+12 mana, +%6 büyü gücü", "+12 mana, +6% spell power"],
-    ["con", "Dayanıklılık", "Constitution", "+15 can, daha hızlı iyileşme", "+15 health, faster regeneration"],
-    ["lea", "Liderlik", "Leadership", "Askerlere +%5 can ve hasar", "+5% soldier health and damage"]];
-  var pts = { str: 0, agi: 0, int: 0, con: 0, lea: 0 }, LEFT = 5, MAX = 5;
-  var at = document.getElementById("attrs");
-  ATTR.forEach(function (a) {
-    var row = document.createElement("div"); row.className = "attr";
-    row.innerHTML = '<b><span lang="tr">' + a[1] + '</span><span lang="en">' + a[2] + '</span><small><span lang="tr">' + a[3] + '</span><span lang="en">' + a[4] + '</span></small></b><div class="pips">' + "<i></i>".repeat(MAX) +
-      '</div><div class="pm"><button type="button" data-d="-1" aria-label="-">−</button><button type="button" data-d="1" aria-label="+">+</button></div>';
-    row.querySelectorAll("button").forEach(function (bt) {
-      bt.onclick = function () { var d = +bt.dataset.d; if (d > 0 && (LEFT === 0 || pts[a[0]] >= MAX)) return; if (d < 0 && pts[a[0]] === 0) return; pts[a[0]] += d; LEFT -= d; draw(); };
-    });
-    row.dataset.k = a[0]; at.appendChild(row);
-  });
-  function draw() {
-    at.querySelectorAll(".attr").forEach(function (r) {
-      var v = pts[r.dataset.k]; r.querySelectorAll(".pips i").forEach(function (p, i) { p.classList.toggle("on", i < v); });
-      r.querySelector('[data-d="1"]').disabled = LEFT === 0 || v >= MAX; r.querySelector('[data-d="-1"]').disabled = v === 0;
-    });
-    document.getElementById("left").textContent = LEFT;
-  }
-  draw();
-  document.querySelectorAll(".portrait .seg button").forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll(".portrait .seg button").forEach(function (x) { x.classList.toggle("sel", x === b); });
-      document.getElementById("pm").classList.toggle("off", b.dataset.g !== "m"); document.getElementById("pf").classList.toggle("off", b.dataset.g !== "f");
-    };
-  });
-  // skill-rank diamonds: max rank 5, spell rows show the rank that unlocks them
-  document.querySelectorAll(".tree .r").forEach(function (r) {
-    var need = +(r.dataset.need || 0); r.innerHTML = [1, 2, 3, 4, 5].map(function (n) { return "<i" + (need && n <= need ? ' class="f"' : "") + "></i>"; }).join("");
-    if (need) r.title = "Sv " + need;
-  });
-
-  /* ---- races ---- */
-  var RACES = {
-    human: { c: "#f2c35b", tr: "İnsan", en: "Human", d: ["Taş ve ahşap yapılar. Dengeli piyade ve okçu; ateşe dayanıklı.", "Stone and timber buildings. Balanced infantry and archers; resistant to fire."], ch: ["Bölüm I ve VI. İlk rün taşın envanterde gelir.", "Chapters I and VI. Your first rune stone is already in your bag."],
-      u: [["swordsman", "Kılıççı", "Swordsman", 80, 9, 1], ["archer", "Okçu", "Archer", 50, 7, 2], ["healer", "Merhamet Rahibesi", "Sister of Mercy", 55, 0, 2, 16, 178], ["knight", "Şövalye", "Knight", 170, 14, 3, 0, 174], ["cleric", "Savaş Rahibi", "Battle Cleric", 60, 5, 4, 14, 159]] },
-    orc: { c: "#9be15d", tr: "Ork", en: "Orc", d: ["Deri, kemik ve kaba ahşaptan yapılar. Ucuz, hızlı birlikler; buza dayanıklı.", "Buildings of hide, bone and rough timber. Cheap, fast troops; resistant to ice."], ch: ["Bölüm II ve VII.", "Chapters II and VII."],
-      u: [["orc_spearman", "Ork Mızrakçı", "Orc Spearman", 65, 9, 1], ["orc_fire_mage", "Ork Ateş Büyücüsü", "Orc Fire Mage", 40, 9, 2], ["orc_brute", "Dev Vurucu", "Brute", 200, 20, 3, 0, 180], ["orc_shaman", "Şaman", "Shaman", 65, 6, 4, 12, 167]] },
-    elf: { c: "#7fe0c8", tr: "Elf", en: "Elf", d: ["Ağaçlarla bütünleşik, zarif yapılar. Uzun menzilli okçular ve buz büyücüleri; ateşe dayanıklı.", "Graceful buildings woven into the trees. Long-range archers and ice mages; resistant to fire."], ch: ["Bölüm IV.", "Chapter IV."],
-      u: [["elf_archer", "Elf Okçu", "Elf Archer", 45, 8, 1], ["elf_ice_mage", "Buz Büyücüsü", "Ice Mage", 40, 10, 2], ["elf_blade_dancer", "Kılıç Dansçısı", "Blade Dancer", 95, 8, 3, 0, 168], ["elf_mender", "Koru Şifacısı", "Grove Mender", 45, 0, 3, 15, 175], ["elf_druid", "Druid", "Druid", 110, 13, 4, 9, 145]] },
-    dwarf: { c: "#ffb36b", tr: "Cüce", en: "Dwarf", d: ["Kayaya ve dağa oyulmuş sağlam yapılar. Ağır zırhlı muhafızlar ve baltacılar; buza dayanıklı.", "Sturdy buildings carved into rock and mountain. Heavily armoured guards and axemen; resistant to ice."], ch: ["Bölüm V ve VIII.", "Chapters V and VIII."],
-      u: [["dwarf_guard", "Cüce Muhafız", "Dwarf Guard", 150, 8, 1], ["dwarf_axeman", "Cüce Baltacı", "Dwarf Axeman", 100, 16, 2], ["dwarf_crossbowman", "Arbaletçi", "Crossbowman", 85, 13, 3, 0, 110], ["dwarf_rune_priest", "Rün Rahibi", "Rune Priest", 70, 11, 4, 0, 125]] } };
-  function buildRaces() {
-    var host = document.getElementById("raceViews");
-    Object.keys(RACES).forEach(function (k, idx) {
-      var r = RACES[k], v = document.createElement("div"); v.className = "race" + (idx ? "" : " on"); v.dataset.r = k; v.style.setProperty("--rc", r.c);
-      var h = '<div class="rinfo"><img src="img/art/rune_' + k + '.webp?v=2" alt="" style="width:64px;height:64px;object-fit:contain;margin-bottom:10px"><h3><span lang="tr">' + r.tr + '</span><span lang="en">' + r.en + '</span></h3><p><span lang="tr">' + r.d[0] + '</span><span lang="en">' + r.d[1] + '</span></p><span class="tag"><span lang="tr">' + r.ch[0] + '</span><span lang="en">' + r.ch[1] + "</span></span></div>";
-      r.u.forEach(function (u) {
-        h += '<div class="unit"><span class="rlv">' + (tr() ? "Rün Sv" : "Rune Lv") + " " + u[5] + '</span><div class="pad"><i class="spr" data-s="' + u[0] + '" data-a="attack_se" style="--h:' + (u[7] || (u[0].indexOf("dwarf") === 0 ? 150 : 175)) + 'px"></i></div><h4><span lang="tr">' + u[1] + '</span><span lang="en">' + u[2] + "</span></h4>" +
-          '<div class="bar"><span lang="tr">Can</span><span lang="en">Health</span><i style="--v:' + Math.min(100, u[3] / 2) + '"></i><b>' + u[3] + '</b></div>' +
-          (u[4] ? '<div class="bar"><span lang="tr">Hasar</span><span lang="en">Damage</span><i style="--v:' + Math.min(100, u[4] * 5) + '"></i><b>' + u[4] + "</b></div>" : "") +
-          (u[6] ? '<div class="bar"><span lang="tr">Şifa</span><span lang="en">Heal</span><i style="--v:' + (u[6] * 5) + '"></i><b>' + u[6] + "</b></div>" : "") + "</div>";
-      });
-      v.innerHTML = h; host.appendChild(v); v.querySelectorAll(".spr").forEach(paint);
-    });
-    document.querySelectorAll("#races button").forEach(function (b) {
-      b.onclick = function () {
-        document.querySelectorAll("#races button").forEach(function (x) { x.classList.toggle("sel", x === b); });
-        document.querySelectorAll(".race").forEach(function (x) { x.classList.toggle("on", x.dataset.r === b.dataset.r); });
-        document.querySelectorAll(".race.on .spr").forEach(paint);
-      };
-    });
-    document.addEventListener("langchange", function () { document.querySelectorAll(".rlv").forEach(function (e) { e.textContent = e.textContent.replace(/^(Rün Sv|Rune Lv)/, tr() ? "Rün Sv" : "Rune Lv"); }); });
-  }
-})();
-</script>
+</main>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/iso.js?v=8"></script>
+<script src="page.js?v=8"></script>
 </body>
 </html>

@@ -1,56 +1,20 @@
 <!doctype html>
-<html lang="tr" data-lang="tr" data-root="../../" data-page="zeta">
+<html lang="tr" class="k-zeta" data-lang="tr" data-root="../../" data-page="zeta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeta · Kapalı beta — Serkan Tiken</title>
 <meta name="description" content="Zeta'nın Google Play kapalı betasına katıl: telefon ve tablet için canlı karolu arayüz paketi. Play'den kur, güncellemeler kendiliğinden gelsin.">
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#004FEC">
 <meta property="og:title" content="Zeta — Google Play kapalı betası">
 <meta property="og:image" content="https://serkantkn.github.io/projeler/zeta/img/tablet-baslangic.jpg">
 <link rel="icon" href="../../assets/icons/zeta.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
-<style>
-  .steps { list-style: none; counter-reset: step; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
-  .steps li { counter-increment: step; position: relative; padding: 20px 20px 20px 72px; border-radius: 18px;
-    background: rgba(255,255,255,.03); border: 1px solid var(--line); }
-  .steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center; font: 700 16px/1 var(--sans); color: #0b0c12; background: var(--c); }
-  .steps h3 { margin: 4px 0 6px; font-size: 19px; }
-  .steps p { margin: 0 0 12px; }
-  .steps p:last-child { margin-bottom: 0; }
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; }
-  .facts div { padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-  .facts b { display: block; font-size: 22px; color: var(--ink); letter-spacing: -.02em; }
-  .facts span { color: var(--muted); font-size: 14px; }
-  .form { display: grid; gap: 16px; margin-top: 20px; }
-  .form label { display: grid; gap: 6px; font-weight: 600; color: var(--ink); font-size: 15px; }
-  .form label small { font-weight: 400; color: var(--muted); }
-  .form input[type=text], .form input[type=email] { font: inherit; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid var(--line-2);
-    border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
-  .form input:focus { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
-  .form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .form legend { font-weight: 600; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
-  .form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink-2); }
-  .form .check input { margin-top: 4px; accent-color: var(--c); width: 18px; height: 18px; flex: none; }
-  .doc-body a.btn { color: #0b0c12; text-decoration: none; }
-  .doc-body a.btn.ghost { color: var(--ink); }
-  .doc-body a.btn.off { color: var(--muted); }
-  .form button.btn { justify-self: start; font: inherit; cursor: pointer; }
-  .form button.btn[disabled] { opacity: .6; cursor: progress; }
-  .form-msg { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); }
-  .form-msg.ok { border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--ink); }
-  .form-msg.err { border-color: #e5484d; color: var(--ink); }
-  .pending { color: var(--muted); font-style: italic; }
-  .soon { margin: 28px 0 0; padding: 18px 20px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--ink); }
-  .soon[hidden] { display: none; }
-  .soon a { color: var(--c); }
-  .doc-body [hidden] { display: none !important; }
-  @media (max-width: 720px) { .facts { grid-template-columns: 1fr; } .steps li { padding: 68px 18px 18px; } .steps li::before { left: 18px; top: 18px; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="../../assets/doc.css?v=8">
+<link rel="preload" href="../../assets/doc.js?v=8" as="script">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/zeta/beta.html">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/zeta/beta.html">
@@ -63,54 +27,64 @@
 <meta name="author" content="Serkan Tiken">
 <!-- /seo -->
 </head>
-<body style="--c: var(--zeta)">
-<main class="doc">
-  <div class="aurora" aria-hidden="true" style="--a1:var(--zeta);--a2:var(--zeta);--a3:#1a1d29;--a4:var(--zeta)"><b></b><b></b><b></b></div>
-  <div class="wrap">
-    <a class="back reveal" href="index.html">← Zeta</a>
-    <div class="app-id reveal"><img src="../../assets/icons/zeta.png" alt=""><span class="chip hot pulse"><span lang="tr">Kapalı beta</span><span lang="en">Closed beta</span> · Google Play</span></div>
-    <h1 class="h-l split"><span lang="tr">Zeta'yı Google Play'den dene</span><span lang="en">Try Zeta from Google Play</span></h1>
+<body>
+<main class="doc beta">
+<div class="wrap">
+  <a class="back" href="index.html"><img src="../../assets/icons/zeta.png" alt="" width="44" height="44"><span>Zeta</span></a>
+  <h1 class="doc-t"><span lang="tr">Zeta'yı <br>Google Play'den dene</span><span lang="en">Try Zeta from <br>Google Play</span></h1>
+  <p class="acts"><a class="btn" lang="tr" data-link="group" href="https://groups.google.com/g/zeta-ui-beta"><span>Beta grubuna katıl</span></a><a class="btn" lang="en" data-link="group" href="https://groups.google.com/g/zeta-ui-beta"><span>Join the beta group</span></a>
+  <a class="go" lang="tr" href="#tr-1">Üç adımı gör</a><a class="go" lang="en" href="#en-1">See the three steps</a></p>
+<div class="sheet">
+<p class="soon" data-soon hidden><span lang="tr"><strong>Kayıtlar çok yakında başlıyor.</strong> Google Play'deki kapalı test hazırlanıyor; grup ve başvuru formu açılınca bu sayfadan katılabileceksin. Haberdar olmak için sayfayı yer imlerine ekle ya da <a href="https://github.com/serkantkn/Zeta">GitHub'da Zeta'yı izle</a>.</span><span lang="en"><strong>Sign-ups open very soon.</strong> The closed test on Google Play is being set up; once the group and the sign-up form open, you can join from this page. Bookmark it, or <a href="https://github.com/serkantkn/Zeta">watch Zeta on GitHub</a> to hear first.</span></p>
+<p class="soon" data-review hidden><span lang="tr"><strong>Beta başladı, Google'ın ilk incelemesi sürüyor.</strong> Gruba şimdi katılabilirsin; 2. adımdaki "Test eden ol" bağlantısı Google incelemeyi bitirince (genelde birkaç gün) açılır. O zamana kadar "uygulama bulunamadı" demesi normal; grupta kalman yeter.</span><span lang="en"><strong>The beta has started, and Google's first review is under way.</strong> You can join the group now; the "Become a tester" link in step 2 opens once Google finishes the review (usually a few days). Until then it saying "app not found" is expected; just stay in the group.</span></p>
 
-    <p class="soon reveal" data-soon hidden><span lang="tr"><strong>Kayıtlar çok yakında başlıyor.</strong> Google Play'deki kapalı test hazırlanıyor; grup ve başvuru formu açılınca bu sayfadan katılabileceksin. Haberdar olmak için sayfayı yer imlerine ekle ya da <a href="https://github.com/serkantkn/Zeta">GitHub'da Zeta'yı izle</a>.</span><span lang="en"><strong>Sign-ups open very soon.</strong> The closed test on Google Play is being set up; once the group and the sign-up form open, you can join from this page. Bookmark it, or <a href="https://github.com/serkantkn/Zeta">watch Zeta on GitHub</a> to hear first.</span></p>
-
-    <p class="soon reveal" data-review hidden><span lang="tr"><strong>Beta başladı, Google'ın ilk incelemesi sürüyor.</strong> Gruba şimdi katılabilirsin; 2. adımdaki "Test eden ol" bağlantısı Google incelemeyi bitirince (genelde birkaç gün) açılır. O zamana kadar "uygulama bulunamadı" demesi normal; grupta kalman yeter.</span><span lang="en"><strong>The beta has started, and Google's first review is under way.</strong> You can join the group now; the "Become a tester" link in step 2 opens once Google finishes the review (usually a few days). Until then it saying "app not found" is expected; just stay in the group.</span></p>
-
-    <!-- ── Türkçe ───────────────────────────────────────────────────────── -->
-    <article class="doc-body" lang="tr">
+<article class="doc-body" lang="tr">
 <h1>Zeta kapalı beta</h1>
+
+<div class="intro">
 <p class="lead">Zeta, Google Play'e çıkmadan önce kapalı bir testten geçiyor. Katılırsan Zeta'yı Play'den
 kurarsın, yeni sürümler kendiliğinden gelir ve Play'deki ilk sürümü birlikte biçimlendiririz.</p>
 
-<div class="facts">
-  <div><b>Android 9+</b><span>telefon ve tablet; televizyonda Play betası henüz açık değil</span></div>
-  <div><b>Pro açık</b><span>beta boyunca bütün Pro özellikleri ücretsiz</span></div>
-  <div><b>14 gün</b><span>Google'ın kuralı: en az 12 kişi, 14 gün boyunca kurulu tutmalı</span></div>
+<dl class="facts">
+  <div><dt>Android 9+</dt><dd>telefon ve tablet; televizyon bir sonraki betayla geliyor</dd></div>
+  <div><dt>Pro açık</dt><dd>beta boyunca bütün Pro özellikleri ücretsiz</dd></div>
+  <div><dt>14 gün</dt><dd>Google'ın kuralı: en az 12 kişi, 14 gün boyunca kurulu tutmalı</dd></div>
+</dl>
 </div>
 
-<h2>Nasıl katılırım</h2>
+<section id="tr-1" class="join">
+<div class="hd"><h2>Nasıl katılırım</h2></div>
+<div class="c">
 <p>Bir Google hesabın olması yeter: Play Store'da kullandığın hesap. Üç adım, birkaç dakika.</p>
-<ol class="steps">
+<ol class="steps" role="list" data-pause>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>1</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm9 0c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM4.25 14C3.007 14 2 15.007 2 16.25v0.25S2 21 8 21s6-4.5 6-4.5v-0.25c0-1.243-1.007-2.25-2.25-2.25h-7.5zM17 19.5c-1.171 0-2.068-0.181-2.755-0.458 0.342-0.575 0.527-1.128 0.627-1.558 0.06-0.26 0.092-0.481 0.11-0.649 0.008-0.084 0.012-0.155 0.015-0.211L15 16.55v-0.3c0-0.872-0.343-1.664-0.902-2.248L14.2 14h5.6c1.215 0 2.2 0.985 2.2 2.2 0 0 0 3.3-5 3.3z"/></svg></span></span></span>
     <h3>Zeta beta grubuna katıl</h3>
     <p>Google Gruplar'da "Gruba katıl"a bas. Gruba katılan hesap test eden listesine kendiliğinden girer.
     Grup bir posta listesi değil; sana e-posta gelmez, üyeleri yalnızca ben görürüm.</p>
-    <p><a class="btn" data-link="group" href="#"><span>Gruba katıl</span> <span class="arr">→</span></a></p>
+    <p><a class="btn" data-link="group" href="https://groups.google.com/g/zeta-ui-beta"><span>Gruba katıl</span></a></p>
   </li>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>2</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 19.4L2.8 13l1.9-1.9 4.5 4.5L19.3 5.5l1.9 1.9z"/></svg></span></span></span>
     <h3>Test eden ol</h3>
     <p>Play'in katılım sayfasında, <strong>gruba katıldığın hesapla</strong> "Test eden ol"a bas.
     Gruba yeni katıldıysan sayfa birkaç dakika "uygulama bulunamadı" diyebilir; biraz sonra yeniden dene.</p>
-    <p><a class="btn" data-link="optin" href="https://play.google.com/apps/testing/com.serkantkn.zeta"><span>Test eden ol</span> <span class="arr">→</span></a></p>
+    <p><a class="btn" data-link="optin" href="https://play.google.com/apps/testing/com.serkantkn.zeta"><span>Test eden ol</span></a></p>
   </li>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>3</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.75 2C16.993 2 18 3.007 18 4.25v15.5c0 1.243-1.007 2.25-2.25 2.25h-7.5C7.007 22 6 20.993 6 19.75V4.25C6 3.007 7.007 2 8.25 2h7.5zm-2.5 16h-2.5C10.336 18 10 18.336 10 18.75s0.336 0.75 0.75 0.75h2.5c0.414 0 0.75-0.336 0.75-0.75S13.664 18 13.25 18z"/></svg></span></span></span>
     <h3>Play Store'dan kur</h3>
     <p>Zeta Play Store'da "erken erişim" olarak görünür. Kur, kaldırma: test edenlerin 14 gün boyunca kurulu
     tutması gerekiyor. Ana ekran yapmak istersen telefonun ayarlarında varsayılan ana ekran uygulaması olarak Zeta'yı seç; istemezsen sıradan bir uygulama gibi de açılır.</p>
-    <p><a class="btn ghost" data-link="store" href="https://play.google.com/store/apps/details?id=com.serkantkn.zeta"><span>Play Store'da aç</span> <span class="arr">→</span></a></p>
+    <p><a class="btn line" data-link="store" href="https://play.google.com/store/apps/details?id=com.serkantkn.zeta"><span>Play Store'da aç</span></a></p>
   </li>
 </ol>
+</div>
+</section>
 
-<h2>Gruba katılamıyorsan</h2>
+<section id="tr-2" class="ask">
+<div class="hd"><h2>Gruba katılamıyorsan</h2></div>
+<div class="c">
 <p>İş ya da okul hesapları bazen Google Gruplar'a katılamaz. O zaman aşağıdaki formu doldur; adresini test
 edenler listesine elle eklerim ve sana katılım bağlantısını gönderirim (genelde bir iki gün içinde).
 Sonra yukarıdaki 2. ve 3. adımlar.</p>
@@ -121,69 +95,92 @@ Sonra yukarıdaki 2. ve 3. adımlar.</p>
     <legend>Hangi cihazlarda deneyeceksin?</legend>
     <label class="check"><input type="checkbox" name="devices" value="Telefon"> Telefon</label>
     <label class="check"><input type="checkbox" name="devices" value="Tablet"> Tablet</label>
-    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> Android TV / Google TV</label>
+    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small>bir sonraki betayla</small></span></label>
   </fieldset>
   <label class="check"><input type="checkbox" name="consent" required> Adresimin yalnızca beta için kullanılmasını ve beta bitince silinmesini kabul ediyorum (aşağıya bak).</label>
   <button class="btn" type="submit">Başvur</button>
   <p class="form-msg" role="status" hidden></p>
 </form>
 <p class="pending" data-pending="form" hidden>Form da çok yakında açılıyor.</p>
+</div>
+</section>
 
-<h2>Bilmen gerekenler</h2>
+<section id="tr-3" class="know">
+<div class="hd"><h2>Bilmen gerekenler</h2></div>
+<div class="c">
 <ul>
   <li><strong>GitHub'dan kurduysan:</strong> Play sürümü aynı imzayı taşır; Zeta'yı kaldırmadan Play'den kurabilirsin,
   ayarların ve düzenin kalır. Bundan sonra güncellemeler Play'den gelir.</li>
+  <li><strong>Televizyon:</strong> Zeta'nın televizyon sürümü Google Play'e bir sonraki betayla geliyor. O zamana kadar
+  Android TV ve Google TV için son sürüm <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">GitHub'daki beta 9.1</a>.</li>
   <li><strong>Geri bildirim:</strong> Hata ve öneriler için <a href="https://github.com/serkantkn/Zeta/issues">GitHub'da bir issue aç</a>
   ya da Play Store'daki uygulama sayfasından özel geri bildirim gönder.</li>
   <li><strong>Betadan çıkmak:</strong> Katılım sayfasındaki "Programdan ayrıl"a bas; gruptan da ayrılabilirsin. Kurulu Zeta çalışmaya devam eder.</li>
   <li><strong>Pro:</strong> Beta boyunca herkese açık. Play'de satışa çıkınca Pro tek seferlik bir satın alma olur;
   ücretsiz sürüm verilerinden hiçbirini kilitlemez.</li>
 </ul>
+</div>
+</section>
 
-<h2>Başvuru bilgilerin</h2>
+<section id="tr-4" class="data">
+<div class="hd"><h2>Başvuru bilgilerin</h2></div>
+<div class="c">
 <p>Gruba katılırsan üyeliğini Google tutar; gruptan istediğin zaman ayrılabilirsin. Formu doldurursan adın, adresin ve
 seçtiğin cihazlar bir Google Formu'nda (Google'ın sunucularında) saklanır. Yalnızca seni Google Play'de test edenler
 listesine eklemek ve beta hakkında yazmak için kullanılır; kimseyle paylaşılmaz, beta bitince silinir. Silinmesini
-istersen <a href="mailto:serkantkn5@gmail.com">serkantkn5@gmail.com</a>'a yaz. Uygulamanın kendisi için
+istersen <a href="mailto:serkantkn5@gmail.com">serkantkn5<wbr>@gmail.com</a>'a yaz. Uygulamanın kendisi için
 <a href="privacy.html">gizlilik politikası</a>.</p>
-    </article>
+</div>
+</section>
+</article>
 
-    <!-- ── English ──────────────────────────────────────────────────────── -->
-    <article class="doc-body" lang="en">
+<article class="doc-body" lang="en">
 <h1>Zeta closed beta</h1>
+
+<div class="intro">
 <p class="lead">Before Zeta goes out on Google Play it goes through a closed test. Join it and you install Zeta from
 Play, new versions arrive by themselves, and we shape Play's first release together.</p>
 
-<div class="facts">
-  <div><b>Android 9+</b><span>phone and tablet; the Play beta is not open on TVs yet</span></div>
-  <div><b>Pro unlocked</b><span>every Pro feature is free during the beta</span></div>
-  <div><b>14 days</b><span>Google's rule: at least 12 people keep it installed for 14 days</span></div>
+<dl class="facts">
+  <div><dt>Android 9+</dt><dd>phone and tablet; TV comes with the next beta</dd></div>
+  <div><dt>Pro unlocked</dt><dd>every Pro feature is free during the beta</dd></div>
+  <div><dt>14 days</dt><dd>Google's rule: at least 12 people keep it installed for 14 days</dd></div>
+</dl>
 </div>
 
-<h2>How to join</h2>
+<section id="en-1" class="join">
+<div class="hd"><h2>How to join</h2></div>
+<div class="c">
 <p>All you need is a Google account: the one you use on the Play Store. Three steps, a few minutes.</p>
-<ol class="steps">
+<ol class="steps" role="list" data-pause>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>1</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm9 0c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM4.25 14C3.007 14 2 15.007 2 16.25v0.25S2 21 8 21s6-4.5 6-4.5v-0.25c0-1.243-1.007-2.25-2.25-2.25h-7.5zM17 19.5c-1.171 0-2.068-0.181-2.755-0.458 0.342-0.575 0.527-1.128 0.627-1.558 0.06-0.26 0.092-0.481 0.11-0.649 0.008-0.084 0.012-0.155 0.015-0.211L15 16.55v-0.3c0-0.872-0.343-1.664-0.902-2.248L14.2 14h5.6c1.215 0 2.2 0.985 2.2 2.2 0 0 0 3.3-5 3.3z"/></svg></span></span></span>
     <h3>Join the Zeta beta group</h3>
     <p>Press "Join group" on Google Groups. The account that joins goes on the testers' list by itself.
     The group is not a mailing list; you get no email, and only I see who is in it.</p>
-    <p><a class="btn" data-link="group" href="#"><span>Join the group</span> <span class="arr">→</span></a></p>
+    <p><a class="btn" data-link="group" href="https://groups.google.com/g/zeta-ui-beta"><span>Join the group</span></a></p>
   </li>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>2</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 19.4L2.8 13l1.9-1.9 4.5 4.5L19.3 5.5l1.9 1.9z"/></svg></span></span></span>
     <h3>Become a tester</h3>
     <p>On Play's opt-in page, <strong>with the account you joined the group with</strong>, press "Become a tester".
     If you have only just joined, the page may say "app not found" for a few minutes; try again a little later.</p>
-    <p><a class="btn" data-link="optin" href="https://play.google.com/apps/testing/com.serkantkn.zeta"><span>Become a tester</span> <span class="arr">→</span></a></p>
+    <p><a class="btn" data-link="optin" href="https://play.google.com/apps/testing/com.serkantkn.zeta"><span>Become a tester</span></a></p>
   </li>
   <li>
+    <span class="num" aria-hidden="true"><span class="f"><span>3</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.75 2C16.993 2 18 3.007 18 4.25v15.5c0 1.243-1.007 2.25-2.25 2.25h-7.5C7.007 22 6 20.993 6 19.75V4.25C6 3.007 7.007 2 8.25 2h7.5zm-2.5 16h-2.5C10.336 18 10 18.336 10 18.75s0.336 0.75 0.75 0.75h2.5c0.414 0 0.75-0.336 0.75-0.75S13.664 18 13.25 18z"/></svg></span></span></span>
     <h3>Install from the Play Store</h3>
     <p>Zeta shows on the Play Store as "early access". Install it and keep it: testers need to keep it installed for
     14 days. To make it your home screen, choose Zeta as the default home app in your phone's settings; if you would rather not, it opens like any other app.</p>
-    <p><a class="btn ghost" data-link="store" href="https://play.google.com/store/apps/details?id=com.serkantkn.zeta"><span>Open on the Play Store</span> <span class="arr">→</span></a></p>
+    <p><a class="btn line" data-link="store" href="https://play.google.com/store/apps/details?id=com.serkantkn.zeta"><span>Open on the Play Store</span></a></p>
   </li>
 </ol>
+</div>
+</section>
 
-<h2>If you cannot join the group</h2>
+<section id="en-2" class="ask">
+<div class="hd"><h2>If you cannot join the group</h2></div>
+<div class="c">
 <p>Work and school accounts sometimes cannot join Google Groups. Then fill in the form below; I add your address to
 the testers' list by hand and send you the opt-in link (usually within a day or two). Then steps 2 and 3 above.</p>
 <form class="form" data-beta-form novalidate>
@@ -193,33 +190,48 @@ the testers' list by hand and send you the opt-in link (usually within a day or 
     <legend>Which devices will you try it on?</legend>
     <label class="check"><input type="checkbox" name="devices" value="Telefon"> Phone</label>
     <label class="check"><input type="checkbox" name="devices" value="Tablet"> Tablet</label>
-    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> Android TV / Google TV</label>
+    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small>with the next beta</small></span></label>
   </fieldset>
   <label class="check"><input type="checkbox" name="consent" required> I agree that my address is used only for the beta and deleted when it ends (see below).</label>
   <button class="btn" type="submit">Apply</button>
   <p class="form-msg" role="status" hidden></p>
 </form>
 <p class="pending" data-pending="form" hidden>The form opens very soon too.</p>
+</div>
+</section>
 
-<h2>Good to know</h2>
+<section id="en-3" class="know">
+<div class="hd"><h2>Good to know</h2></div>
+<div class="c">
 <ul>
   <li><strong>If you installed it from GitHub:</strong> the Play version carries the same signature; install it from Play
   without uninstalling Zeta, and your settings and layout stay. From then on updates come from Play.</li>
+  <li><strong>TV:</strong> Zeta for television comes to Google Play with the next beta. Until then the latest version for
+  Android TV and Google TV is <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">beta 9.1 on GitHub</a>.</li>
   <li><strong>Feedback:</strong> for bugs and ideas, <a href="https://github.com/serkantkn/Zeta/issues">open an issue on GitHub</a>
   or send private feedback from the app's page on the Play Store.</li>
   <li><strong>Leaving the beta:</strong> press "Leave the program" on the opt-in page; you can leave the group too. The Zeta you have keeps working.</li>
   <li><strong>Pro:</strong> unlocked for everyone during the beta. Once it is on sale on Play, Pro is a one-time purchase;
   the free version never locks away any of your data.</li>
 </ul>
+</div>
+</section>
 
-<h2>Your sign-up details</h2>
+<section id="en-4" class="data">
+<div class="hd"><h2>Your <span class="nb">sign-up</span> details</h2></div>
+<div class="c">
 <p>If you join the group, Google keeps your membership; you can leave the group whenever you like. If you fill in the
 form, your name, address and the devices you chose are kept in a Google Form (on Google's servers). They are used only
 to add you to the testers' list on Google Play and to write to you about the beta; they are shared with nobody and
-deleted when the beta ends. To have them deleted sooner, write to <a href="mailto:serkantkn5@gmail.com">serkantkn5@gmail.com</a>.
+deleted when the beta ends. To have them deleted sooner, write to <a href="mailto:serkantkn5@gmail.com">serkantkn5<wbr>@gmail.com</a>.
 For the app itself, see the <a href="privacy.html">privacy policy</a>.</p>
-    </article>
-  </div>
+</div>
+</section>
+</article>
+
+</div>
+</div>
+<section class="plot end" aria-hidden="true"><i class="edge" data-seed="28"></i></section>
 </main>
 <script>
 /*
@@ -244,7 +256,7 @@ var BETA = {
   groupLinks.forEach(function (a) {
     if (BETA.group) { a.href = BETA.group; a.target = "_blank"; a.rel = "noopener"; }
     else { a.classList.add("off"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true");
-      var arr = a.querySelector(".arr"); if (arr) arr.remove(); a.firstElementChild.textContent = a.closest('[lang="en"]') ? "Opens soon" : "Yakında açılıyor"; }
+      a.firstElementChild.textContent = a.closest('[lang="en"]') ? "Opens soon" : "Yakında açılıyor"; }
   });
   document.querySelectorAll('[data-link="optin"], [data-link="store"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
 
@@ -255,15 +267,22 @@ var BETA = {
     if (!ready) { form.hidden = true; if (pending) pending.hidden = false; return; }
     var msg = form.querySelector(".form-msg");
     var button = form.querySelector("button");
-    function say(text, ok) { msg.textContent = text; msg.className = "form-msg " + (ok ? "ok" : "err"); msg.hidden = false; }
+    msg.id = en ? "msg-en" : "msg-tr";
+    // a complaint stands under the field it is about, anything else under the button
+    function say(text, ok, field) {
+      [form.email, form.consent].forEach(function (f) { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); });
+      msg.textContent = text; msg.className = "form-msg " + (ok ? "ok" : "err"); msg.hidden = false;
+      (field ? field.closest("label") : button).after(msg);
+      if (field) { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", msg.id); field.focus(); }
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        say(en ? "Please write a valid email address." : "Lütfen geçerli bir e-posta adresi yaz.", false); form.email.focus(); return;
+        say(en ? "Please write a valid email address." : "Lütfen geçerli bir e-posta adresi yaz.", false, form.email); return;
       }
       if (!form.consent.checked) {
-        say(en ? "Please tick the box about your address." : "Lütfen adresinle ilgili kutuyu işaretle.", false); return;
+        say(en ? "Please tick the box about your address." : "Lütfen adresinle ilgili kutuyu işaretle.", false, form.consent); return;
       }
       var data = new URLSearchParams();
       if (BETA.form.fields.name) data.append(BETA.form.fields.name, form.name.value.trim());
@@ -289,6 +308,7 @@ var BETA = {
   });
 })();
 </script>
-<script src="../../assets/site.js?v=7"></script>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/doc.js?v=8"></script>
 </body>
 </html>

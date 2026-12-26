@@ -5,98 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serkan Tiken — Oyunlar ve uygulamalar</title>
 <meta name="description" content="Serkan Tiken'in oyunları ve uygulamaları: PocketFarm, Synapse, Zeta ve Runehold. Reklamsız, el yapımı, her cihazda.">
-<meta name="author" content="Serkan Tiken">
-<meta name="theme-color" content="#0b0c12">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#A9C867">
 <meta property="og:title" content="Serkan Tiken — Oyunlar ve uygulamalar">
 <meta property="og:description" content="PocketFarm, Synapse, Zeta ve Runehold tek bir yerde.">
-<meta property="og:image" content="https://serkantkn.github.io/assets/img/pocketfarm.jpg">
+<meta property="og:image" content="https://serkantkn.github.io/assets/img/tarla.jpg">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7">
-<style>
-  /* ---------- hero ---------- */
-  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 90px; }
-  .hero .wrap { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
-  .hero h1 { margin-top: 6px; }
-  .hero h1 .last { display: block; }
-  .hero .lede b { color: var(--ink); font-weight: 600; }
-  .typed { color: var(--ink); font-weight: 600; border-right: 2px solid var(--c); padding-right: 3px; animation: caret 1s step-end infinite; }
-  @keyframes caret { 50% { border-color: transparent; } }
-
-  .orbit { position: relative; aspect-ratio: 1; width: min(100%, 460px); justify-self: center; }
-  .orbit .ring { position: absolute; inset: 0; border: 1px dashed var(--line-2); border-radius: 50%; animation: spin 60s linear infinite; }
-  .orbit .ring.r2 { inset: 18%; animation-duration: 40s; animation-direction: reverse; border-style: solid; border-color: var(--line); }
-  .orbit .core {
-    position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center; text-align: center;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.14), rgba(255,255,255,.02));
-    border: 1px solid var(--line-2); background-color: rgba(14,16,24,.55);
-    font: 800 clamp(28px, 4vw, 44px)/1 var(--display); letter-spacing: -.04em;
-    box-shadow: 0 0 80px -10px rgba(45,212,191,.35);
-  }
-  .orbit .core small { display: block; font: 500 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-  .orbit .spin { position: absolute; inset: 0; animation: spin 36s linear infinite; }
-  .orbit .sat { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateY(calc(min(230px, 25vw) * -1)); }
-  .orbit .sat a {
-    position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; border-radius: 22px; display: block;
-    animation: spin 36s linear infinite reverse; transition: scale .4s var(--spring);
-  }
-  .orbit .sat a > span { display: block; width: 100%; height: 100%; transform: rotate(calc(var(--a) * -1)); }
-  .orbit .sat img { width: 100%; height: 100%; border-radius: 22px; box-shadow: 0 14px 36px -10px var(--pc); transition: transform .4s var(--spring); }
-  .orbit .sat a:hover img { transform: scale(1.18); }
-  .orbit:hover .spin, .orbit:hover .sat a { animation-play-state: paused; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ---------- stacked project cards ---------- */
-  .stack { display: grid; gap: 28px; }
-  .scard {
-    --c: var(--pc); --c2: var(--pc2);
-    position: sticky; top: calc(88px + var(--n) * 14px);
-    display: grid; grid-template-columns: 1fr 1.1fr; gap: 0; min-height: 520px;
-    border-radius: 32px; overflow: hidden; border: 1px solid var(--line-2);
-    background:
-      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--pc) 26%, transparent), transparent 55%),
-      radial-gradient(100% 120% at 100% 100%, color-mix(in srgb, var(--pc2) 20%, transparent), transparent 60%),
-      #10121a;
-    box-shadow: 0 -20px 60px -30px rgba(0,0,0,.9);
-    transform-origin: 50% 0;
-  }
-  .scard .txt { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; }
-  .scard .num { font: 700 14px/1 var(--display); color: var(--pc); letter-spacing: .1em; margin-bottom: 26px; display: flex; align-items: center; gap: 12px; }
-  .scard .num::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--pc), transparent); }
-  .scard .who { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-  .scard .who img { width: 64px; height: 64px; border-radius: 18px; transition: transform .6s var(--spring); }
-  .scard:hover .who img { transform: rotate(-10deg) scale(1.08); }
-  .scard h3 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; line-height: 1; }
-  .scard .tag { color: var(--pc); font-weight: 600; margin: 6px 0 0; }
-  .scard p.desc { color: var(--ink-2); margin: 18px 0 22px; max-width: 46ch; }
-  .scard .btns { margin-top: auto; padding-top: 26px; }
-  .scard .pic { position: relative; overflow: hidden; }
-  .scard .pic img, .scard .pic svg { position: absolute; inset: -6% -6%; width: 112%; height: 112%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .scard:hover .pic img { transform: scale(1.05); }
-  .scard .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #10121a 0%, transparent 22%); pointer-events: none; }
-
-  /* principle cards */
-  .princ .feat .ico { font-size: 32px; }
-
-  /* cta */
-  .cta { position: relative; overflow: hidden; border-radius: 36px; padding: clamp(40px, 7vw, 90px); text-align: center; border: 1px solid var(--line-2); background: #10121a; }
-  .cta .aurora b { opacity: .35; }
-  .cta > *:not(.aurora) { position: relative; z-index: 2; }
-  .cta .btns { justify-content: center; }
-
-  @media (max-width: 1020px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .orbit { width: min(86vw, 380px); margin-top: 20px; }
-    .orbit .sat { transform: rotate(var(--a)) translateY(calc(min(190px, 41vw) * -1)); }
-    .orbit .sat a { left: -30px; top: -30px; width: 60px; height: 60px; }
-    .scard { grid-template-columns: 1fr; position: relative; top: auto; min-height: 0; }
-    .scard .pic { aspect-ratio: 16/9; order: -1; }
-    .scard .pic::after { background: linear-gradient(0deg, #10121a 0%, transparent 30%); }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/home.css?v=8">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/">
 <meta property="og:url" content="https://serkantkn.github.io/">
@@ -108,170 +26,117 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "inLanguage": ["tr", "en"], "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}}, {"@context": "https://schema.org", "@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"], "jobTitle": "Bağımsız geliştirici", "knowsAbout": ["Android", "iOS", "macOS", "Windows", "Kotlin Multiplatform", "SwiftUI", "Godot", "Blender"]}]</script>
 <!-- /seo -->
 </head>
-<body style="--c: var(--syn); --c2: var(--zeta)">
+<body>
+<main id="icerik">
 
-<section class="hero" id="top">
-  <div class="aurora" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
-  <div class="gridlines" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+<section class="hero">
+  <h1 class="sr">Serkan Tiken</h1>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="say">
+    <p class="lede"><span lang="tr">Telefon, tablet, bilgisayar ve televizyon için sakin oyunlar ve işe yarayan uygulamalar yapıyorum.</span><span lang="en">I make calm games and useful apps for phone, tablet, computer and TV.</span></p>
+    <p><span lang="tr">Tarladaki ekinlere dokunursan biçersin, yerine başka bir şey çıkar.</span><span lang="en">Touch the crops in the field and you harvest them; something else grows back.</span></p>
+  </div>
+</section>
+
+<section class="plot pj p-farm" id="projeler">
+  <i class="edge" data-seed="4"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/pocketfarm/index.html">PocketFarm</a></h2>
+      <p class="lede"><span lang="tr">Cebinde küçük bir çiftlik</span><span lang="en">A small farm in your pocket</span></p>
+      <p><span lang="tr">Toprağı sür, tohum ek, hayvanlarına bak, fırında ekmek pişir. Köylüler kapına gelir, akşam fenerler yanar; çiftlik sen yokken de büyür.</span><span lang="en">Till the soil, plant seeds, look after your animals, bake bread. Villagers come to your gate, lamps light up at dusk, and the farm grows while you're away.</span></p>
+      <p class="on"><span lang="tr">iPhone, iPad ve Mac için App Store'da. Android'de kapalı beta.</span><span lang="en">On the App Store for iPhone, iPad and Mac. Closed beta on Android.</span></p>
+      <div class="acts"><a class="btn" href="projeler/pocketfarm/index.html"><span lang="tr">PocketFarm'a git</span><span lang="en">Go to PocketFarm</span></a><a class="go" href="https://apps.apple.com/app/id6829665730">App Store</a></div>
+    </div>
+    <div class="win"><img lang="tr" src="projeler/pocketfarm/img/tr/mac-farm.webp" alt="PocketFarm'ın Mac penceresi: ekili tarlalar, göl ve köprü" width="1440" height="900" loading="lazy"><img lang="en" src="projeler/pocketfarm/img/en/mac-farm.webp" alt="PocketFarm on the Mac: planted fields, the lake and a bridge" width="1440" height="900" loading="lazy"></div>
+  </div>
+  <canvas class="yard" id="yard" aria-hidden="true"></canvas>
+</section>
+
+<section class="plot pj p-syn">
+  <i class="edge" data-seed="9"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/synapse/index.html">Synapse</a></h2>
+      <p class="lede"><span lang="tr">Telefonunla bilgisayarın arasında iki yönlü köprü</span><span lang="en">A two-way bridge between phone and computer</span></p>
+      <p><span lang="tr">Mac ya da Windows'taki pencereleri iPhone veya Android'den dokunarak kullan; telefonun ekranını, bildirimlerini, panosunu ve dosyalarını bilgisayarında aç. Her şey şifreli, kendi ağında.</span><span lang="en">Use the windows on your Mac or Windows PC by touch from an iPhone or Android phone; bring your phone's screen, notifications, clipboard and files to the computer. All encrypted, on your own network.</span></p>
+      <p class="on"><span lang="tr">Android, Mac, Windows, iPhone ve iPad. Betası yakında.</span><span lang="en">Android, Mac, Windows, iPhone and iPad. Beta coming soon.</span></p>
+      <div class="acts"><a class="btn" href="projeler/synapse/index.html"><span lang="tr">Synapse'e git</span><span lang="en">Go to Synapse</span></a></div>
+    </div>
+  </div>
+  <canvas id="desk" aria-hidden="true"></canvas>
+</section>
+
+<section class="plot pj p-zeta">
+  <i class="edge" data-seed="14"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/zeta/index.html">Zeta</a></h2>
+      <p class="lede"><span lang="tr">Canlı karolar, yeniden</span><span lang="en">Live tiles, again</span></p>
+      <p><span lang="tr">Telefon, tablet ve televizyon için sıfırdan yazılmış bir arayüz paketi: canlı karolar, hub'lar, turnike animasyonları ve ince, büyük yazılar.</span><span lang="en">An interface suite written from scratch for phone, tablet and TV: live tiles, hubs, turnstile animations and big, thin type.</span></p>
+      <p class="on"><span lang="tr">Google Play'de kapalı beta: telefon ve tablet şimdi, televizyon bir sonraki betayla.</span><span lang="en">Closed beta on Google Play: phone and tablet now, TV with the next beta.</span></p>
+      <div class="acts"><a class="btn" href="projeler/zeta/index.html"><span lang="tr">Zeta'ya git</span><span lang="en">Go to Zeta</span></a></div>
+    </div>
+  </div>
+  <div class="floor" id="floor" aria-hidden="true">
+    <div class="lt " style="--x:0;--y:0;--w:2;--h:2"><span class="f"><span class="a"><span class="big" data-clock>13:10</span><br><span class="mid" data-date></span><span class="lb"><span lang="tr">saat</span><span lang="en">clock</span></span></span><span class="b"><span><b>07:30</b><small><span lang="tr">sonraki alarm</span><span lang="en">next alarm</span></small></span><small><span lang="tr">saat</span><span lang="en">clock</span></small></span></span></div>
+    <div class="lt n" style="--x:2;--y:0;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.75 2C16.993 2 18 3.007 18 4.25v15.5c0 1.243-1.007 2.25-2.25 2.25h-7.5C7.007 22 6 20.993 6 19.75V4.25C6 3.007 7.007 2 8.25 2h7.5zm-2.5 16h-2.5C10.336 18 10 18.336 10 18.75s0.336 0.75 0.75 0.75h2.5c0.414 0 0.75-0.336 0.75-0.75S13.664 18 13.25 18z"/></svg><span class="ct">2</span><span class="lb"><span lang="tr">telefon</span><span lang="en">phone</span></span></span><span class="b"><span><b>Yeliz Bayar</b><small><span lang="tr">cevapsız arama</span><span lang="en">missed call</span></small></span><small></small></span></span></div>
+    <div class="lt " style="--x:3;--y:0;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.925 2.504c0.797 0 1.536 0.422 1.94 1.11l0.814 1.387h2.071C20.545 5 22 6.456 22 8.25v9.5c0 1.795-1.455 3.25-3.25 3.25H5.25C3.455 21 2 19.546 2 17.75v-9.5C2 6.456 3.455 5 5.25 5h2.08l0.875-1.424c0.41-0.667 1.135-1.073 1.917-1.073h3.803zM12 8c-2.485 0-4.5 2.015-4.5 4.5S9.515 17 12 17s4.5-2.015 4.5-4.5S14.485 8 12 8zm0 1.5c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3z"/></svg><span class="lb"><span lang="tr">kamera</span><span lang="en">camera</span></span></span></span></div>
+    <div class="lt n" style="--x:4;--y:0;--w:2;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10c-1.64 0-3.225-0.396-4.644-1.142l-4.29 1.117c-0.455 0.119-0.92-0.154-1.037-0.608-0.037-0.14-0.037-0.288 0-0.428l1.116-4.289C2.397 15.23 2 13.643 2 12 2 6.477 6.477 2 12 2zm1.252 11H8.75l-0.102 0.007C8.282 13.057 8 13.37 8 13.75s0.282 0.694 0.648 0.743L8.75 14.5h4.502l0.101-0.007c0.367-0.05 0.649-0.363 0.649-0.743s-0.282-0.694-0.649-0.743L13.252 13zm1.998-3.5h-6.5L8.648 9.507C8.282 9.557 8 9.87 8 10.25s0.282 0.694 0.648 0.743L8.75 11h6.5l0.102-0.007C15.718 10.943 16 10.63 16 10.25s-0.282-0.694-0.648-0.743L15.25 9.5z"/></svg><span class="ct">13</span><span class="lb"><span lang="tr">mesajlar</span><span lang="en">messages</span></span></span><span class="b"><span><b>Yeliz Bayar</b><small><span lang="tr">Çadırı kim getiriyor?</span><span lang="en">Who's bringing the tent?</span></small></span><small><span lang="tr">mesajlar</span><span lang="en">messages</span></small></span></span></div>
+    <div class="lt " style="--x:6;--y:0;--w:2;--h:2"><span class="f"><span class="a"><img src="projeler/pocketfarm/img/tr/01-farm.webp" alt="" loading="lazy"><span class="lb"><span lang="tr">fotoğraflar</span><span lang="en">photos</span></span></span><span class="b"><img src="projeler/runehold/img/shots/human_village.webp" alt="" loading="lazy"></span></span></div>
+    <div class="lt " style="--x:2;--y:1;--w:2;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2.75c0-0.237-0.112-0.46-0.302-0.602-0.19-0.141-0.436-0.185-0.663-0.116l-10 3C8.716 5.127 8.5 5.419 8.5 5.75v9.877C7.933 15.232 7.244 15 6.5 15 4.567 15 3 16.567 3 18.5S4.567 22 6.5 22s3.5-1.567 3.5-3.5c0-0.057-0.001-0.114-0.004-0.171C9.999 18.303 10 18.277 10 18.25v-7.942l8.5-2.55v5.87C17.933 13.231 17.244 13 16.5 13c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5c0-0.057-0.001-0.114-0.004-0.171C19.999 16.303 20 16.277 20 16.25V2.75z"/></svg><span class="lb"><span lang="tr">müzik</span><span lang="en">music</span></span></span><span class="b"><span><b><span lang="tr">Uçurtma</span><span lang="en">Kite</span></b><small>Ayşe Yıldız</small></span><small><span lang="tr">müzik</span><span lang="en">music</span></small></span></span></div>
+    <div class="lt " style="--x:4;--y:1;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.904 16.5h6.192C14.476 19.773 13.235 22 12 22c-1.197 0-2.4-2.094-3.038-5.204l-0.058-0.294h6.192-6.192zm-5.838 0.001h4.306c0.364 2.082 0.983 3.854 1.792 5.093-2.563-0.757-4.697-2.512-5.952-4.814L3.066 16.5zm13.563 0h4.305c-1.231 2.44-3.432 4.306-6.097 5.093 0.755-1.158 1.344-2.778 1.715-4.681L16.63 16.5h4.305-4.305zM16.93 10h4.87c0.132 0.646 0.2 1.315 0.2 2 0 1.045-0.16 2.053-0.457 3H16.84c0.105-0.958 0.16-1.964 0.16-3 0-0.455-0.01-0.903-0.03-1.344L16.93 10h4.87-4.87zM2.2 10h4.87C7.023 10.65 7 11.318 7 12c0 0.829 0.035 1.639 0.103 2.42L7.159 15H2.456c-0.297-0.947-0.458-1.955-0.458-3 0-0.685 0.07-1.354 0.2-2zm6.377 0h6.849c0.05 0.645 0.077 1.314 0.077 2 0 0.837-0.04 1.65-0.114 2.425L15.327 15H8.674c-0.113-0.946-0.175-1.953-0.175-3 0-0.515 0.015-1.02 0.043-1.512L8.576 10h6.849-6.85zm6.368-7.424l-0.108-0.17c3.019 0.89 5.443 3.167 6.536 6.093h-4.59c-0.316-2.417-0.957-4.492-1.838-5.923l-0.108-0.17 0.108 0.17zM9.042 2.444l0.122-0.037C8.283 3.757 7.628 5.736 7.28 8.06L7.219 8.5h-4.59C3.706 5.613 6.08 3.358 9.041 2.443l0.122-0.037-0.122 0.037zM12 2.002c1.319 0 2.646 2.542 3.214 6.183L15.261 8.5H8.739C9.28 4.691 10.644 2.002 12 2.002z"/></svg><span class="lb">internet</span></span></span></div>
+    <div class="lt n" style="--x:5;--y:1;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.608v8.142c0 1.733-1.357 3.15-3.066 3.245L18.75 20H5.25c-1.733 0-3.15-1.357-3.245-3.066L2 16.75V8.608l9.652 5.056c0.218 0.114 0.478 0.114 0.696 0L22 8.608zM5.25 4h13.5c1.685 0 3.07 1.282 3.234 2.924L12 12.154l-9.984-5.23c0.158-1.581 1.448-2.829 3.048-2.919L5.25 4h13.5-13.5z"/></svg><span class="ct">4</span><span class="lb"><span lang="tr">e-posta</span><span lang="en">email</span></span></span><span class="b"><span><b><span lang="tr">Toplantı notları</span><span lang="en">Meeting notes</span></b><small></small></span><small></small></span></span></div>
+    <div class="lt " style="--x:0;--y:2;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3C19.545 3 21 4.455 21 6.25V13h-4.75C14.455 13 13 14.455 13 16.25V21H6.25C4.455 21 3 19.545 3 17.75V6.25C3 4.455 4.455 3 6.25 3h11.5zm2.81 11.5l-6.06 6.06v-4.31c0-0.966 0.784-1.75 1.75-1.75h4.31z"/></svg><span class="lb"><span lang="tr">notlar</span><span lang="en">notes</span></span></span></span></div>
+    <div class="lt " style="--x:1;--y:2;--w:1;--h:1"><span class="f"><span class="a"><span class="mid" style="font-size:calc(var(--u) * .15)" data-wday></span><br><span class="big" style="font-size:calc(var(--u) * .5)" data-day>29</span><span class="lb"><span lang="tr">takvim</span><span lang="en">calendar</span></span></span></span></div>
+    <div class="lt " style="--x:2;--y:2;--w:2;--h:2"><span class="f"><span class="a"><span class="big">13°</span><br><span class="mid"><span lang="tr">açık</span><span lang="en">clear</span></span><span class="lb"><span lang="tr">hava durumu</span><span lang="en">weather</span></span></span><span class="b"><span><b><span lang="tr">yarın 29° / 10°</span><span lang="en">tomorrow 29° / 10°</span></b><small><span lang="tr">güneşli</span><span lang="en">sunny</span></small></span><small><span lang="tr">hava durumu</span><span lang="en">weather</span></small></span></span></div>
+    <div class="lt " style="--x:4;--y:2;--w:2;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm9 0c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM4.25 14C3.007 14 2 15.007 2 16.25v0.25S2 21 8 21s6-4.5 6-4.5v-0.25c0-1.243-1.007-2.25-2.25-2.25h-7.5zM17 19.5c-1.171 0-2.068-0.181-2.755-0.458 0.342-0.575 0.527-1.128 0.627-1.558 0.06-0.26 0.092-0.481 0.11-0.649 0.008-0.084 0.012-0.155 0.015-0.211L15 16.55v-0.3c0-0.872-0.343-1.664-0.902-2.248L14.2 14h5.6c1.215 0 2.2 0.985 2.2 2.2 0 0 0 3.3-5 3.3z"/></svg><span class="lb"><span lang="tr">kişiler</span><span lang="en">people</span></span></span><span class="b"><span><b>Cem Boyner</b><small><span lang="tr">yeni fotoğraf</span><span lang="en">new photo</span></small></span><small><span lang="tr">kişiler</span><span lang="en">people</span></small></span></span></div>
+    <div class="lt " style="--x:6;--y:2;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6.25C2 4.455 3.455 3 5.25 3h2.879c0.596 0 1.169 0.237 1.59 0.659l1.531 1.53L8.659 7.78C8.519 7.921 8.328 8 8.129 8H2zm0 1.5v8.25C2 19.545 3.455 21 5.25 21h13.5c1.795 0 3.25-1.455 3.25-3.25v-9c0-1.795-1.455-3.25-3.25-3.25h-5.69L9.72 8.841C9.298 9.263 8.725 9.5 8.129 9.5H2z"/></svg><span class="lb"><span lang="tr">dosyalar</span><span lang="en">files</span></span></span></span></div>
+    <div class="lt " style="--x:7;--y:2;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.25C4 3.455 5.455 2 7.25 2h9.5C18.545 2 20 3.455 20 5.25v13.5c0 1.795-1.455 3.25-3.25 3.25h-9.5C5.455 22 4 20.545 4 18.75V5.25zM9 5C7.895 5 7 5.895 7 7v1c0 1.105 0.895 2 2 2h6c1.105 0 2-0.895 2-2V7c0-1.105-0.895-2-2-2H9zm0.5 8.25C9.5 12.56 8.94 12 8.25 12S7 12.56 7 13.25s0.56 1.25 1.25 1.25 1.25-0.56 1.25-1.25zM8.25 18.5c0.69 0 1.25-0.56 1.25-1.25S8.94 16 8.25 16 7 16.56 7 17.25s0.56 1.25 1.25 1.25zM17 13.25c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25 0.56 1.25 1.25 1.25S17 13.94 17 13.25zm-1.25 5.25c0.69 0 1.25-0.56 1.25-1.25S16.44 16 15.75 16s-1.25 0.56-1.25 1.25 0.56 1.25 1.25 1.25zm-2.5-5.25c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25 0.56 1.25 1.25 1.25 1.25-0.56 1.25-1.25zM12 18.5c0.69 0 1.25-0.56 1.25-1.25S12.69 16 12 16s-1.25 0.56-1.25 1.25 0.56 1.25 1.25 1.25z"/></svg><span class="lb"><span lang="tr">hesap makinesi</span><span lang="en">calculator</span></span></span></span></div>
+    <div class="lt " style="--x:4;--y:3;--w:1;--h:1"><span class="f"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.558 13.647l-0.083 0.07-6.928 6.802C5.042 20.824 5.626 21 6.25 21h11.5c0.625 0 1.208-0.176 1.703-0.481l-6.928-6.801-0.093-0.078c-0.261-0.185-0.615-0.182-0.874 0.007zM21 6.25C21 4.455 19.545 3 17.75 3H6.25C4.455 3 3 4.455 3 6.25v11.5c0 0.627 0.178 1.213 0.485 1.71l6.939-6.813 0.135-0.122c0.835-0.698 2.056-0.696 2.889 0.006l0.128 0.117 6.939 6.811C20.822 18.963 21 18.377 21 17.75V6.25zm-5.75 4.5c-1.105 0-2-0.895-2-2s0.895-2 2-2 2 0.895 2 2-0.895 2-2 2z"/></svg><span class="lb"><span lang="tr">fotoğraflar</span><span lang="en">photos</span></span></span></span></div>
+  </div>
+</section>
+
+<section class="plot pj p-rune">
+  <i class="edge" data-seed="21"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/runehold/index.html">Runehold</a></h2>
+      <p class="lede"><span lang="tr">Tapınağı uyandır, ordunu kur</span><span lang="en">Wake the temple, raise your army</span></p>
+      <p><span lang="tr">İzometrik bir fantastik aksiyon RPG ve hafif strateji. Kahramanınla büyük haritaları geç, tapınakları koruyucularından kurtar, köy kur, asker yetiştir; ateşe buzla, buza ateşle karşılık ver.</span><span lang="en">An isometric fantasy action RPG with light strategy. Cross large maps with your hero, free temples from their guardians, build a village, train soldiers; answer fire with ice and ice with fire.</span></p>
+      <p class="on"><span lang="tr">Android için, Godot 4 ile. Betası çok yakında, erken kayıt açık.</span><span lang="en">For Android, made in Godot 4. Beta very soon, early sign-up is open.</span></p>
+      <div class="acts"><a class="btn" href="projeler/runehold/index.html"><span lang="tr">Runehold'a git</span><span lang="en">Go to Runehold</span></a></div>
+    </div>
+  </div>
+  <canvas id="temple" aria-hidden="true"></canvas>
+</section>
+
+<section class="plot shop">
+  <i class="edge" data-seed="33"></i>
   <div class="wrap">
-    <div>
-      <p class="eyebrow reveal"><span lang="tr">Bağımsız geliştirici</span><span lang="en">Independent developer</span></p>
-      <h1 class="h-xl split">Serkan <span class="last grad">Tiken</span></h1>
-      <p class="lede reveal" style="--d:.5s">
-        <span lang="tr">Telefon, tablet, Mac ve televizyon için <b>sakin oyunlar</b> ve <b>işe yarayan uygulamalar</b> yapıyorum. Hepsinde aynı ilke: reklam yok, izleme yok, acele yok.</span>
-        <span lang="en">I make <b>calm games</b> and <b>useful apps</b> for phone, tablet, Mac and TV. One rule across all of them: no ads, no tracking, no rush.</span>
-      </p>
-      <p class="lede reveal" style="--d:.65s;margin-top:14px;font-size:17px">
-        <span lang="tr">Yaptıklarım: </span><span lang="en">I make: </span><span class="typed" id="typed"></span>
-      </p>
-      <div class="btns reveal" style="--d:.8s">
-        <a class="btn" href="#projeler" data-magnet><span lang="tr">Projeleri keşfet</span><span lang="en">Explore the projects</span> <span class="arr">↓</span></a>
-        <a class="btn ghost" href="https://github.com/serkantkn" data-magnet>GitHub <span class="arr">↗</span></a>
+    <div class="in">
+      <div>
+        <div class="turn" id="turn"><canvas aria-hidden="true"></canvas></div>
+        <label class="turn-ui"><span><span lang="tr">Ahırı sürükleyip çevir. Çubuğu kaydırınca altındaki modeli görürsün.</span><span lang="en">Drag the barn to turn it. Move the slider to see the model underneath.</span></span><input type="range" min="0" max="100" value="34" id="wipe"></label>
+      </div>
+      <div class="txt">
+        <h2><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></h2>
+        <p><span lang="tr">Oyunlardaki her bina, hayvan ve simge Blender'da modellenip aynı ışıkla render edildi. Bu sayfadaki tarla, ahır, hatta dizüstü de öyle.</span><span lang="en">Every building, animal and icon in the games is modelled in Blender and rendered under the same light. So are the field, the barn and even the laptop on this page.</span></p>
+        <p><span lang="tr">Reklam, analiz ve izleyici koymuyorum. Hesap isteğe bağlı; verin cihazında kalır, istediğin an silebilirsin.</span><span lang="en">I don't put in ads, analytics or trackers. Accounts are optional; your data stays on your device and you can delete it any time.</span></p>
+        <p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod yazıyorum; telefon, tablet, Mac ve televizyonda aynı deneyim oluyor. Mac ve iPhone tarafında SwiftUI, Windows'ta WinUI, Runehold'da Godot var.</span><span lang="en">I write one codebase with Kotlin Multiplatform and Compose, so the experience is the same on phone, tablet, Mac and TV. SwiftUI joins in on Mac and iPhone, WinUI on Windows, and Godot runs Runehold.</span></p>
       </div>
     </div>
-
-    <div class="orbit reveal zoom" data-pause style="--d:.3s" aria-label="Projeler">
-      <div class="ring"></div><div class="ring r2"></div>
-      <div class="core"><div>4<small lang="tr">proje</small><small lang="en">projects</small></div></div>
-      <div class="spin">
-        <div class="sat" style="--a:0deg;--pc:var(--farm)"><a href="projeler/pocketfarm/index.html" aria-label="PocketFarm"><span><img src="assets/icons/pocketfarm.png" alt="PocketFarm"></span></a></div>
-        <div class="sat" style="--a:90deg;--pc:var(--syn)"><a href="projeler/synapse/index.html" aria-label="Synapse"><span><img src="assets/icons/synapse.png" alt="Synapse"></span></a></div>
-        <div class="sat" style="--a:180deg;--pc:var(--zeta)"><a href="projeler/zeta/index.html" aria-label="Zeta"><span><img src="assets/icons/zeta.png" alt="Zeta"></span></a></div>
-        <div class="sat" style="--a:270deg;--pc:var(--rune)"><a href="projeler/runehold/index.html" aria-label="Runehold"><span><img src="assets/icons/runehold.png" alt="Runehold"></span></a></div>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true"></div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Kotlin Multiplatform</span><span>Jetpack Compose</span><span>SwiftUI</span><span>Blender</span><span>Android</span><span>iOS</span><span>macOS</span><span>Windows</span><span>Android TV</span><span>Firebase</span><span>Godot</span>
-    <span>Kotlin Multiplatform</span><span>Jetpack Compose</span><span>SwiftUI</span><span>Blender</span><span>Android</span><span>iOS</span><span>macOS</span><span>Windows</span><span>Android TV</span><span>Firebase</span><span>Godot</span>
-  </div>
-</div>
-
-<section class="section" id="projeler">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Projeler</span><span lang="en">Projects</span></p>
-      <h2 class="h-l split"><span lang="tr">Altı proje, tek bir ilke.</span><span lang="en">Six projects, one rule.</span></h2>
-      <p class="reveal"><span lang="tr">Üç oyun, iki uygulama. Her birinin sayfasında özellikler, ekran görüntüleri, indirme bağlantıları ve gizlilik politikası var.</span><span lang="en">Three games, two apps. Each page has the features, screenshots, downloads and privacy policy.</span></p>
-    </div>
-
-    <div class="stack">
-      <!-- 01 PocketFarm -->
-      <article class="scard reveal" style="--n:0;--pc:var(--farm);--pc2:var(--farm-2)">
-        <div class="txt">
-          <div class="num">01 · <span lang="tr">OYUN</span><span lang="en">GAME</span></div>
-          <div class="who"><img src="assets/icons/pocketfarm.png" alt=""><div><h3>PocketFarm</h3><p class="tag"><span lang="tr">Cebinde küçük bir çiftlik</span><span lang="en">A small farm in your pocket</span></p></div></div>
-          <p class="desc"><span lang="tr">Toprağı sür, tohum ek, hayvanlarına bak, fırında ekmek pişir. Köylüler kapına gelir, akşam fenerler yanar; çiftlik sen yokken de büyür.</span><span lang="en">Till the soil, plant seeds, look after your animals, bake bread. Villagers come to your gate, lamps light up at dusk, and the farm grows while you're away.</span></p>
-          <ul class="chips"><li>iOS</li><li>Android</li><li>Mac</li><li class="chip hot pulse"><span lang="tr">App Store'da</span><span lang="en">On the App Store</span></li></ul>
-          <div class="btns"><a class="btn" href="projeler/pocketfarm/index.html"><span lang="tr">Projeyi incele</span><span lang="en">Explore</span> <span class="arr">→</span></a><a class="btn ghost" href="https://apps.apple.com/app/id6829665730"> App Store <span class="arr">↗</span></a></div>
-        </div>
-        <div class="pic"><img src="assets/img/pocketfarm.jpg" alt="PocketFarm çiftliği" loading="lazy" data-parallax=".06"></div>
-      </article>
-
-
-      <!-- 02 Synapse -->
-      <article class="scard reveal" style="--n:1;--pc:var(--syn);--pc2:var(--syn-2)">
-        <div class="txt">
-          <div class="num">02 · <span lang="tr">UYGULAMA</span><span lang="en">APP</span></div>
-          <div class="who"><img src="assets/icons/synapse.png" alt=""><div><h3>Synapse</h3><p class="tag"><span lang="tr">Telefonunla bilgisayarın arasında iki yönlü köprü</span><span lang="en">A two-way bridge between phone and computer</span></p></div></div>
-          <p class="desc"><span lang="tr">Mac ya da Windows'taki pencereleri iPhone veya Android'den dokunarak kullan; telefonun ekranını, bildirimlerini, panosunu ve dosyalarını bilgisayarında aç. Her şey şifreli, kendi ağında.</span><span lang="en">Use the windows on your Mac or Windows PC by touch from an iPhone or Android phone; bring your phone's screen, notifications, clipboard and files to the computer. All encrypted, on your own network.</span></p>
-          <ul class="chips"><li>Android</li><li>Mac</li><li>Windows</li><li>iPhone</li><li>iPad</li><li class="chip hot pulse"><span lang="tr">Beta yakında</span><span lang="en">Beta soon</span></li></ul>
-          <div class="btns"><a class="btn" href="projeler/synapse/index.html"><span lang="tr">Projeyi incele</span><span lang="en">Explore</span> <span class="arr">→</span></a></div>
-        </div>
-        <div class="pic"><img src="projeler/synapse/img/mac-pano.webp" alt="Synapse Mac uygulaması" loading="lazy" data-parallax=".06" style="object-position:top left"></div>
-      </article>
-
-      <!-- 03 Zeta -->
-      <article class="scard reveal" style="--n:2;--pc:var(--zeta);--pc2:var(--zeta-2)">
-        <div class="txt">
-          <div class="num">03 · <span lang="tr">UYGULAMA</span><span lang="en">APP</span></div>
-          <div class="who"><img src="assets/icons/zeta.png" alt=""><div><h3>Zeta</h3><p class="tag"><span lang="tr">Canlı karolar, yeniden</span><span lang="en">Live tiles, again</span></p></div></div>
-          <p class="desc"><span lang="tr">Telefon, tablet ve televizyon için sıfırdan yazılmış bir arayüz paketi: canlı karolar, hub'lar, turnike animasyonları ve ince, büyük yazılar.</span><span lang="en">An interface suite written from scratch for phone, tablet and TV: live tiles, hubs, turnstile animations and big, thin type.</span></p>
-          <ul class="chips"><li lang="tr">Telefon</li><li lang="en">Phone</li><li>Tablet</li><li>TV</li><li class="chip hot pulse">Beta</li></ul>
-          <div class="btns"><a class="btn" href="projeler/zeta/index.html"><span lang="tr">Projeyi incele</span><span lang="en">Explore</span> <span class="arr">→</span></a></div>
-        </div>
-        <div class="pic"><img src="projeler/zeta/img/tablet-baslangic.jpg" style="object-position:0 20%" alt="Zeta" loading="lazy" data-parallax=".06"></div>
-      </article>
-
-      <!-- 04 Runehold -->
-      <article class="scard reveal" style="--n:3;--pc:var(--rune);--pc2:var(--rune-2)">
-        <div class="txt">
-          <div class="num">04 · <span lang="tr">OYUN</span><span lang="en">GAME</span></div>
-          <div class="who"><img src="assets/icons/runehold.png" alt=""><div><h3>Runehold</h3><p class="tag"><span lang="tr">Tapınağı uyandır, ordunu kur</span><span lang="en">Wake the temple, raise your army</span></p></div></div>
-          <p class="desc"><span lang="tr">İzometrik bir fantastik aksiyon RPG ve hafif strateji. Kahramanınla büyük haritaları geç, tapınakları koruyucularından kurtar, köy kur, asker yetiştir; ateşe buzla, buza ateşle karşılık ver.</span><span lang="en">An isometric fantasy action RPG with light strategy. Cross large maps with your hero, free temples from their guardians, build a village, train soldiers; answer fire with ice and ice with fire.</span></p>
-          <ul class="chips"><li>Android</li><li>Godot 4</li><li class="chip hot pulse"><span lang="tr">Beta çok yakında · erken kayıt açık</span><span lang="en">Beta very soon · early sign-up open</span></li></ul>
-          <div class="btns"><a class="btn" href="projeler/runehold/index.html"><span lang="tr">Projeyi incele</span><span lang="en">Explore</span> <span class="arr">→</span></a></div>
-        </div>
-        <div class="pic"><img src="assets/img/runehold.jpg?v=2" alt="Runehold" loading="lazy" data-parallax=".06"></div>
-      </article>
+    <div class="ask">
+      <h2><span lang="tr">Bir hata mı buldun, bir fikrin mi var?</span><span lang="en">Found a bug, or got an idea?</span></h2>
+      <div><p><span lang="tr">Her projenin GitHub sayfasında bir issue açabilirsin. Hangi cihazda ve hangi sürümde olduğunu yazman çok yardımcı olur.</span><span lang="en">Open an issue on the project's GitHub page. Mentioning your device and the version helps a lot.</span></p>
+      <div class="acts"><a class="btn" href="https://github.com/serkantkn"><span lang="tr">GitHub'da yaz</span><span lang="en">Write on GitHub</span></a></div></div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><b data-count="6">6</b><span lang="tr">proje</span><span lang="en">projects</span></div>
-      <div class="stat"><b data-count="4">4</b><span lang="tr">platform: Android, iOS, Mac, TV</span><span lang="en">platforms: Android, iOS, Mac, TV</span></div>
-      <div class="stat"><b data-count="6">6</b><span lang="tr">dil</span><span lang="en">languages</span></div>
-      <div class="stat"><b data-count="0">0</b><span lang="tr">reklam ve izleyici</span><span lang="en">ads and trackers</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section princ" style="padding-top:20px">
-  <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow reveal"><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></p>
-      <h2 class="h-l split"><span lang="tr">Küçük ama özenli.</span><span lang="en">Small, but careful.</span></h2>
-    </div>
-    <div class="feats" data-stagger=".1">
-      <div class="feat reveal"><div class="ico">🛡️</div><h3><span lang="tr">Önce gizlilik</span><span lang="en">Privacy first</span></h3><p><span lang="tr">Reklam, analiz ve izleyici yok. Hesap isteğe bağlı; verin cihazında kalır, istediğin an silebilirsin.</span><span lang="en">No ads, analytics or trackers. Accounts are optional; your data stays on your device and you can delete it any time.</span></p></div>
-      <div class="feat reveal"><div class="ico">🎨</div><h3><span lang="tr">El yapımı görünüm</span><span lang="en">Handmade look</span></h3><p><span lang="tr">Oyunlardaki her bina, hayvan ve simge Blender'da modellenip aynı ışıkla render edildi.</span><span lang="en">Every building, animal and icon in the games is modelled in Blender and rendered under the same light.</span></p></div>
-      <div class="feat reveal"><div class="ico">📱</div><h3><span lang="tr">Her cihazda</span><span lang="en">On every device</span></h3><p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod; telefon, tablet, Mac ve televizyonda aynı deneyim.</span><span lang="en">One codebase with Kotlin Multiplatform and Compose; the same experience on phone, tablet, Mac and TV.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="cta reveal zoom">
-      <div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
-      <p class="eyebrow" style="justify-content:center"><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></p>
-      <h2 class="h-l"><span lang="tr">Bir hata mı buldun? <span class="grad">Bir fikrin mi var?</span></span><span lang="en">Found a bug? <span class="grad">Got an idea?</span></span></h2>
-      <p class="lede" style="margin-left:auto;margin-right:auto"><span lang="tr">Her projenin GitHub sayfasında bir issue açabilirsin. Hangi cihazda ve hangi sürümde olduğunu yazman çok yardımcı olur.</span><span lang="en">Open an issue on the project's GitHub page. Mentioning your device and the version helps a lot.</span></p>
-      <div class="btns"><a class="btn" href="https://github.com/serkantkn" data-magnet>GitHub <span class="arr">↗</span></a></div>
-    </div>
-  </div>
-</section>
-
-<script src="assets/site.js?v=7"></script>
-<script>
-  // typed "right now" line
-  (function () {
-    var el = document.getElementById("typed");
-    var lines = {
-      tr: ["sakin çiftlik oyunları", "telefonla Mac'i bağlayan araçlar", "canlı karolu arayüzler", "izometrik RPG'ler"],
-      en: ["calm farming games", "tools that link phone and Mac", "interfaces with live tiles", "isometric RPGs"]
-    };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = lines[document.documentElement.dataset.lang][0]; return; }
-    var li = 0, ci = 0, del = false;
-    document.addEventListener("langchange", function () { ci = 0; del = false; });
-    (function tick() {
-      var L = lines[document.documentElement.dataset.lang] || lines.tr, s = L[li % L.length];
-      ci += del ? -1 : 1;
-      el.textContent = s.slice(0, ci);
-      var wait = del ? 28 : 60;
-      if (!del && ci >= s.length) { del = true; wait = 1800; }
-      else if (del && ci <= 0) { del = false; li++; wait = 300; }
-      setTimeout(tick, wait);
-    })();
-  })();
-</script>
+</main>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/iso.js?v=8"></script>
+<script src="assets/home.js?v=8"></script>
 </body>
 </html>

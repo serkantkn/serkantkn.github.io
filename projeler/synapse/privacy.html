@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="tr" data-lang="tr" data-root="../../" data-page="synapse">
+<html lang="tr" class="k-synapse" data-lang="tr" data-root="../../" data-page="synapse">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Synapse: Gizlilik politikası. Serkan Tiken.">
 <title>Synapse · Gizlilik politikası — Serkan Tiken</title>
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#1C6A9A">
 <link rel="icon" href="../../assets/icons/synapse.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="../../assets/doc.css?v=8">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/synapse/privacy.html">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/synapse/privacy.html">
@@ -25,72 +26,216 @@
 <meta name="author" content="Serkan Tiken">
 <!-- /seo -->
 </head>
-<body style="--c: var(--syn)">
+<body>
 <main class="doc">
-  <div class="aurora" aria-hidden="true" style="--a1:var(--syn);--a2:var(--syn);--a3:#1a1d29;--a4:var(--syn)"><b></b><b></b><b></b></div>
-  <div class="wrap">
-    <a class="back reveal" href="index.html">← Synapse</a>
-    <div class="app-id reveal"><img src="../../assets/icons/synapse.png" alt=""><span class="chip"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></span></div>
-    <h1 class="h-l split"><span lang="tr">Synapse Gizlilik Politikası</span><span lang="en">Synapse Privacy Policy</span></h1>
-    <p class="doc-meta reveal"><span lang="tr"><b>Son Güncelleme:</b> 22 Aralık 2026</span><span lang="en"><b>Son Güncelleme:</b> 22 Aralık 2026</span></p>
-    <article class="doc-body" lang="tr">
+<div class="wrap">
+  <a class="back" href="index.html"><img src="../../assets/icons/synapse.png" alt="" width="44" height="44"><span>Synapse</span></a>
+  <h1 class="doc-t"><span lang="tr">Synapse Gizlilik Politikası</span><span lang="en">Synapse Privacy Policy</span></h1>
+  <p class="doc-meta"><span lang="tr"><b>Son Güncelleme:</b> 22 Aralık 2026</span><span lang="en"><span lang="tr-TR"><b>Son Güncelleme:</b> 22 Aralık 2026</span></span></p>
+<canvas id="ring" aria-hidden="true"></canvas>
+<div class="sheet">
+
+<article class="doc-body" lang="tr">
 <h1>Synapse Gizlilik Politikası</h1>
-
+<nav class="side" aria-label="Bölümler"><div>
+<i class="on" aria-hidden="true"></i>
+<ul>
+  <li><a href="#tr-1">1. Veri Toplama ve Depolama</a></li>
+  <li><a href="#tr-2">2. Ev Dışından Erişim (İsteğe Bağlı, Tailscale)</a></li>
+  <li><a href="#tr-3">3. Hassas İzinler ve Kullanım Amaçları</a></li>
+  <li><a href="#tr-4">4. Bilgisayar Parolası</a></li>
+  <li><a href="#tr-5">5. Akıllı Saatler</a></li>
+  <li><a href="#tr-6">6. Veri Güvenliği (Şifreleme)</a></li>
+  <li><a href="#tr-7">7. Üçüncü Taraf Paylaşımı</a></li>
+  <li><a href="#tr-8">8. Değişiklikler</a></li>
+  <li><a href="#tr-9">İletişim</a></li>
+</ul>
+</div></nav>
+<div class="panes">
+<div class="group">
 <p>Merhaba! Synapse'i kullandığınız için teşekkürler. Bu uygulama; Android telefonunuz, iPhone'unuz, iPad'iniz, akıllı saatiniz ve Mac ya da Windows bilgisayarınız arasında iki yönlü bir köprü kurmak amacıyla geliştirildi. Gizliliğinizin sizin için ne kadar önemli olduğunu biliyoruz, bu yüzden Synapse'i tasarlarken "önce gizlilik" ilkesini benimsedik.</p>
 <p>Bu belge, uygulamayı kullanırken hangi verilere eriştiğimizi ve bu verilerle ne yaptığımızı (aslında ne yapmadığımızı) açıklar.</p>
+</div>
+<section id="tr-1">
 <h2>1. Veri Toplama ve Depolama</h2>
+<div class="group">
 <p>Synapse'in kendine ait bir sunucusu yoktur; <b>hiçbir kişisel verinizi bir sunucuya göndermez veya orada depolamaz.</b> Evde tüm veri trafiği yalnızca sizin yerel ağınız (Wi-Fi) üzerinden, sizin kontrolünüzdeki cihazlar arasında gerçekleşir.</p>
-<ul><li><b>Analiz verileri:</b> Uygulama kullanım alışkanlıklarınızı takip etmiyoruz.</li><li><b>Bulut depolama:</b> Verileriniz herhangi bir bulut servisine yedeklenmez.</li></ul>
+<ul>
+  <li><b>Analiz verileri:</b> Uygulama kullanım alışkanlıklarınızı takip etmiyoruz.</li>
+  <li><b>Bulut depolama:</b> Verileriniz herhangi bir bulut servisine yedeklenmez.</li>
+</ul>
+</div>
+</section>
+<section id="tr-2">
 <h2>2. Ev Dışından Erişim (İsteğe Bağlı, Tailscale)</h2>
+<div class="group">
 <p>"Mobil veride de bağlan" seçeneğini açarsanız, cihazlarınız evden uzaktayken birbirine <a href="https://tailscale.com">Tailscale</a> ağı üzerinden ulaşır. Bunun için kendi Tailscale hesabınıza bir kez giriş yaparsınız; Synapse bu hesaba erişmez.</p>
-<ul><li>Tailscale'in koordinasyon sunucuları cihazlarınızın birbirini bulması için cihaz adı, IP adresi ve ağ anahtarı gibi bağlantı bilgilerini işler. Bu bilgiler <a href="https://tailscale.com/privacy-policy">Tailscale'in gizlilik politikasına</a> tabidir.</li><li>Cihazlar doğrudan bağlanamadığında trafik Tailscale'in aktarma (DERP) sunucularından geçebilir. Bu trafik WireGuard ile, içerik de ayrıca Synapse tarafından uçtan uca şifrelidir; aktarma sunucuları içeriği göremez.</li><li>Bu seçenek kapalıyken Tailscale hiç başlatılmaz.</li></ul>
+<ul>
+  <li>Tailscale'in koordinasyon sunucuları cihazlarınızın birbirini bulması için cihaz adı, IP adresi ve ağ anahtarı gibi bağlantı bilgilerini işler. Bu bilgiler <a href="https://tailscale.com/privacy-policy">Tailscale'in gizlilik politikasına</a> tabidir.</li>
+  <li>Cihazlar doğrudan bağlanamadığında trafik Tailscale'in aktarma (DERP) sunucularından geçebilir. Bu trafik WireGuard ile, içerik de ayrıca Synapse tarafından uçtan uca şifrelidir; aktarma sunucuları içeriği göremez.</li>
+  <li>Bu seçenek kapalıyken Tailscale hiç başlatılmaz.</li>
+</ul>
+</div>
+</section>
+<section id="tr-3">
 <h2>3. Hassas İzinler ve Kullanım Amaçları</h2>
+<div class="group">
 <p>Uygulamanın çalışması için gerekli olan hassas izinler yalnızca şu amaçlarla kullanılır:</p>
-<ul><li><b>Erişilebilirlik Servisi (Android):</b> Bilgisayarınız üzerinden telefonunuza gönderdiğiniz tıklama, kaydırma ve klavye hareketlerini uygulamak için kullanılır. Bu servis üzerinden herhangi bir kişisel bilginiz okunmaz veya kaydedilmez.</li><li><b>Ekran Kaydı (Android, Media Projection):</b> Telefonunuzun ekranını bilgisayarınıza yansıtmak için gereklidir. Görüntü doğrudan ve şifreli olarak bilgisayarınıza aktarılır.</li><li><b>Ekran Kaydı ve Erişilebilirlik (Mac):</b> Mac'teki bir pencereyi ya da ekranın tamamını telefonunuzda açmak ve telefondan gelen dokunma ve tuşları Mac'e uygulamak için kullanılır. Görüntü yalnızca sizin eşlediğiniz cihaza, siz istediğinizde gönderilir.</li><li><b>Ekran Yakalama ve Girdi (Windows):</b> Aynı amaçla, Windows'un ekran yakalama ve girdi özellikleri kullanılır; Windows bunun için ayrı bir izin sormaz. Aktarım sürerken görev çubuğundaki Synapse menüsünde görünür ve oradan bitirilebilir. İlk açılışta istenen yönetici onayı yalnızca güvenlik duvarında Synapse'e izin vermek içindir.</li><li><b>Bildirim Erişimi:</b> Telefonunuza gelen bildirimleri bilgisayarınızda görebilmeniz için gereklidir.</li><li><b>Telefon ve SMS İzinleri:</b> Gelen aramaları ve SMS'leri bilgisayarınıza iletmek ve bilgisayar üzerinden arama/SMS başlatabilmenizi sağlamak için kullanılır.</li><li><b>Kişiler, Fotoğraflar ve Dosyalar (Android):</b> Yalnızca eşlediğiniz iPhone, iPad, Mac ya da Windows bilgisayarda istediğinizde göstermek için okunur.</li></ul>
+<ul>
+  <li><b>Erişilebilirlik Servisi (Android):</b> Bilgisayarınız üzerinden telefonunuza gönderdiğiniz tıklama, kaydırma ve klavye hareketlerini uygulamak için kullanılır. Bu servis üzerinden herhangi bir kişisel bilginiz okunmaz veya kaydedilmez.</li>
+  <li><b>Ekran Kaydı (Android, Media Projection):</b> Telefonunuzun ekranını bilgisayarınıza yansıtmak için gereklidir. Görüntü doğrudan ve şifreli olarak bilgisayarınıza aktarılır.</li>
+  <li><b>Ekran Kaydı ve Erişilebilirlik (Mac):</b> Mac'teki bir pencereyi ya da ekranın tamamını telefonunuzda açmak ve telefondan gelen dokunma ve tuşları Mac'e uygulamak için kullanılır. Görüntü yalnızca sizin eşlediğiniz cihaza, siz istediğinizde gönderilir.</li>
+  <li><b>Ekran Yakalama ve Girdi (Windows):</b> Aynı amaçla, Windows'un ekran yakalama ve girdi özellikleri kullanılır; Windows bunun için ayrı bir izin sormaz. Aktarım sürerken görev çubuğundaki Synapse menüsünde görünür ve oradan bitirilebilir. İlk açılışta istenen yönetici onayı yalnızca güvenlik duvarında Synapse'e izin vermek içindir.</li>
+  <li><b>Bildirim Erişimi:</b> Telefonunuza gelen bildirimleri bilgisayarınızda görebilmeniz için gereklidir.</li>
+  <li><b>Telefon ve SMS İzinleri:</b> Gelen aramaları ve SMS'leri bilgisayarınıza iletmek ve bilgisayar üzerinden arama/SMS başlatabilmenizi sağlamak için kullanılır.</li>
+  <li><b>Kişiler, Fotoğraflar ve Dosyalar (Android):</b> Yalnızca eşlediğiniz iPhone, iPad, Mac ya da Windows bilgisayarda istediğinizde göstermek için okunur.</li>
+</ul>
+</div>
+</section>
+<section id="tr-4">
 <h2>4. Bilgisayar Parolası</h2>
+<div class="group">
 <p>macOS bir işlem için parola istediğinde bu uyarı telefonunuza gelir. Bilgisayar parolanızı telefonda kaydetmeyi seçerseniz parola yalnızca o cihazda, Android Keystore ya da iOS Keychain ile şifrelenmiş olarak saklanır ve her kullanımda parmak izi ya da Face ID ister. Parola yalnızca o anda, şifreli bağlantı üzerinden kendi Mac'inizdeki parola penceresine gönderilir; başka hiçbir yere iletilmez. Bu özellik yalnızca Mac'te vardır; Windows'un parola ve güvenlik pencereleri telefona gönderilmez.</p>
+</div>
+</section>
+<section id="tr-5">
 <h2>5. Akıllı Saatler</h2>
+<div class="group">
 <p>Apple Watch ve Galaxy Watch uygulamaları bilgisayara doğrudan bağlanmaz; komutlar, işletim sisteminin kendi şifreli saat–telefon kanalı üzerinden telefondaki Synapse'e, oradan da bilgisayara gider.</p>
+</div>
+</section>
+<section id="tr-6">
 <h2>6. Veri Güvenliği (Şifreleme)</h2>
+<div class="group">
 <p>Cihazlarınız arasındaki tüm iletişim, <b>ECDH anahtar değişimi ve AES-256-GCM</b> ile uçtan uca şifrelenir. Eşleştirme PIN'i ağda hiçbir biçimde gönderilmez (PAKE). Windows'ta bağlantı anahtarları Windows hesabınıza bağlı olarak (DPAPI) şifreli saklanır. Bu, ağdaki başka birinin veya bizim, aktarılan verileri görmemizin teknik olarak imkansız olduğu anlamına gelir.</p>
+</div>
+</section>
+<section id="tr-7">
 <h2>7. Üçüncü Taraf Paylaşımı</h2>
+<div class="group">
 <p>Verileriniz asla satılmaz, kiralanmaz veya reklam ağları dahil hiçbir üçüncü tarafla paylaşılmaz. Synapse içerisinde herhangi bir reklam kütüphanesi veya izleyici (tracker) bulunmaz. Tek istisna, sizin açtığınız ev dışından erişimde yukarıda anlatılan Tailscale bağlantı bilgileridir.</p>
+</div>
+</section>
+<section id="tr-8">
 <h2>8. Değişiklikler</h2>
+<div class="group">
 <p>Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Önemli bir değişiklik olması durumunda uygulama içerisinden sizi bilgilendireceğiz.</p>
+</div>
+</section>
+<section id="tr-9">
 <h2>İletişim</h2>
+<div class="group">
 <p>Gizlilikle ilgili herhangi bir sorunuz olursa bana GitHub üzerinden ulaşabilirsiniz: <a href="https://github.com/serkantkn">serkantkn</a></p>
 <p>*Bu uygulama bir geliştirici projesi olarak, kullanıcı güvenliği ve şeffaflık ön planda tutularak oluşturulmuştur.*</p>
-    </article>
-    <article class="doc-body" lang="en">
-<p class="doc-meta">This privacy policy is currently available in Turkish only.</p><h1>Synapse Gizlilik Politikası</h1>
+</div>
+</section>
+</div>
+</article>
 
+<article class="doc-body" lang="en">
+<h1>Synapse Gizlilik Politikası</h1>
+<nav class="side" aria-label="Sections"><div>
+<i class="on" aria-hidden="true"></i>
+<ul lang="tr-TR">
+  <li><a href="#en-1">1. Veri Toplama ve Depolama</a></li>
+  <li><a href="#en-2">2. Ev Dışından Erişim (İsteğe Bağlı, Tailscale)</a></li>
+  <li><a href="#en-3">3. Hassas İzinler ve Kullanım Amaçları</a></li>
+  <li><a href="#en-4">4. Bilgisayar Parolası</a></li>
+  <li><a href="#en-5">5. Akıllı Saatler</a></li>
+  <li><a href="#en-6">6. Veri Güvenliği (Şifreleme)</a></li>
+  <li><a href="#en-7">7. Üçüncü Taraf Paylaşımı</a></li>
+  <li><a href="#en-8">8. Değişiklikler</a></li>
+  <li><a href="#en-9">İletişim</a></li>
+</ul>
+</div></nav>
+<div class="panes">
+<p class="doc-meta">This privacy policy is currently available in Turkish only.</p>
+<div class="group" lang="tr-TR">
 <p>Merhaba! Synapse'i kullandığınız için teşekkürler. Bu uygulama; Android telefonunuz, iPhone'unuz, iPad'iniz, akıllı saatiniz ve Mac ya da Windows bilgisayarınız arasında iki yönlü bir köprü kurmak amacıyla geliştirildi. Gizliliğinizin sizin için ne kadar önemli olduğunu biliyoruz, bu yüzden Synapse'i tasarlarken "önce gizlilik" ilkesini benimsedik.</p>
 <p>Bu belge, uygulamayı kullanırken hangi verilere eriştiğimizi ve bu verilerle ne yaptığımızı (aslında ne yapmadığımızı) açıklar.</p>
+</div>
+<section id="en-1" lang="tr-TR">
 <h2>1. Veri Toplama ve Depolama</h2>
+<div class="group">
 <p>Synapse'in kendine ait bir sunucusu yoktur; <b>hiçbir kişisel verinizi bir sunucuya göndermez veya orada depolamaz.</b> Evde tüm veri trafiği yalnızca sizin yerel ağınız (Wi-Fi) üzerinden, sizin kontrolünüzdeki cihazlar arasında gerçekleşir.</p>
-<ul><li><b>Analiz verileri:</b> Uygulama kullanım alışkanlıklarınızı takip etmiyoruz.</li><li><b>Bulut depolama:</b> Verileriniz herhangi bir bulut servisine yedeklenmez.</li></ul>
+<ul>
+  <li><b>Analiz verileri:</b> Uygulama kullanım alışkanlıklarınızı takip etmiyoruz.</li>
+  <li><b>Bulut depolama:</b> Verileriniz herhangi bir bulut servisine yedeklenmez.</li>
+</ul>
+</div>
+</section>
+<section id="en-2" lang="tr-TR">
 <h2>2. Ev Dışından Erişim (İsteğe Bağlı, Tailscale)</h2>
+<div class="group">
 <p>"Mobil veride de bağlan" seçeneğini açarsanız, cihazlarınız evden uzaktayken birbirine <a href="https://tailscale.com">Tailscale</a> ağı üzerinden ulaşır. Bunun için kendi Tailscale hesabınıza bir kez giriş yaparsınız; Synapse bu hesaba erişmez.</p>
-<ul><li>Tailscale'in koordinasyon sunucuları cihazlarınızın birbirini bulması için cihaz adı, IP adresi ve ağ anahtarı gibi bağlantı bilgilerini işler. Bu bilgiler <a href="https://tailscale.com/privacy-policy">Tailscale'in gizlilik politikasına</a> tabidir.</li><li>Cihazlar doğrudan bağlanamadığında trafik Tailscale'in aktarma (DERP) sunucularından geçebilir. Bu trafik WireGuard ile, içerik de ayrıca Synapse tarafından uçtan uca şifrelidir; aktarma sunucuları içeriği göremez.</li><li>Bu seçenek kapalıyken Tailscale hiç başlatılmaz.</li></ul>
+<ul>
+  <li>Tailscale'in koordinasyon sunucuları cihazlarınızın birbirini bulması için cihaz adı, IP adresi ve ağ anahtarı gibi bağlantı bilgilerini işler. Bu bilgiler <a href="https://tailscale.com/privacy-policy">Tailscale'in gizlilik politikasına</a> tabidir.</li>
+  <li>Cihazlar doğrudan bağlanamadığında trafik Tailscale'in aktarma (DERP) sunucularından geçebilir. Bu trafik WireGuard ile, içerik de ayrıca Synapse tarafından uçtan uca şifrelidir; aktarma sunucuları içeriği göremez.</li>
+  <li>Bu seçenek kapalıyken Tailscale hiç başlatılmaz.</li>
+</ul>
+</div>
+</section>
+<section id="en-3" lang="tr-TR">
 <h2>3. Hassas İzinler ve Kullanım Amaçları</h2>
+<div class="group">
 <p>Uygulamanın çalışması için gerekli olan hassas izinler yalnızca şu amaçlarla kullanılır:</p>
-<ul><li><b>Erişilebilirlik Servisi (Android):</b> Bilgisayarınız üzerinden telefonunuza gönderdiğiniz tıklama, kaydırma ve klavye hareketlerini uygulamak için kullanılır. Bu servis üzerinden herhangi bir kişisel bilginiz okunmaz veya kaydedilmez.</li><li><b>Ekran Kaydı (Android, Media Projection):</b> Telefonunuzun ekranını bilgisayarınıza yansıtmak için gereklidir. Görüntü doğrudan ve şifreli olarak bilgisayarınıza aktarılır.</li><li><b>Ekran Kaydı ve Erişilebilirlik (Mac):</b> Mac'teki bir pencereyi ya da ekranın tamamını telefonunuzda açmak ve telefondan gelen dokunma ve tuşları Mac'e uygulamak için kullanılır. Görüntü yalnızca sizin eşlediğiniz cihaza, siz istediğinizde gönderilir.</li><li><b>Ekran Yakalama ve Girdi (Windows):</b> Aynı amaçla, Windows'un ekran yakalama ve girdi özellikleri kullanılır; Windows bunun için ayrı bir izin sormaz. Aktarım sürerken görev çubuğundaki Synapse menüsünde görünür ve oradan bitirilebilir. İlk açılışta istenen yönetici onayı yalnızca güvenlik duvarında Synapse'e izin vermek içindir.</li><li><b>Bildirim Erişimi:</b> Telefonunuza gelen bildirimleri bilgisayarınızda görebilmeniz için gereklidir.</li><li><b>Telefon ve SMS İzinleri:</b> Gelen aramaları ve SMS'leri bilgisayarınıza iletmek ve bilgisayar üzerinden arama/SMS başlatabilmenizi sağlamak için kullanılır.</li><li><b>Kişiler, Fotoğraflar ve Dosyalar (Android):</b> Yalnızca eşlediğiniz iPhone, iPad, Mac ya da Windows bilgisayarda istediğinizde göstermek için okunur.</li></ul>
+<ul>
+  <li><b>Erişilebilirlik Servisi (Android):</b> Bilgisayarınız üzerinden telefonunuza gönderdiğiniz tıklama, kaydırma ve klavye hareketlerini uygulamak için kullanılır. Bu servis üzerinden herhangi bir kişisel bilginiz okunmaz veya kaydedilmez.</li>
+  <li><b>Ekran Kaydı (Android, Media Projection):</b> Telefonunuzun ekranını bilgisayarınıza yansıtmak için gereklidir. Görüntü doğrudan ve şifreli olarak bilgisayarınıza aktarılır.</li>
+  <li><b>Ekran Kaydı ve Erişilebilirlik (Mac):</b> Mac'teki bir pencereyi ya da ekranın tamamını telefonunuzda açmak ve telefondan gelen dokunma ve tuşları Mac'e uygulamak için kullanılır. Görüntü yalnızca sizin eşlediğiniz cihaza, siz istediğinizde gönderilir.</li>
+  <li><b>Ekran Yakalama ve Girdi (Windows):</b> Aynı amaçla, Windows'un ekran yakalama ve girdi özellikleri kullanılır; Windows bunun için ayrı bir izin sormaz. Aktarım sürerken görev çubuğundaki Synapse menüsünde görünür ve oradan bitirilebilir. İlk açılışta istenen yönetici onayı yalnızca güvenlik duvarında Synapse'e izin vermek içindir.</li>
+  <li><b>Bildirim Erişimi:</b> Telefonunuza gelen bildirimleri bilgisayarınızda görebilmeniz için gereklidir.</li>
+  <li><b>Telefon ve SMS İzinleri:</b> Gelen aramaları ve SMS'leri bilgisayarınıza iletmek ve bilgisayar üzerinden arama/SMS başlatabilmenizi sağlamak için kullanılır.</li>
+  <li><b>Kişiler, Fotoğraflar ve Dosyalar (Android):</b> Yalnızca eşlediğiniz iPhone, iPad, Mac ya da Windows bilgisayarda istediğinizde göstermek için okunur.</li>
+</ul>
+</div>
+</section>
+<section id="en-4" lang="tr-TR">
 <h2>4. Bilgisayar Parolası</h2>
+<div class="group">
 <p>macOS bir işlem için parola istediğinde bu uyarı telefonunuza gelir. Bilgisayar parolanızı telefonda kaydetmeyi seçerseniz parola yalnızca o cihazda, Android Keystore ya da iOS Keychain ile şifrelenmiş olarak saklanır ve her kullanımda parmak izi ya da Face ID ister. Parola yalnızca o anda, şifreli bağlantı üzerinden kendi Mac'inizdeki parola penceresine gönderilir; başka hiçbir yere iletilmez. Bu özellik yalnızca Mac'te vardır; Windows'un parola ve güvenlik pencereleri telefona gönderilmez.</p>
+</div>
+</section>
+<section id="en-5" lang="tr-TR">
 <h2>5. Akıllı Saatler</h2>
+<div class="group">
 <p>Apple Watch ve Galaxy Watch uygulamaları bilgisayara doğrudan bağlanmaz; komutlar, işletim sisteminin kendi şifreli saat–telefon kanalı üzerinden telefondaki Synapse'e, oradan da bilgisayara gider.</p>
+</div>
+</section>
+<section id="en-6" lang="tr-TR">
 <h2>6. Veri Güvenliği (Şifreleme)</h2>
+<div class="group">
 <p>Cihazlarınız arasındaki tüm iletişim, <b>ECDH anahtar değişimi ve AES-256-GCM</b> ile uçtan uca şifrelenir. Eşleştirme PIN'i ağda hiçbir biçimde gönderilmez (PAKE). Windows'ta bağlantı anahtarları Windows hesabınıza bağlı olarak (DPAPI) şifreli saklanır. Bu, ağdaki başka birinin veya bizim, aktarılan verileri görmemizin teknik olarak imkansız olduğu anlamına gelir.</p>
+</div>
+</section>
+<section id="en-7" lang="tr-TR">
 <h2>7. Üçüncü Taraf Paylaşımı</h2>
+<div class="group">
 <p>Verileriniz asla satılmaz, kiralanmaz veya reklam ağları dahil hiçbir üçüncü tarafla paylaşılmaz. Synapse içerisinde herhangi bir reklam kütüphanesi veya izleyici (tracker) bulunmaz. Tek istisna, sizin açtığınız ev dışından erişimde yukarıda anlatılan Tailscale bağlantı bilgileridir.</p>
+</div>
+</section>
+<section id="en-8" lang="tr-TR">
 <h2>8. Değişiklikler</h2>
+<div class="group">
 <p>Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Önemli bir değişiklik olması durumunda uygulama içerisinden sizi bilgilendireceğiz.</p>
+</div>
+</section>
+<section id="en-9" lang="tr-TR">
 <h2>İletişim</h2>
+<div class="group">
 <p>Gizlilikle ilgili herhangi bir sorunuz olursa bana GitHub üzerinden ulaşabilirsiniz: <a href="https://github.com/serkantkn">serkantkn</a></p>
 <p>*Bu uygulama bir geliştirici projesi olarak, kullanıcı güvenliği ve şeffaflık ön planda tutularak oluşturulmuştur.*</p>
-    </article>
-  </div>
+</div>
+</section>
+</div>
+</article>
+
+</div>
+</div>
+<section class="plot end" aria-hidden="true"><i class="edge" data-seed="46"></i></section>
 </main>
-<script src="../../assets/site.js?v=7"></script>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/iso.js?v=8"></script>
+<script src="../../assets/doc.js?v=8"></script>
 </body>
 </html>

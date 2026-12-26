@@ -5,73 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PocketFarm: sakin bir çiftlik oyunu · iPhone, iPad, Android, Mac — Serkan Tiken</title>
 <meta name="description" content="PocketFarm: el yapımı görünümlü, sakin bir çiftlik oyunu. Ek, biç, hayvanlarına bak, fırında ekmek pişir. iPhone, iPad ve Mac için App Store'da; Android için Google Play kapalı betası.">
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#A9C867">
 <meta property="og:title" content="PocketFarm — Cebinde küçük bir çiftlik">
 <meta property="og:image" content="https://serkantkn.github.io/assets/img/pocketfarm.jpg">
 <link rel="icon" href="../../assets/icons/pocketfarm.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7">
-<style>
-  body { --c: var(--farm); --c2: var(--farm-2); }
-  /* sky that runs through a day */
-  .sky { position: absolute; inset: 0; z-index: 0; }
-  .sky i { position: absolute; inset: 0; opacity: 0; animation: sky 32s linear infinite; }
-  .sky i:nth-child(1) { background: linear-gradient(180deg, #2c6fb8 0%, #7ec8ff 55%, #cdeccf 100%); animation-delay: 0s; }
-  .sky i:nth-child(2) { background: linear-gradient(180deg, #3a2a6b 0%, #e2706a 55%, #ffc27a 100%); animation-delay: -24s; }
-  .sky i:nth-child(3) { background: linear-gradient(180deg, #05081a 0%, #142a52 60%, #24406b 100%); animation-delay: -16s; }
-  .sky i:nth-child(4) { background: linear-gradient(180deg, #3d4f9a 0%, #f2a0a8 60%, #ffe0a8 100%); animation-delay: -8s; }
-  @keyframes sky { 0% { opacity: 0; } 6% { opacity: 1; } 25% { opacity: 1; } 31% { opacity: 0; } 100% { opacity: 0; } }
-  .sun { position: absolute; z-index: 1; width: 120px; height: 120px; border-radius: 50%; left: 50%; top: 50%; margin: -60px;
-    background: radial-gradient(circle, #fff6c8 0%, #ffd45e 45%, rgba(255,212,94,0) 70%);
-    animation: arc 32s linear infinite; }
-  @keyframes arc { from { transform: rotate(-100deg) translateY(-48vh) rotate(100deg); } to { transform: rotate(260deg) translateY(-48vh) rotate(-260deg); } }
-  .cloud { position: absolute; z-index: 1; opacity: .6; height: 38px; width: 140px; border-radius: 40px; background: rgba(255,255,255,.8); animation: cloud linear infinite; }
-  .cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
-  .cloud::before { width: 64px; height: 64px; left: 22px; top: -30px; }
-  .cloud::after { width: 48px; height: 48px; left: 70px; top: -20px; }
-  @keyframes cloud { from { transform: translateX(-200px); } to { transform: translateX(calc(100vw + 200px)); } }
-  .phero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; z-index: 1; background: linear-gradient(transparent, var(--bg)); }
-  .phero h1 { text-shadow: 0 6px 30px rgba(0,0,0,.35); }
-  .phero .lede { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
-  .phero .eyebrow { color: #fff; }
-  .phone { max-width: 520px; justify-self: center; }
-
-  /* living farm strip */
-  .meadow { position: relative; height: 260px; overflow: hidden; margin-top: -40px; z-index: 3;
-    background: radial-gradient(140% 90px at 50% 70px, #5f9e3a 98%, transparent 100%) 0 0 / 100% 100% no-repeat, linear-gradient(180deg, transparent 0, transparent 110px, #4f8a30 110px); }
-  .meadow::before { content: ""; position: absolute; inset: 40px 0 0 0; border-radius: 50% 50% 0 0 / 40px 40px 0 0; background: url(img/textures/grass.webp) repeat-x 0 0 / auto 160px; opacity: .55; }
-  .meadow .it { position: absolute; bottom: var(--b, 40px); left: var(--x); transform: scale(calc(var(--s, .62) * 1.3)); transform-origin: 50% 100%; }
-  .spr { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); background-repeat: no-repeat; background-size: calc(var(--w) * var(--f, 1) * 1px) calc(var(--h) * 1px); }
-  .spr.anim { animation: sprite calc(var(--f) / var(--fps) * 1s) steps(var(--f)) infinite; }
-  @keyframes sprite { to { background-position-x: calc(var(--w) * var(--f) * -1px); } }
-  .walker { position: absolute; bottom: var(--b, 30px); left: 0; animation: walk var(--dur, 30s) linear infinite; animation-delay: var(--delay, 0s); }
-  .walker.rtl { animation-name: walkback; }
-  @keyframes walk { from { transform: translateX(-180px) scale(.8); } to { transform: translateX(calc(100vw + 40px)) scale(.8); } }
-  @keyframes walkback { from { transform: translateX(calc(100vw + 40px)) scale(.8); } to { transform: translateX(-180px) scale(.8); } }
-  .flyer { position: absolute; top: 0; left: 0; animation: fly 18s linear infinite; }
-  @keyframes fly { 0% { transform: translate(-80px, 60px) scale(.7); } 100% { transform: translate(calc(100vw + 80px), -20px) scale(.7); } }
-  .meadow .it.bounce { animation: hop 2.4s var(--ease) infinite; }
-  @keyframes hop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
-
-  /* produce belt */
-  .belt { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .belt-track { display: flex; gap: 22px; width: max-content; animation: marquee 50s linear infinite; }
-  .belt-track img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); transition: transform .4s var(--spring); }
-  .belt-track img:hover { transform: scale(1.35) rotate(-8deg); }
-
-  /* level road */
-  .road { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: lv; }
-  .lv { position: relative; padding: 22px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); transition: transform .4s var(--spring), border-color .3s; }
-  .lv:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--c); }
-  .lv .n { font: 800 13px/1 var(--display); color: var(--c); letter-spacing: .1em; }
-  .lv h3 { font-size: 19px; margin: 10px 0 6px; }
-  .lv p { margin: 0; color: var(--muted); font-size: 14px; }
-  .lv img { position: absolute; right: 14px; top: 12px; width: 46px; height: 46px; object-fit: contain; }
-  @media (max-width: 900px) { .road { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .road { grid-template-columns: 1fr; } .meadow { height: 190px; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="page.css?v=8">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/projeler/pocketfarm/">
 <meta property="og:url" content="https://serkantkn.github.io/projeler/pocketfarm/">
@@ -86,225 +28,233 @@
 <!-- /seo -->
 </head>
 <body>
+<main id="icerik">
 
-<section class="phero">
-  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="sun" aria-hidden="true"></div>
-  <div class="cloud" aria-hidden="true" style="top:16%;animation-duration:70s;animation-delay:-20s"></div>
-  <div class="cloud" aria-hidden="true" style="top:30%;animation-duration:95s;animation-delay:-60s;scale:.7"></div>
-  <div class="cloud" aria-hidden="true" style="top:9%;animation-duration:120s;animation-delay:-5s;scale:.5;opacity:.7"></div>
-  <div class="wrap">
-    <div class="phero-grid">
-      <div>
-        <div class="app-id reveal"><img src="../../assets/icons/pocketfarm.png" alt="">
-          <span class="chip hot pulse" style="--c:#fff"><span lang="tr">App Store ve Mac App Store'da yayında · Android'de kapalı beta</span><span lang="en">Out on the App Store and Mac App Store · closed beta on Android</span></span></div>
-        <h1 class="h-xl split">PocketFarm</h1>
-        <p class="lede reveal" style="--d:.4s;font-size:clamp(22px,2.6vw,30px);font-weight:600"><span lang="tr">Cebinde küçük bir çiftlik.</span><span lang="en">A small farm in your pocket.</span></p>
-        <p class="lede reveal" style="--d:.5s"><span lang="tr">Toprağı sür, tohum ek, hayvanlarına bak, fırında ekmek pişir. Köylüler kapına gelir, akşam olunca fenerler yanar. Acele yok, reklam yok; çiftliğin sen yokken de yavaş yavaş büyür.</span><span lang="en">Till the soil, plant seeds, look after your animals, bake bread. Villagers come to your gate and lamps light up in the evening. No rush and no ads; your farm keeps growing slowly while you are away.</span></p>
-        <div class="btns reveal" style="--d:.65s">
-          <a class="btn" href="#indir" data-magnet><span lang="tr">Ücretsiz indir</span><span lang="en">Download free</span> <span class="arr">↓</span></a>
-          <a class="btn ghost" href="https://apps.apple.com/app/id6829665730" data-magnet style="color:#fff"> <span lang="tr">App Store'da indir</span><span lang="en">Download on the App Store</span></a>
-          <a class="btn ghost" href="#ozellikler" data-magnet style="color:#fff"><span lang="tr">Neler var?</span><span lang="en">What's inside?</span></a>
-        </div>
+<section class="play" id="oyna">
+  <h1 class="name">PocketFarm</h1>
+  <canvas id="soil" aria-hidden="true"></canvas>
+  <canvas id="farm" tabindex="0" role="application" aria-labelledby="farm-name" aria-describedby="farm-keys"></canvas>
+  <p class="sr" id="farm-name"><span lang="tr">Oynanabilir küçük çiftlik</span><span lang="en">A small farm you can play</span></p>
+  <p class="sr" id="farm-keys"><span lang="tr">Ok tuşlarıyla karo seç, Enter ile seçili aleti kullan.</span><span lang="en">Pick a tile with the arrow keys, press Enter to use the selected tool.</span></p>
+  <div class="say">
+    <p class="lede"><span lang="tr">Cebinde küçük bir çiftlik</span><span lang="en">A small farm in your pocket</span></p>
+    <p><span lang="tr">App Store ve Mac App Store'da ücretsiz, Android'de kapalı betada.</span><span lang="en">Free on the App Store and Mac App Store, in closed beta on Android.</span></p>
+    <div class="acts">
+      <a class="btn" href="https://apps.apple.com/app/id6829665730"><span lang="tr">App Store'da indir</span><span lang="en">Download on the App Store</span></a>
+      <a class="btn cream" href="beta.html"><span lang="tr">Android betasına katıl</span><span lang="en">Join the Android beta</span></a>
+      <a class="go" href="#indir"><span lang="tr">Mac ve Android için gerekenler</span><span lang="en">Mac and Android requirements</span></a>
+    </div>
+  </div>
+  <div class="tag" id="tag" role="status" hidden><b></b><span></span></div>
+  <div class="bar">
+    <div class="seeds" id="seeds" role="group" aria-labelledby="seeds-name" hidden><span class="sr" id="seeds-name"><span lang="tr">Tohum seç</span><span lang="en">Choose a seed</span></span>
+    <button type="button" data-seed="wheat" aria-pressed="true"><img src="img/scene/item_wheat.webp" alt="" width="119" height="210"><span class="sr"><span lang="tr">Buğday</span><span lang="en">Wheat</span></span></button>
+    <button type="button" data-seed="carrot" aria-pressed="false"><img src="img/scene/item_carrot.webp" alt="" width="195" height="210"><span class="sr"><span lang="tr">Havuç</span><span lang="en">Carrot</span></span></button>
+    <button type="button" data-seed="corn" aria-pressed="false"><img src="img/scene/item_corn.webp" alt="" width="209" height="176"><span class="sr"><span lang="tr">Mısır</span><span lang="en">Corn</span></span></button>
+    <button type="button" data-seed="sunflower" aria-pressed="false"><img src="img/scene/item_sunflower.webp" alt="" width="196" height="208"><span class="sr"><span lang="tr">Ayçiçeği</span><span lang="en">Sunflower</span></span></button>
+    <button type="button" data-seed="strawberry" aria-pressed="false"><img src="img/scene/item_strawberry.webp" alt="" width="160" height="204"><span class="sr"><span lang="tr">Çilek</span><span lang="en">Strawberry</span></span></button>
+    <button type="button" data-seed="tomato" aria-pressed="false"><img src="img/scene/item_tomato.webp" alt="" width="204" height="190"><span class="sr"><span lang="tr">Domates</span><span lang="en">Tomato</span></span></button>
+    <button type="button" data-seed="pumpkin" aria-pressed="false"><img src="img/scene/item_pumpkin.webp" alt="" width="172" height="188"><span class="sr"><span lang="tr">Balkabağı</span><span lang="en">Pumpkin</span></span></button>
+    <button type="button" data-seed="cabbage" aria-pressed="false"><img src="img/scene/item_cabbage.webp" alt="" width="176" height="141"><span class="sr"><span lang="tr">Lahana</span><span lang="en">Cabbage</span></span></button>
+    </div>
+    <div class="plank">
+      <p class="how"><span lang="tr">Bir alet seç, sonra tarlaya dokun</span><span lang="en">Pick a tool, then tap the field</span></p>
+      <div class="pit store" id="store" aria-hidden="true"><img src="img/scene/ui_silo.webp" alt="" width="67" height="132"><span class="got"></span></div>
+      <div class="tools" id="tools" role="group" aria-labelledby="tools-name"><span class="sr" id="tools-name"><span lang="tr">Aletler</span><span lang="en">Tools</span></span>
+      <button class="tool" type="button" data-tool="look" aria-pressed="false"><img src="img/scene/ui_inspect.webp" alt="" width="132" height="71"><span lang="tr">Bak</span><span lang="en">Inspect</span></button>
+      <button class="tool" type="button" data-tool="till" aria-pressed="false"><img src="img/scene/ui_till.webp" alt="" width="132" height="70"><span lang="tr">Sür</span><span lang="en">Till</span></button>
+      <button class="tool" type="button" data-tool="plant" aria-pressed="false"><img src="img/scene/ui_plant.webp" alt="" width="98" height="132"><span lang="tr">Ek</span><span lang="en">Plant</span></button>
+      <button class="tool" type="button" data-tool="water" aria-pressed="false"><img src="img/scene/ui_water.webp" alt="" width="132" height="63"><span lang="tr">Sula</span><span lang="en">Water</span></button>
+      <button class="tool" type="button" data-tool="harvest" aria-pressed="true"><img src="img/scene/ui_harvest.webp" alt="" width="129" height="132"><span lang="tr">Hasat</span><span lang="en">Harvest</span></button>
       </div>
-      <div class="phone reveal zoom" style="--d:.3s">
-        <div class="device float" data-tilt="10"><img lang="tr" src="img/tr/01-farm.webp" alt="PocketFarm çiftliği, iPhone" data-zoom><img lang="en" src="img/en/01-farm.webp" alt="A PocketFarm farm on iPhone" data-zoom></div>
+      <div class="pit hour"><label for="hour" class="sr"><span lang="tr">Günün saati</span><span lang="en">Time of day</span></label><input type="range" id="hour" min="0" max="1435" step="5" value="780"><button type="button" id="now"><span class="sr"><span lang="tr">Şu anki saate dön:</span><span lang="en">Back to the current time:</span> </span><b id="clock">13:00</b></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="life" id="ozellikler">
+  <svg class="ground" id="ground" aria-hidden="true"></svg>
+  <div class="open">
+    <h2><span lang="tr">Oyunda neler var</span><span lang="en">What's in the game</span></h2>
+    <p class="tell"><span lang="tr">Toprağı sür, tohum ek, hayvanlarına bak, fırında ekmek pişir. Köylüler kapına gelir, akşam olunca fenerler yanar. Kimse seni acele ettirmez, reklam da çıkmaz; çiftliğin sen yokken de yavaş yavaş büyür.</span><span lang="en">Till the soil, plant seeds, look after your animals, bake bread. Villagers come to your gate and lamps light up in the evening. Nobody hurries you and there are no ads; your farm keeps growing slowly while you are away.</span></p>
+    <p><span lang="tr">Oyunda 32 seviye, 65'ten fazla ürün ve yemek var; 6&nbsp;dilde oynanıyor.</span><span lang="en">The game has 32 levels and more than 65 goods and dishes, and it speaks 6 languages.</span></p>
+  </div>
+
+  <div class="t t-crop">
+    <div class="txt">
+      <h3><span lang="tr">Ek, sula, biç</span><span lang="en">Plant, water, harvest</span></h3>
+      <p><span lang="tr">Tarlanı sür, tohumu ek. Yağmur susuz ekinleri kendisi sular, fıskiye kurarsan hiç kurumazlar. Biçtiğin toprak yorulur; yeniden sürmek bedava.</span><span lang="en">Till your field and sow. Rain waters thirsty crops by itself, and with a sprinkler they never dry out. Harvested soil gets tired; tilling it again is free.</span></p>
+    </div>
+    <canvas id="rows" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="t t-beasts">
+    <div class="txt">
+      <h3><span lang="tr">Hayvanların</span><span lang="en">Your animals</span></h3>
+      <p><span lang="tr">Tavuk, inek, koyun, keçi, ördek, domuz ve arılar. Besledikçe ürün verirler; evlerini temiz tutarsan daha mutlu olurlar.</span><span lang="en">Chickens, cows, sheep, goats, ducks, pigs and bees. Feed them and they produce; keep their homes clean and they're happier.</span></p>
+    </div>
+    <div class="herd" id="herd" data-pause>
+      <img class="pen" src="img/scene/pen_back.webp" alt="" width="1988" height="1214" loading="lazy">
+      <img class="house" src="img/scene/object_coop.webp" alt="" width="600" height="505" loading="lazy">
+      <button type="button" class="beast cow"><span class="sr"><span lang="tr">İneği okşa</span><span lang="en">Pet the cow</span></span><span class="b"><img class="one" src="img/scene/animal_cow_idle_sw_00.webp" alt="" width="537" height="421" loading="lazy"><img class="two" src="img/scene/animal_cow_eat_sw_02.webp" alt="" width="537" height="421" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast sheep"><span class="sr"><span lang="tr">Koyunu okşa</span><span lang="en">Pet the sheep</span></span><span class="b"><img class="one" src="img/scene/animal_sheep_idle_se_00.webp" alt="" width="452" height="380" loading="lazy"><img class="two" src="img/scene/animal_sheep_eat_se_02.webp" alt="" width="452" height="380" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast goat"><span class="sr"><span lang="tr">Keçiyi okşa</span><span lang="en">Pet the goat</span></span><span class="b"><img class="one" src="img/scene/animal_goat_idle_sw_00.webp" alt="" width="406" height="350" loading="lazy"><img class="two" src="img/scene/animal_goat_eat_sw_02.webp" alt="" width="406" height="350" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast pig"><span class="sr"><span lang="tr">Domuzu okşa</span><span lang="en">Pet the pig</span></span><span class="b"><img class="one" src="img/scene/animal_pig_idle_se_00.webp" alt="" width="461" height="328" loading="lazy"><img class="two" src="img/scene/animal_pig_happy_se_02.webp" alt="" width="461" height="328" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast duck"><span class="sr"><span lang="tr">Ördeği okşa</span><span lang="en">Pet the duck</span></span><span class="b"><img class="one" src="img/scene/animal_duck_idle_se_00.webp" alt="" width="473" height="383" loading="lazy"><img class="two" src="img/scene/animal_duck_eat_se_02.webp" alt="" width="473" height="383" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast hen"><span class="sr"><span lang="tr">Tavuğu okşa</span><span lang="en">Pet the chicken</span></span><span class="b"><img class="one" src="img/scene/animal_chicken_idle_sw_00.webp" alt="" width="436" height="366" loading="lazy"><img class="two" src="img/scene/animal_chicken_eat_sw_02.webp" alt="" width="436" height="366" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <button type="button" class="beast hen2"><span class="sr"><span lang="tr">Tavuğu okşa</span><span lang="en">Pet the chicken</span></span><span class="b"><img class="one" src="img/scene/animal_chicken_idle_se_00.webp" alt="" width="425" height="367" loading="lazy"><img class="two" src="img/scene/animal_chicken_eat_se_02.webp" alt="" width="425" height="367" loading="lazy"></span><img class="hrt" src="img/scene/ui_heart.webp" alt="" width="132" height="116" loading="lazy"></button>
+      <img class="pen front" src="img/scene/pen_front.webp" alt="" width="1988" height="1214" loading="lazy">
+    </div>
+    <span class="bees" data-pause><img src="img/scene/object_beehive.webp" alt="" width="474" height="390" loading="lazy"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="t t-oven">
+    <div class="txt">
+      <h3><span lang="tr">Fırından sofraya</span><span lang="en">From oven to table</span></h3>
+      <p><span lang="tr">Fırın, mandıra, pastane, mutfak, reçel kazanı… Ham ürünü işle, siparişleri yetiştir. Menemen de var.</span><span lang="en">Bakery, dairy, pastry shop, kitchen, jam kettle… Process raw goods and fill orders. There's even menemen.</span></p>
+    </div>
+    <div class="oven" id="oven" data-pause aria-hidden="true"><img class="house" src="img/scene/object_bakery.webp" alt="" width="1240" height="1018" loading="lazy"><i class="puff"></i><i class="puff"></i><i class="puff"></i><i class="puff"></i>
+      <div class="table"><svg viewBox="0 0 660 400" aria-hidden="true"><path fill="#4B2A13" opacity=".28" d="M60 330 180 390 700 130 600 80z"/><path fill="#5E3719" d="M28 292h22v62l-22-11zM124 340h24v60l-24-12zM616 96h22v62l-22 11z"/><path fill="#6F431F" d="M10 270 130 330v30L10 300z"/><path fill="#8B5730" d="M130 330 650 70v30L130 360z"/><path fill="#B98650" d="M10 270 530 10l120 60-520 260z"/><path fill="none" stroke="#9A6A39" stroke-width="3" d="M40 285 560 25M70 300 590 40M100 315 620 55"/></svg><img class="f" src="img/scene/item_simit.webp" alt="" width="192" height="134" loading="lazy" style="left:74%;bottom:82%;width:14%"><img class="f" src="img/scene/item_cheese.webp" alt="" width="176" height="168" loading="lazy" style="left:62%;bottom:69%;width:14%"><img class="f" src="img/scene/item_fish_soup.webp" alt="" width="165" height="149" loading="lazy" style="left:52%;bottom:59%;width:14%"><img class="f" src="img/scene/item_cake.webp" alt="" width="210" height="190" loading="lazy" style="left:39%;bottom:48%;width:17%"><img class="f" src="img/scene/item_strawberry_jam.webp" alt="" width="140" height="161" loading="lazy" style="left:30%;bottom:41%;width:11%"><img class="f" src="img/scene/item_menemen.webp" alt="" width="210" height="83" loading="lazy" style="left:14%;bottom:30%;width:20%"><img class="f" src="img/scene/item_bread.webp" alt="" width="210" height="104" loading="lazy" style="left:6%;bottom:17%;width:20%"></div>
+    </div>
+  </div>
+
+  <div class="t t-village">
+    <div class="txt">
+      <h3><span lang="tr">Köy hayatı</span><span lang="en">Village life</span></h3>
+      <p><span lang="tr">Kapına köylüler gelir, yoldan geçen kamyon yük ister, köy panosunda küçük hikâyeler birikir. Haftada bir panayır, her mevsim bir şenlik.</span><span lang="en">Villagers come to your gate, a passing truck wants cargo, little stories pile up on the village board. A fair every week, a festival every season.</span></p>
+    </div>
+    <div class="square" id="village" aria-hidden="true"></div>
+  </div>
+  <img class="deco d1" src="img/scene/object_tree.webp" alt="" width="336" height="354" loading="lazy"><img class="deco d2" src="img/scene/object_apple_tree_fruit.webp" alt="" width="330" height="334" loading="lazy"><img class="deco d3" src="img/scene/object_hay_bales.webp" alt="" width="260" height="224" loading="lazy"><img class="deco d4" src="img/scene/object_flowers.webp" alt="" width="284" height="204" loading="lazy"><img class="deco d5" src="img/scene/object_tree.webp" alt="" width="336" height="354" loading="lazy">
+</section>
+
+<section class="plot sky">
+  <i class="edge" data-seed="12"></i>
+  <div class="isles" id="weather" aria-hidden="true"></div>
+  <div class="wrap in">
+    <div class="txt">
+      <h3><span lang="tr">Gün ışığı, hava ve mevsimler</span><span lang="en">Daylight, weather and seasons</span></h3>
+      <p><span lang="tr">Gün ışığı senin saatini izler: akşam fenerler yanar, gece ateş böcekleri çıkar. Her günün kendi havası var: açık, bulutlu, yağmurlu ya da karlı.</span><span lang="en">Daylight follows your clock: lamps at dusk, fireflies at night. Every day has its own weather: clear, cloudy, rainy or snowy.</span></p>
+      <p><span lang="tr">Kışın çiftlik karla kaplanır, ağaçlar çıplak kalır; değirmenin kanatları döner, ağaçlar rüzgârda sallanır, kargalar tarlana dadanır.</span><span lang="en">In winter the farm turns white and trees go bare; mill sails turn, trees sway in the wind, and crows go after your field.</span></p>
+    </div>
+    <div class="back" id="away">
+      <div class="panel">
+        <img class="home" src="img/scene/ui_home.webp" alt="" width="459" height="339" loading="lazy">
+        <h3 class="ribbon"><span><span lang="tr">Sen yokken de</span><span lang="en">While you're away</span></span></h3>
+        <p><span lang="tr">Oyun kapalıyken zaman işlemeye devam eder. Ürünler hazır olunca haber verir; uzun bir aradan sonra seni bir özet ve küçük bir hediye karşılar.</span><span lang="en">Time keeps running when the game is closed. You're told when goods are ready, and after a long break a summary and a small gift await.</span></p>
+        <button type="button" class="gift" id="gift"><img src="img/scene/ui_gift.webp" alt="" width="198" height="200" loading="lazy"><img class="c" src="img/scene/ui_coin.webp" alt="" width="131" height="132" loading="lazy"><img class="c" src="img/scene/ui_coin.webp" alt="" width="131" height="132" loading="lazy"><img class="c" src="img/scene/ui_coin.webp" alt="" width="131" height="132" loading="lazy"><img class="c" src="img/scene/ui_coin.webp" alt="" width="131" height="132" loading="lazy"><img class="c" src="img/scene/ui_coin.webp" alt="" width="131" height="132" loading="lazy"><span class="sr"><span lang="tr">Hediyeyi aç</span><span lang="en">Open the gift</span></span></button>
       </div>
     </div>
   </div>
 </section>
 
-<div class="meadow" id="meadow" data-pause aria-hidden="true"></div>
-
-<section class="section" style="padding-top:60px">
-  <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><b data-count="32">32</b><span lang="tr">seviye</span><span lang="en">levels</span></div>
-      <div class="stat"><b data-count="65" data-suffix="+">65+</b><span lang="tr">ürün ve yemek</span><span lang="en">goods and dishes</span></div>
-      <div class="stat"><b data-count="6">6</b><span lang="tr">dil</span><span lang="en">languages</span></div>
-      <div class="stat"><b data-count="0">0</b><span lang="tr">reklam</span><span lang="en">ads</span></div>
+<section class="plot goods">
+  <i class="edge" data-seed="6"></i>
+  <div class="market">
+    <i class="lane" aria-hidden="true"></i>
+    <div class="sign">
+      <h2><span lang="tr">Ürünler ve yemekler</span><span lang="en">Goods and dishes</span></h2>
+      <p><span lang="tr">Raftan bir şey seç, kamyona yüklensin. Kasa dolunca yola çıkar.</span><span lang="en">Pick something from the shelves and it goes on the truck. Once the bed is full, it drives off.</span></p>
+    </div>
+    <div class="track" id="track" aria-hidden="true"><div class="dock"><div class="truck" id="truck"><img src="img/scene/world_truck.webp" alt="" width="776" height="487" loading="lazy"><div class="bed"></div></div></div></div>
+    <div class="stall" id="belt">
+      <div class="awning" aria-hidden="true"></div>
+      <ul class="shelf s1"><li><button type="button" class="good"><img src="img/scene/item_wheat.webp" alt="" width="119" height="210" loading="lazy"><span lang="tr">Buğday</span><span lang="en">Wheat</span></button></li><li><button type="button" class="good"><img src="img/scene/item_carrot.webp" alt="" width="195" height="210" loading="lazy"><span lang="tr">Havuç</span><span lang="en">Carrot</span></button></li><li><button type="button" class="good"><img src="img/scene/item_corn.webp" alt="" width="209" height="176" loading="lazy"><span lang="tr">Mısır</span><span lang="en">Corn</span></button></li><li><button type="button" class="good"><img src="img/scene/item_tomato.webp" alt="" width="204" height="190" loading="lazy"><span lang="tr">Domates</span><span lang="en">Tomato</span></button></li><li><button type="button" class="good"><img src="img/scene/item_strawberry.webp" alt="" width="160" height="204" loading="lazy"><span lang="tr">Çilek</span><span lang="en">Strawberry</span></button></li><li><button type="button" class="good"><img src="img/scene/item_pumpkin.webp" alt="" width="172" height="188" loading="lazy"><span lang="tr">Balkabağı</span><span lang="en">Pumpkin</span></button></li><li><button type="button" class="good"><img src="img/scene/item_apple.webp" alt="" width="204" height="221" loading="lazy"><span lang="tr">Elma</span><span lang="en">Apple</span></button></li><li><button type="button" class="good"><img src="img/scene/item_cotton.webp" alt="" width="169" height="177" loading="lazy"><span lang="tr">Pamuk</span><span lang="en">Cotton</span></button></li></ul><ul class="shelf s2"><li><button type="button" class="good"><img src="img/scene/item_egg.webp" alt="" width="144" height="174" loading="lazy"><span lang="tr">Yumurta</span><span lang="en">Egg</span></button></li><li><button type="button" class="good"><img src="img/scene/item_turkey_egg.webp" alt="" width="194" height="205" loading="lazy"><span lang="tr">Hindi yumurtası</span><span lang="en">Turkey egg</span></button></li><li><button type="button" class="good"><img src="img/scene/item_milk.webp" alt="" width="95" height="210" loading="lazy"><span lang="tr">Süt</span><span lang="en">Milk</span></button></li><li><button type="button" class="good"><img src="img/scene/item_butter.webp" alt="" width="210" height="140" loading="lazy"><span lang="tr">Tereyağı</span><span lang="en">Butter</span></button></li><li><button type="button" class="good"><img src="img/scene/item_cheese.webp" alt="" width="176" height="168" loading="lazy"><span lang="tr">Peynir</span><span lang="en">Cheese</span></button></li><li><button type="button" class="good"><img src="img/scene/item_goat_cheese.webp" alt="" width="196" height="148" loading="lazy"><span lang="tr">Keçi peyniri</span><span lang="en">Goat cheese</span></button></li><li><button type="button" class="good"><img src="img/scene/item_honey.webp" alt="" width="144" height="173" loading="lazy"><span lang="tr">Bal</span><span lang="en">Honey</span></button></li><li><button type="button" class="good"><img src="img/scene/item_wool.webp" alt="" width="151" height="148" loading="lazy"><span lang="tr">Yün</span><span lang="en">Wool</span></button></li></ul><ul class="shelf s3"><li><button type="button" class="good"><img src="img/scene/item_bread.webp" alt="" width="210" height="104" loading="lazy"><span lang="tr">Ekmek</span><span lang="en">Bread</span></button></li><li><button type="button" class="good"><img src="img/scene/item_simit.webp" alt="" width="192" height="134" loading="lazy"><span lang="tr">Simit</span><span lang="en">Simit</span></button></li><li><button type="button" class="good"><img src="img/scene/item_cookie.webp" alt="" width="147" height="135" loading="lazy"><span lang="tr">Kurabiye</span><span lang="en">Cookies</span></button></li><li><button type="button" class="good"><img src="img/scene/item_cake.webp" alt="" width="210" height="190" loading="lazy"><span lang="tr">Pasta</span><span lang="en">Cake</span></button></li><li><button type="button" class="good"><img src="img/scene/item_apple_pie.webp" alt="" width="202" height="121" loading="lazy"><span lang="tr">Elmalı turta</span><span lang="en">Apple pie</span></button></li><li><button type="button" class="good"><img src="img/scene/item_menemen.webp" alt="" width="210" height="83" loading="lazy"><span lang="tr">Menemen</span><span lang="en">Menemen</span></button></li><li><button type="button" class="good"><img src="img/scene/item_fish_soup.webp" alt="" width="165" height="149" loading="lazy"><span lang="tr">Balık çorbası</span><span lang="en">Fish soup</span></button></li><li><button type="button" class="good"><img src="img/scene/item_grilled_fish.webp" alt="" width="210" height="108" loading="lazy"><span lang="tr">Balık ızgara</span><span lang="en">Grilled fish</span></button></li><li><button type="button" class="good"><img src="img/scene/item_tea_tray.webp" alt="" width="210" height="109" loading="lazy"><span lang="tr">Çay tepsisi</span><span lang="en">Tea tray</span></button></li><li><button type="button" class="good"><img src="img/scene/item_maras_ice_cream.webp" alt="" width="202" height="106" loading="lazy"><span lang="tr">Maraş dondurması</span><span lang="en">Maraş ice cream</span></button></li></ul><ul class="shelf s4"><li><button type="button" class="good"><img src="img/scene/item_strawberry_jam.webp" alt="" width="140" height="161" loading="lazy"><span lang="tr">Çilek reçeli</span><span lang="en">Strawberry jam</span></button></li><li><button type="button" class="good"><img src="img/scene/item_cherry_jam.webp" alt="" width="144" height="168" loading="lazy"><span lang="tr">Kiraz reçeli</span><span lang="en">Cherry jam</span></button></li><li><button type="button" class="good"><img src="img/scene/item_molasses.webp" alt="" width="124" height="193" loading="lazy"><span lang="tr">Pekmez</span><span lang="en">Grape molasses</span></button></li><li><button type="button" class="good"><img src="img/scene/item_sunflower_oil.webp" alt="" width="104" height="210" loading="lazy"><span lang="tr">Ayçiçek yağı</span><span lang="en">Sunflower oil</span></button></li><li><button type="button" class="good"><img src="img/scene/item_olive_oil.webp" alt="" width="91" height="210" loading="lazy"><span lang="tr">Zeytinyağı</span><span lang="en">Olive oil</span></button></li><li><button type="button" class="good"><img src="img/scene/item_truffle_oil.webp" alt="" width="75" height="210" loading="lazy"><span lang="tr">Trüf yağı</span><span lang="en">Truffle oil</span></button></li><li><button type="button" class="good"><img src="img/scene/item_sweater.webp" alt="" width="210" height="123" loading="lazy"><span lang="tr">Kazak</span><span lang="en">Sweater</span></button></li><li><button type="button" class="good"><img src="img/scene/item_angora_beret.webp" alt="" width="184" height="194" loading="lazy"><span lang="tr">Angora bere</span><span lang="en">Angora beanie</span></button></li><li><button type="button" class="good"><img src="img/scene/item_pillow.webp" alt="" width="160" height="155" loading="lazy"><span lang="tr">Yastık</span><span lang="en">Pillow</span></button></li><li><button type="button" class="good"><img src="img/scene/item_quilt.webp" alt="" width="146" height="147" loading="lazy"><span lang="tr">Yorgan</span><span lang="en">Quilt</span></button></li><li><button type="button" class="good"><img src="img/scene/item_pestemal.webp" alt="" width="174" height="137" loading="lazy"><span lang="tr">Peştamal</span><span lang="en">Peshtemal towel</span></button></li></ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="ozellikler" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Neler var</span><span lang="en">What's inside</span></p>
-      <h2 class="h-l split"><span lang="tr">Küçük bir çiftlik, kocaman bir dünya</span><span lang="en">A small farm, a whole world</span></h2>
+<section class="plot levels" id="seviyeler">
+  <i class="edge" data-seed="17"></i>
+  <div class="wrap in">
+    <div class="head">
+      <h2><span lang="tr">1. seviyeden 32. seviyeye</span><span lang="en">From level&nbsp;1 to level&nbsp;32</span></h2>
+      <p><span lang="tr">Her seviye yeni bir şey açar. Çiftliğin de seninle büyür: göletin çevresindeki parselleri alarak arazini genişletirsin.</span><span lang="en">Every level unlocks something new. Your farm grows with you: buy the plots around the pond to expand your land.</span></p>
     </div>
-    <div class="feats" data-stagger=".08">
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/ui_plant.webp" alt=""></div><h3><span lang="tr">Ek, sula, biç</span><span lang="en">Plant, water, harvest</span></h3><p><span lang="tr">Tarlanı sür, tohumu ek. Yağmur susuz ekinleri kendisi sular, fıskiye kurarsan hiç kurumazlar. Biçtiğin toprak yorulur; yeniden sürmek bedava.</span><span lang="en">Till your field and sow. Rain waters thirsty crops by itself, and with a sprinkler they never dry out. Harvested soil gets tired; tilling it again is free.</span></p></div>
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/ui_heart.webp" alt=""></div><h3><span lang="tr">Hayvanların</span><span lang="en">Your animals</span></h3><p><span lang="tr">Tavuk, inek, koyun, keçi, ördek, domuz ve arılar. Besledikçe ürün verirler; evlerini temiz tutarsan daha mutlu olurlar.</span><span lang="en">Chickens, cows, sheep, goats, ducks, pigs and bees. Feed them and they produce; keep their homes clean and they're happier.</span></p></div>
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/item_bread.webp" alt=""></div><h3><span lang="tr">Fırından sofraya</span><span lang="en">From oven to table</span></h3><p><span lang="tr">Fırın, mandıra, pastane, mutfak, reçel kazanı… Ham ürünü işle, siparişleri yetiştir. Menemen de var.</span><span lang="en">Bakery, dairy, pastry shop, kitchen, jam kettle… Process raw goods and fill orders. There's even menemen.</span></p></div>
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/ui_orders.webp" alt=""></div><h3><span lang="tr">Köy hayatı</span><span lang="en">Village life</span></h3><p><span lang="tr">Kapına köylüler gelir, yoldan geçen kamyon yük ister, köy panosunda küçük hikâyeler birikir. Haftada bir panayır, her mevsim bir şenlik.</span><span lang="en">Villagers come to your gate, a passing truck wants cargo, little stories pile up on the village board. A fair every week, a festival every season.</span></p></div>
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/ui_storm.webp" alt=""></div><h3><span lang="tr">Yaşayan dünya</span><span lang="en">A living world</span></h3><p><span lang="tr">Gün ışığı senin saatini izler: akşam fenerler yanar, gece ateş böcekleri çıkar. Her günün kendi havası var: açık, bulutlu, yağmurlu ya da karlı. Kışın çiftlik karla kaplanır, ağaçlar çıplak kalır; değirmenin kanatları döner, ağaçlar rüzgârda sallanır, kargalar tarlana dadanır.</span><span lang="en">Daylight follows your clock: lamps at dusk, fireflies at night. Every day has its own weather: clear, cloudy, rainy or snowy. In winter the farm turns white and trees go bare; mill sails turn, trees sway in the wind, and crows go after your field.</span></p></div>
-      <div class="feat reveal"><div class="ico"><img src="img/sprites/ui_gift.webp" alt=""></div><h3><span lang="tr">Sen yokken de</span><span lang="en">While you're away</span></h3><p><span lang="tr">Oyun kapalıyken zaman işlemeye devam eder. Ürünler hazır olunca haber verir; uzun bir aradan sonra seni bir özet ve küçük bir hediye karşılar.</span><span lang="en">Time keeps running when the game is closed. You're told when goods are ready, and after a long break a summary and a small gift await.</span></p></div>
+    <ol class="way" id="way">
+      
+      <li class="stop" style="--i:1"><div class="art a1"><img src="img/scene/object_coop.webp" alt="" width="600" height="505" style="left:0%;bottom:18%;width:70%" loading="lazy"><img src="img/scene/crop_wheat_s3.webp" alt="" width="290" height="226" style="left:52%;bottom:2%;width:34%" loading="lazy"><img src="img/scene/crop_wheat_s3.webp" alt="" width="290" height="226" style="left:70%;bottom:12%;width:34%" loading="lazy"><img src="img/scene/animal_chicken_eat_se_02.webp" alt="" width="425" height="367" style="left:30%;bottom:0%;width:17%" loading="lazy"></div><div class="post"><b class="star">1</b><h3><span lang="tr">Buğday ve tavuk</span><span lang="en">Wheat and chickens</span></h3></div><p><span lang="tr">Her şey bir tarla ve bir kümesle başlar.</span><span lang="en">It all starts with a field and a coop.</span></p></li>
+      <li class="stop" style="--i:2"><div class="art a2"><img src="img/scene/object_stable.webp" alt="" width="760" height="603" style="left:12%;bottom:8%;width:88%" loading="lazy"><img src="img/scene/animal_cow_idle_sw_00.webp" alt="" width="537" height="421" style="left:0%;bottom:0%;width:34%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">İnek, ahır, fırın</span><span lang="en">Cows, stable, bakery</span></h3></div><p><span lang="tr">Süt gelir, ekmek fırından çıkar, yem değirmeni döner.</span><span lang="en">Milk arrives, bread comes out of the oven, the feed mill turns.</span></p></li>
+      <li class="stop" style="--i:3"><div class="art a3"><img src="img/scene/object_dairy.webp" alt="" width="680" height="518" style="left:0%;bottom:0%;width:86%" loading="lazy"><img src="img/scene/item_cake.webp" alt="" width="210" height="190" style="left:80%;bottom:8%;width:20%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">Mandıra ve pastane</span><span lang="en">Dairy and pastry shop</span></h3></div><p><span lang="tr">Peynir, tereyağı, kek ve kurabiye.</span><span lang="en">Cheese, butter, cake and cookies.</span></p></li>
+      <li class="stop" style="--i:4"><div class="art a4"><img src="img/scene/object_sheep_pen.webp" alt="" width="511" height="398" style="left:18%;bottom:14%;width:74%" loading="lazy"><img src="img/scene/animal_sheep_eat_se_02.webp" alt="" width="452" height="380" style="left:0%;bottom:0%;width:30%" loading="lazy"><img src="img/scene/item_sweater.webp" alt="" width="210" height="123" style="left:70%;bottom:0%;width:17%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">Koyun ve ağıl</span><span lang="en">Sheep and pen</span></h3></div><p><span lang="tr">Yün, dokuma tezgâhında kazağa dönüşür.</span><span lang="en">Wool becomes a sweater on the loom.</span></p></li>
+      <li class="stop" style="--i:5"><div class="art a5"><img src="img/scene/crop_sunflower_s3.webp" alt="" width="260" height="226" style="left:0%;bottom:46%;width:30%" loading="lazy"><img src="img/scene/crop_sunflower_s3.webp" alt="" width="260" height="226" style="left:13%;bottom:38%;width:30%" loading="lazy"><img src="img/scene/object_oil_mill.webp" alt="" width="680" height="509" style="left:14%;bottom:0%;width:86%" loading="lazy"><img src="img/scene/item_honey.webp" alt="" width="144" height="173" style="left:4%;bottom:4%;width:12%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">Ayçiçeği ve arılar</span><span lang="en">Sunflowers and bees</span></h3></div><p><span lang="tr">Yağhane ve kovan; bal sofraya iner.</span><span lang="en">An oil press and a beehive; honey hits the table.</span></p></li>
+      <li class="stop" style="--i:6"><div class="art a6"><svg class="water" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 104 200 4l200 100-200 100z" transform="translate(0 -4)"/><path class="r" d="M60 108h34M120 150h26M286 140h40M330 104h22M196 176h30"/></svg><img src="img/scene/object_fishing_pier.webp" alt="" width="680" height="514" style="left:10%;bottom:20%;width:80%" loading="lazy"><img src="img/scene/item_grilled_fish.webp" alt="" width="210" height="108" style="left:2%;bottom:2%;width:17%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">İskele ve balık</span><span lang="en">Dock and fish</span></h3></div><p><span lang="tr">Mutfakta balık çorbası, ızgarada balık.</span><span lang="en">Fish soup in the kitchen, grilled fish on the side.</span></p></li>
+      <li class="stop" style="--i:7"><div class="art a7"><img src="img/scene/object_apple_tree_fruit.webp" alt="" width="330" height="334" style="left:0%;bottom:34%;width:36%" loading="lazy"><img src="img/scene/object_greenhouse.webp" alt="" width="680" height="509" style="left:12%;bottom:6%;width:82%" loading="lazy"><img src="img/scene/animal_pig_idle_se_00.webp" alt="" width="461" height="328" style="left:2%;bottom:0%;width:22%" loading="lazy"><img src="img/scene/item_strawberry_jam.webp" alt="" width="140" height="161" style="left:78%;bottom:0%;width:11%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">Meyve ve sera</span><span lang="en">Fruit and greenhouse</span></h3></div><p><span lang="tr">Meyve ağaçları, reçel kazanı, keçi, ördek ve domuz.</span><span lang="en">Fruit trees, a jam kettle, goats, ducks and pigs.</span></p></li>
+      <li class="stop" style="--i:8"><div class="art a8"><img src="img/scene/object_olive_tree_fruit.webp" alt="" width="351" height="329" style="left:46%;bottom:30%;width:46%" loading="lazy"><img src="img/scene/object_grapevine_fruit.webp" alt="" width="369" height="297" style="left:4%;bottom:18%;width:50%" loading="lazy"><img src="img/scene/animal_turkey_idle_sw_00.webp" alt="" width="296" height="296" style="left:50%;bottom:0%;width:24%" loading="lazy"><img src="img/scene/animal_rabbit_idle_se_00.webp" alt="" width="182" height="174" style="left:28%;bottom:2%;width:14%" loading="lazy"></div><div class="post"><b class="star"></b><h3><span lang="tr">Bağ, zeytin, angora</span><span lang="en">Vines, olives, angora</span></h3></div><p><span lang="tr">Bağ ve zeytinlik, ardından hindi ve angora tavşanı.</span><span lang="en">Vineyard and olive grove, then turkeys and angora rabbits.</span></p></li>
+      <li class="stop" style="--i:9"><div class="art a9"><img src="img/scene/object_tea_garden.webp" alt="" width="444" height="443" style="left:0%;bottom:34%;width:46%" loading="lazy"><img src="img/scene/object_tea_house.webp" alt="" width="680" height="493" style="left:20%;bottom:2%;width:80%" loading="lazy"><img src="img/scene/item_cotton.webp" alt="" width="169" height="177" style="left:6%;bottom:6%;width:18%" loading="lazy"><img src="img/scene/item_maras_ice_cream.webp" alt="" width="202" height="106" style="left:24%;bottom:0%;width:20%" loading="lazy"></div><div class="post"><b class="star">32</b><h3><span lang="tr">Çay, pamuk, dondurma</span><span lang="en">Tea, cotton, ice cream</span></h3></div><p><span lang="tr">Çay bahçesi ve çay ocağı, pamuk ve çırçır, turşuhane ve dondurmacı: simit, yorgan, peştamal ve Maraş dondurması.</span><span lang="en">A tea garden and tea house, cotton and a cotton gin, a pickle house and an ice cream shop: simit, quilts, peshtemal towels and Maraş ice cream.</span></p></li>
+    </ol>
+    <canvas id="walker" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section class="plot shots" id="gorseller">
+  <i class="edge" data-seed="28"></i>
+  <div class="wrap in">
+    <div class="gallery stand">
+      <div class="head">
+        <h2><span lang="tr">Oyundan görüntüler</span><span lang="en">Pictures from the game</span></h2>
+        <p><span lang="tr">Binalar, hayvanlar, köylüler ve simgeler Blender'da modellenip aynı ışıkla render edildi. Büyütmek için dokun.</span><span lang="en">Buildings, animals, villagers and icons are modelled in Blender and rendered under the same light. Tap to enlarge.</span></p>
+      </div>
+      <figure class="dev mac"><span class="glass"><img lang="tr" src="img/tr/mac-farm.webp" alt="Mac'te geniş bir çiftlik" width="1440" height="900" loading="lazy"><img lang="en" src="img/en/mac-farm.webp" alt="A wide farm on the Mac" width="1440" height="900" loading="lazy"></span><figcaption><span lang="tr">Mac'te geniş bir çiftlik</span><span lang="en">A wide farm on the Mac</span></figcaption></figure>
+      <figure class="dev pad"><span class="glass"><img lang="tr" src="img/tr/ipad-map.webp" alt="iPad'de bütün harita" width="900" height="1200" loading="lazy"><img lang="en" src="img/en/ipad-map.webp" alt="The whole map on iPad" width="900" height="1200" loading="lazy"></span><figcaption><span lang="tr">iPad'de bütün harita</span><span lang="en">The whole map on iPad</span></figcaption></figure>
+      <div class="row">
+      <figure class="dev ph p1"><span class="glass"><img lang="tr" src="img/tr/01-farm.webp" alt="PocketFarm çiftliği, iPhone" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/01-farm.webp" alt="A PocketFarm farm on iPhone" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">PocketFarm çiftliği, iPhone</span><span lang="en">A PocketFarm farm on iPhone</span></figcaption></figure>
+      <figure class="dev ph p2"><span class="glass"><img lang="tr" src="img/tr/02-bridge.webp" alt="Göl, köprü ve satılık arsalar" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/02-bridge.webp" alt="The lake, the bridge and plots for sale" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">Göl, köprü ve satılık arsalar</span><span lang="en">The lake, the bridge and plots for sale</span></figcaption></figure>
+      <figure class="dev ph p3"><span class="glass"><img lang="tr" src="img/tr/03-coop.webp" alt="Kümese bakmak" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/03-coop.webp" alt="Looking after the coop" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">Kümese bakmak</span><span lang="en">Looking after the coop</span></figcaption></figure>
+      <figure class="dev ph p4"><span class="glass"><img lang="tr" src="img/tr/04-orders.webp" alt="Sipariş panosu" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/04-orders.webp" alt="The order board" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">Sipariş panosu</span><span lang="en">The order board</span></figcaption></figure>
+      <figure class="dev ph p5"><span class="glass"><img lang="tr" src="img/tr/05-look.webp" alt="Çiftliğini kendine göre süsle" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/05-look.webp" alt="Make the farm your own" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">Çiftliğini kendine göre süsle</span><span lang="en">Make the farm your own</span></figcaption></figure>
+      <figure class="dev ph p6"><span class="glass"><img lang="tr" src="img/tr/06-away.webp" alt="Sen yokken olanların özeti" width="600" height="1304" loading="lazy"><img lang="en" src="img/en/06-away.webp" alt="What happened while you were away" width="600" height="1304" loading="lazy"></span><figcaption><span lang="tr">Sen yokken olanların özeti</span><span lang="en">What happened while you were away</span></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="belt" aria-hidden="true"><div class="belt-track" id="belt"></div></div>
-</section>
+<section class="plot get" id="indir" data-release="serkantkn/PocketFarm">
+  <i class="edge" data-seed="35"></i>
+  <div class="wrap in">
+    <div class="board">
+      <h2><span lang="tr">Ücretsiz indir</span><span lang="en">Download free</span></h2>
+      <p class="ver"><span lang="tr">Son sürüm:</span><span lang="en">Latest version:</span> <b data-version>PocketFarm 2.0.0</b></p>
+      <div class="notes">
+        <div class="note n1"><img class="app" src="../../assets/icons/pocketfarm.png" alt="" width="256" height="256" loading="lazy">
+          <h3><span lang="tr">iPhone ve iPad</span><span lang="en">iPhone and iPad</span></h3><ul><li><span lang="tr">iOS 17 ve üstü</span><span lang="en">iOS 17 or later</span></li><li><span lang="tr">Ücretsiz</span><span lang="en">Free</span></li></ul>
+          <a class="btn" href="https://apps.apple.com/app/id6829665730"><span lang="tr">App Store'da indir</span><span lang="en">Download on the App Store</span></a></div>
+        <div class="note n2">
+          <h3>Mac</h3><ul><li><span lang="tr">Apple çipli Mac (M1 ve sonrası)</span><span lang="en">Apple silicon Mac (M1 and later)</span></li><li><span lang="tr">macOS 12 ve üstü</span><span lang="en">macOS 12 or later</span></li><li><span lang="tr">Ücretsiz</span><span lang="en">Free</span></li></ul>
+          <a class="btn" href="https://apps.apple.com/app/id6829665730"><span lang="tr">Mac App Store'da indir</span><span lang="en">Download on the Mac App Store</span></a></div>
+        <div class="note n3">
+          <h3>Android</h3><ul><li><span lang="tr">Telefon ve tablet</span><span lang="en">Phones and tablets</span></li><li><span lang="tr">Android 9 ve üstü</span><span lang="en">Android 9 or later</span></li><li><span lang="tr">Google Play'de yalnızca beta test edenler için</span><span lang="en">On Google Play, for beta testers only</span></li></ul>
+          <a class="btn" href="beta.html"><span lang="tr">Play kapalı betasına katıl</span><span lang="en">Join the Play closed beta</span></a></div>
+      </div>
+    </div>
+    <div class="foots" aria-hidden="true"><img class="v v1" src="img/scene/villager_granny.webp" alt="" width="350" height="494" loading="lazy"><img class="v v2" src="img/scene/villager_kid.webp" alt="" width="303" height="404" loading="lazy"><img class="v v3" src="img/scene/villager_baker.webp" alt="" width="400" height="543" loading="lazy"><img class="v v4" src="img/scene/animal_dog_happy_sw_02.webp" alt="" width="360" height="331" loading="lazy"></div>
 
-<section class="section" id="seviyeler" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Seviyeden seviyeye</span><span lang="en">Level by level</span></p>
-      <h2 class="h-l split"><span lang="tr">Bir avuç buğdaydan reçel kazanına</span><span lang="en">From a handful of wheat to a jam kettle</span></h2>
-      <p class="reveal"><span lang="tr">Her seviye yeni bir şey açar. Çiftliğin de seninle büyür: göletin çevresindeki parselleri alarak arazini genişletirsin.</span><span lang="en">Every level unlocks something new. Your farm grows with you: buy the plots around the pond to expand your land.</span></p>
-    </div>
-    <div class="road" data-stagger=".06">
-      <div class="lv reveal"><img src="img/sprites/item_egg.webp" alt=""><span class="n">1</span><h3><span lang="tr">Buğday ve tavuk</span><span lang="en">Wheat and chickens</span></h3><p><span lang="tr">Her şey bir tarla ve bir kümesle başlar.</span><span lang="en">It all starts with a field and a coop.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_milk.webp" alt=""><span class="n">→</span><h3><span lang="tr">İnek, ahır, fırın</span><span lang="en">Cows, stable, bakery</span></h3><p><span lang="tr">Süt gelir, ekmek fırından çıkar, yem değirmeni döner.</span><span lang="en">Milk arrives, bread comes out of the oven, the feed mill turns.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_cake.webp" alt=""><span class="n">→</span><h3><span lang="tr">Mandıra ve pastane</span><span lang="en">Dairy and pastry shop</span></h3><p><span lang="tr">Peynir, tereyağı, kek ve kurabiye.</span><span lang="en">Cheese, butter, cake and cookies.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_wool.webp" alt=""><span class="n">→</span><h3><span lang="tr">Koyun ve ağıl</span><span lang="en">Sheep and pen</span></h3><p><span lang="tr">Yün, dokuma tezgâhında kazağa dönüşür.</span><span lang="en">Wool becomes a sweater on the loom.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_sunflower_oil.webp" alt=""><span class="n">→</span><h3><span lang="tr">Ayçiçeği ve arılar</span><span lang="en">Sunflowers and bees</span></h3><p><span lang="tr">Yağhane ve kovan; bal sofraya iner.</span><span lang="en">An oil press and a beehive; honey hits the table.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_fish_soup.webp" alt=""><span class="n">→</span><h3><span lang="tr">İskele ve balık</span><span lang="en">Dock and fish</span></h3><p><span lang="tr">Mutfakta balık çorbası, ızgarada balık.</span><span lang="en">Fish soup in the kitchen, grilled fish on the side.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_strawberry_jam.webp" alt=""><span class="n">→</span><h3><span lang="tr">Meyve ve sera</span><span lang="en">Fruit and greenhouse</span></h3><p><span lang="tr">Meyve ağaçları, reçel kazanı, keçi, ördek ve domuz.</span><span lang="en">Fruit trees, a jam kettle, goats, ducks and pigs.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_angora_beret.webp" alt=""><span class="n">→</span><h3><span lang="tr">Bağ, zeytin, angora</span><span lang="en">Vines, olives, angora</span></h3><p><span lang="tr">Bağ ve zeytinlik, ardından hindi ve angora tavşanı.</span><span lang="en">Vineyard and olive grove, then turkeys and angora rabbits.</span></p></div>
-      <div class="lv reveal"><img src="img/sprites/item_maras_ice_cream.webp" alt=""><span class="n">32</span><h3><span lang="tr">Çay, pamuk, dondurma</span><span lang="en">Tea, cotton, ice cream</span></h3><p><span lang="tr">Çay bahçesi ve çay ocağı, pamuk ve çırçır, turşuhane ve dondurmacı: simit, yorgan, peştamal ve Maraş dondurması.</span><span lang="en">A tea garden and tea house, cotton and a cotton gin, a pickle house and an ice cream shop: simit, quilts, peshtemal towels and Maraş ice cream.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="gorseller" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></p>
-      <h2 class="h-l split"><span lang="tr">Her köşesi elle yapılmış gibi</span><span lang="en">Every corner looks handmade</span></h2>
-      <p class="reveal"><span lang="tr">Binalar, hayvanlar, köylüler ve simgeler Blender'da modellenip aynı ışıkla render edildi. Büyütmek için dokun.</span><span lang="en">Buildings, animals, villagers and icons are modelled in Blender and rendered under the same light. Tap to enlarge.</span></p>
-    </div>
-    <div class="gallery reveal">
-      <figure lang="tr"><img src="img/tr/mac-farm.webp" alt="Mac'te geniş bir çiftlik" loading="lazy"><figcaption>Mac'te geniş bir çiftlik</figcaption></figure>
-      <figure lang="en"><img src="img/en/mac-farm.webp" alt="A wide farm on the Mac" loading="lazy"><figcaption>A wide farm on the Mac</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/02-bridge.webp" alt="Göl, köprü ve satılık arsalar" loading="lazy"><figcaption>Göl, köprü ve satılık arsalar</figcaption></figure>
-      <figure lang="en"><img src="img/en/02-bridge.webp" alt="The lake, the bridge and plots for sale" loading="lazy"><figcaption>The lake, the bridge and plots for sale</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/03-coop.webp" alt="Kümese bakmak" loading="lazy"><figcaption>Kümese bakmak</figcaption></figure>
-      <figure lang="en"><img src="img/en/03-coop.webp" alt="Looking after the coop" loading="lazy"><figcaption>Looking after the coop</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/04-orders.webp" alt="Sipariş panosu" loading="lazy"><figcaption>Sipariş panosu</figcaption></figure>
-      <figure lang="en"><img src="img/en/04-orders.webp" alt="The order board" loading="lazy"><figcaption>The order board</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/ipad-map.webp" alt="iPad'de bütün harita" loading="lazy"><figcaption>iPad'de bütün harita</figcaption></figure>
-      <figure lang="en"><img src="img/en/ipad-map.webp" alt="The whole map on iPad" loading="lazy"><figcaption>The whole map on iPad</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/05-look.webp" alt="Çiftliğini kendine göre süsle" loading="lazy"><figcaption>Çiftliğini kendine göre süsle</figcaption></figure>
-      <figure lang="en"><img src="img/en/05-look.webp" alt="Make the farm your own" loading="lazy"><figcaption>Make the farm your own</figcaption></figure>
-      <figure lang="tr"><img src="img/tr/06-away.webp" alt="Sen yokken olanların özeti" loading="lazy"><figcaption>Sen yokken olanların özeti</figcaption></figure>
-      <figure lang="en"><img src="img/en/06-away.webp" alt="What happened while you were away" loading="lazy"><figcaption>What happened while you were away</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="indir" style="padding-top:0" data-release="serkantkn/PocketFarm">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow reveal"><span lang="tr">İndir</span><span lang="en">Download</span></p>
-      <h2 class="h-l split"><span lang="tr">Çiftliğin seni bekliyor</span><span lang="en">Your farm is waiting</span></h2>
-      <p class="reveal"><span lang="tr">Son sürüm:</span><span lang="en">Latest version:</span> <b data-version>PocketFarm 2.0.0</b></p>
-    </div>
-    <div class="dls" data-stagger=".1">
-      <div class="dl reveal"><div class="pf">🤖</div><h3>Android</h3><p><span lang="tr">Telefon ve tablet · Android 9 ve üstü · Google Play'de yalnızca beta test edenler için</span><span lang="en">Phones and tablets · Android 9 or later · on Google Play for beta testers only</span></p>
-        <a class="btn" href="beta.html"><span lang="tr">Play kapalı betasına katıl</span><span lang="en">Join the Play closed beta</span></a></div>
-      <div class="dl reveal"><div class="pf">💻</div><h3>Mac</h3><p><span lang="tr">Apple çipli Mac (M1 ve sonrası) · macOS 12 ve üstü · ücretsiz</span><span lang="en">Apple silicon Mac (M1 and later) · macOS 12 or later · free</span></p>
-        <a class="btn" href="https://apps.apple.com/app/id6829665730"><span lang="tr">Mac App Store'da indir</span><span lang="en">Download on the Mac App Store</span></a></div>
-      <div class="dl reveal"><div class="pf">📱</div><h3>iPhone · iPad</h3><p><span lang="tr">iPhone ve iPad · iOS 17 ve üstü · ücretsiz</span><span lang="en">iPhone and iPad · iOS 17 or later · free</span></p>
-        <a class="btn" href="https://apps.apple.com/app/id6829665730"> <span lang="tr">App Store'da indir</span><span lang="en">Download on the App Store</span></a></div>
-    </div>
-    <div class="note reveal"><p><span lang="tr">İstersen Play Oyunlar, Google ya da Apple hesabınla giriş yap: çiftliğin telefon, tablet ve Mac arasında seninle gelir. Giriş yapmadan da her şey oynanır.</span><span lang="en">Sign in with Play Games, Google or Apple if you like and your farm follows you across phone, tablet and Mac. Everything works without an account.</span></p></div>
-    <details class="note reveal">
-      <summary><span lang="tr">Android'de nasıl oynarım?</span><span lang="en">How do I play on Android?</span></summary>
-      <p><span lang="tr">PocketFarm Android'de şimdilik yalnızca Google Play kapalı betasında. <a href="beta.html">Beta sayfasından</a> gruba katıl, "Test eden ol"a bas ve oyunu Play Store'dan kur; güncellemeler kendiliğinden gelir. GitHub'dan APK dağıtımı 2.0.0 ile sona erdi.</span><span lang="en">On Android, PocketFarm is only in the Google Play closed beta for now. Join the group from the <a href="beta.html">beta page</a>, press "Become a tester" and install it from the Play Store; updates arrive by themselves. APK downloads from GitHub ended with 2.0.0.</span></p>
-      <p><span lang="tr">Bir sorun görürsen <a href="https://github.com/serkantkn/PocketFarm/issues">GitHub'da bir issue aç</a>. <a href="https://github.com/serkantkn/PocketFarm/releases">Bütün sürümler ve sürüm notları →</a></span><span lang="en">If something goes wrong, please <a href="https://github.com/serkantkn/PocketFarm/issues">open an issue on GitHub</a>. <a href="https://github.com/serkantkn/PocketFarm/releases">All releases and notes →</a></span></p>
-    </details>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="privacy reveal">
-      <div class="shield">🔒</div>
+    <div class="more">
       <div>
-        <h2 class="h-m" style="margin-bottom:14px"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
+        <h3><span lang="tr">Hesapla ya da hesapsız</span><span lang="en">With or without an account</span></h3>
+        <p><span lang="tr">İstersen Play Oyunlar, Google ya da Apple hesabınla giriş yap: çiftliğin telefon, tablet ve Mac arasında seninle gelir. Giriş yapmadan da her şey oynanır.</span><span lang="en">Sign in with Play Games, Google or Apple if you like and your farm follows you across phone, tablet and Mac. Everything works without an account.</span></p>
+      </div>
+      <div>
+        <h3><span lang="tr">Android'de nasıl oynarım?</span><span lang="en">How do I play on Android?</span></h3>
+        <p><span lang="tr">PocketFarm Android'de şimdilik yalnızca Google Play kapalı betasında. <a href="beta.html">Beta sayfasından</a> gruba katıl, "Test eden ol"a bas ve oyunu Play Store'dan kur; güncellemeler kendiliğinden gelir. GitHub'dan APK dağıtımı 2.0.0 ile sona erdi.</span><span lang="en">On Android, PocketFarm is only in the Google Play closed beta for now. Join the group from the <a href="beta.html">beta page</a>, press "Become a tester" and install it from the Play Store; updates arrive by themselves. APK downloads from GitHub ended with 2.0.0.</span></p>
+        <p><span lang="tr">Bir sorun görürsen <a href="https://github.com/serkantkn/PocketFarm/issues">GitHub'da bir issue aç</a>. <a href="https://github.com/serkantkn/PocketFarm/releases">Bütün sürümler ve sürüm notları</a></span><span lang="en">If something goes wrong, please <a href="https://github.com/serkantkn/PocketFarm/issues">open an issue on GitHub</a>. <a href="https://github.com/serkantkn/PocketFarm/releases">All releases and notes</a></span></p>
+      </div>
+    </div>
+
+    <div class="priv">
+      <h2><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></h2>
+      <div>
         <p><span lang="tr">Reklam, analiz ve izleme yok. Giriş yapmazsan çiftliğin yalnızca cihazında durur.</span><span lang="en">No ads, analytics or tracking. If you don't sign in, your farm stays only on your device.</span></p>
         <p><span lang="tr">Giriş yaparsan çiftlik kaydın, seviyen, altının ve cihazının adı hesabına bağlı olarak Google Firebase'de saklanır. Hesabını ve buluttaki kaydını istediğin an oyunun Ayarlar bölümünden silebilirsin. Oyun, saat ileri alınarak kazanç elde edilmesin diye açılışta internetten saati sorar.</span><span lang="en">If you sign in, your farm save, level, coins and device name are stored in Google Firebase under your account. You can delete your account and cloud save at any time from Settings. At launch the game asks the internet for the time so moving the clock forward doesn't pay off.</span></p>
-        <div class="links"><a class="btn ghost" href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a><a class="btn ghost" href="account-deletion.html"><span lang="tr">Hesap silme</span><span lang="en">Account deletion</span></a></div>
+        <p class="acts"><a class="go" href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a><a class="go" href="account-deletion.html"><span lang="tr">Hesap silme</span><span lang="en">Account deletion</span></a></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow reveal"><span lang="tr">Diğer projeler</span><span lang="en">Other projects</span></p>
-    <div class="pager" data-stagger=".08">
-      <a class="reveal" href="../synapse/index.html" style="--pc:var(--syn)"><img src="../../assets/icons/synapse.png" alt=""><span><b>Synapse</b><small lang="tr">Telefon ↔ Mac</small><small lang="en">Phone ↔ Mac</small></span></a>
-      <a class="reveal" href="../zeta/index.html" style="--pc:var(--zeta)"><img src="../../assets/icons/zeta.png" alt=""><span><b>Zeta</b><small lang="tr">Arayüz paketi</small><small lang="en">Interface suite</small></span></a>
-      <a class="reveal" href="../runehold/index.html" style="--pc:var(--rune)"><img src="../../assets/icons/runehold.png" alt=""><span><b>Runehold</b><small lang="tr">Aksiyon RPG</small><small lang="en">Action RPG</small></span></a>
-    </div>
-  </div>
-</section>
-
-<script src="../../assets/site.js?v=7"></script>
-<script>
-(function () {
-  var S = "img/sprites/";
-  fetch("img/sprites.json").then(function (r) { return r.json(); }).then(function (M) {
-    var meadow = document.getElementById("meadow");
-    function spr(name) {
-      var m = M[name], d = document.createElement("div");
-      d.className = "spr" + (m.frames ? " anim" : "");
-      d.style.cssText = "--w:" + m.w + ";--h:" + m.h + ";--f:" + (m.frames || 1) + ";--fps:" + (m.fps || 1) + ";background-image:url(" + S + name + ".webp)";
-      return d;
-    }
-    function place(name, x, opts) {
-      opts = opts || {};
-      var w = document.createElement("div");
-      w.className = "it" + (opts.bounce ? " bounce" : "");
-      w.style.cssText = "--x:" + x + ";--b:" + (opts.b || 34) + "px;--s:" + (opts.s || .62) + (opts.delay ? ";animation-delay:" + opts.delay : "");
-      w.appendChild(spr(name));
-      meadow.appendChild(w);
-    }
-    // scenery, back to front
-    place("object_tree", "2%", { b: 70, s: .7 });
-    place("object_pine", "20%", { b: 92, s: .7 });
-    place("object_coop", "31%", { b: 80, s: .75 });
-    place("object_tree", "58%", { b: 76, s: .6 });
-    place("object_stable", "70%", { b: 84, s: .72 });
-    place("object_pine", "92%", { b: 92, s: .7 });
-    place("object_beehive", "86%", { b: 64, s: .6 });
-    place("world_lamp", "45%", { b: 66, s: .6 });
-    place("crop_wheat_s3", "12%", { b: 46, s: .7 });
-    place("crop_wheat_s3", "16%", { b: 40, s: .7 });
-    place("crop_sunflower_s3", "52%", { b: 50, s: .7 });
-    place("crop_pumpkin_s3", "64%", { b: 40, s: .7 });
-    place("object_scarecrow", "8%", { b: 52, s: .7 });
-    place("object_well", "39%", { b: 36, s: .7 });
-    // animals
-    place("animal_cow_idle_se", "24%", { b: 22 });
-    place("animal_sheep_eat_se", "60%", { b: 18 });
-    place("animal_dog_happy_se", "80%", { b: 14, bounce: true });
-    place("animal_pig_happy_se", "47%", { b: 6 });
-    place("animal_chicken_eat_se", "34%", { b: 6 });
-    place("animal_goat_eat_sw", "90%", { b: 20 });
-    place("animal_cat_sleep_se", "74%", { b: 52, s: .5 });
-    // walkers and a crow
-    function walker(name, dur, delay, b, rtl) {
-      var w = document.createElement("div");
-      w.className = "walker" + (rtl ? " rtl" : "");
-      w.style.cssText = "--dur:" + dur + "s;--delay:" + delay + "s;--b:" + b + "px";
-      w.appendChild(spr(name)); meadow.appendChild(w);
-    }
-    walker("villager_farmer_walk_sw", 34, -6, 0, true);
-    walker("animal_chicken_walk_se", 26, -14, 2, false);
-    walker("villager_kid_walk_sw", 40, -30, 4, true);
-    var f = document.createElement("div"); f.className = "flyer"; f.appendChild(spr("bird_crow_fly_fly_ne")); meadow.appendChild(f);
-
-    // produce belt
-    var items = Object.keys(M).filter(function (k) { return k.indexOf("item_") === 0; });
-    var belt = document.getElementById("belt");
-    items.concat(items).forEach(function (k) { var i = new Image(); i.src = S + k + ".webp"; i.alt = ""; i.loading = "lazy"; belt.appendChild(i); });
-  });
-})();
-</script>
+</main>
+<script src="../../assets/site.js?v=8"></script>
+<script src="../../assets/iso.js?v=8"></script>
+<script src="page.js?v=8"></script>
 </body>
 </html>
