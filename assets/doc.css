@@ -3,7 +3,8 @@
    k-pocketfarm  a notice board on the meadow, papers nailed to the planks of the game's own bar
    k-synapse     the settings window of a native app, lying on the lake
    k-zeta        a white Metro page on the accent the visitor picked
-   k-runehold    a standing stone on the temple floor; one rune of the game's name for each section */
+   k-runehold    a standing stone on the temple floor; one rune of the game's name for each section
+   k-pocketmall  a long receipt out of a shop's till; the summary is its lines and its total */
 
 .doc { position: relative; isolation: isolate; padding-bottom: 0; }
 .doc h1.doc-t { text-wrap: balance; }
@@ -443,4 +444,34 @@ html:has(.jump[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rn::before, .rn .hot { transition: none; }
+}
+
+/* ================= PocketMall ================= */
+.k-pocketmall { --g: #6CCDBD; --ink: #10233A; --link: #0C3B52; --foot-g: #181E42; }
+.k-pocketmall main { --display: "Unbounded", "Arial Black", Arial, sans-serif; }
+.k-pocketmall .doc-body b { overflow-wrap: anywhere; }
+.k-pocketmall .plot.end { --cut-l: #3F9C8E; --cut-r: #2F7D72; }
+.k-pocketmall .doc .wrap { position: relative; max-width: 1080px; }
+.k-pocketmall h1.doc-t { font-weight: 800; letter-spacing: -.03em; line-height: 1.04; font-size: clamp(36px, 6vw, 80px); max-width: 6.4em; margin: 30px 0 0; }
+.till-shop { position: absolute; right: 0; top: -40px; width: 470px; height: 370px; pointer-events: none; }
+/* a long receipt, coming out of the slot of a till and torn off at the bottom */
+.slip { position: relative; margin: 110px 0 120px; padding-top: 26px; }
+.slip::before { content: ""; position: absolute; z-index: 1; left: -26px; right: -26px; top: 0; height: 44px; border-radius: 14px; background: linear-gradient(#0C1230, #0C1230) 50% 24px / calc(100% - 40px) 8px no-repeat, #232C5C; box-shadow: 0 7px 0 #141A3C; }
+.k-pocketmall .doc-body { --ink: #10233A; --link: #0C4A6E; --t: 13px; background: #FBFAF6; color: #1E2C3D; margin: 0; padding: 78px clamp(22px, 9vw, 130px) 74px; font-size: 18px; line-height: 1.62;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--t)) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 100% / calc(var(--t) * 2) var(--t) repeat-x; }
+.k-pocketmall .doc-body h2 { font-weight: 700; font-size: clamp(21px, 2.2vw, 27px); line-height: 1.2; letter-spacing: -.02em; margin: 34px 0 14px; padding-top: 32px; border-top: 2px dashed #A9B1BA; }
+.bill { margin: 0; font-size: clamp(18px, 1.8vw, 21px); }
+.bill div { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; }
+.bill dt::after { content: none; }
+.bill dd { margin: 0; font-weight: 700; text-align: right; flex: 1 0 auto; display: flex; align-items: baseline; gap: 10px; }
+.bill dd::before { content: ""; flex: 1; min-width: 20px; border-bottom: 2px dotted #98A2AD; transform: translateY(-4px); }
+.bill .sum { margin-top: 12px; padding-top: 14px; border-top: 4px solid #10233A; font-weight: 700; font-size: 1.1em; }
+@media (max-width: 1100px) {
+  .till-shop { position: relative; display: block; top: 0; width: 100%; height: 62vw; max-height: 400px; margin-top: 16px; }
+  .slip { margin-top: 34px; }
+}
+@media (max-width: 560px) {
+  .slip { margin-inline: -4px; } .slip::before { left: -10px; right: -10px; }
+  .k-pocketmall .doc-body { padding: 66px 20px 56px; font-size: 17px; }
+  .bill div { gap: 8px; } .bill { font-size: 17px; }
 }
