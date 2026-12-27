@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr" data-lang="tr" data-root="../../" data-page="pocketmall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PocketMall: AVM kurma ve yönetme oyunu · iPhone, iPad, Mac, Android — Serkan Tiken</title>
+<meta name="description" content="PocketMall: iPhone, iPad, Mac ve Android için izometrik AVM kurma ve yönetme oyunu. Dükkânları yap, kiracını seç, kat çık, otopark kaz. Beta kaydı çok yakında başlıyor.">
+<meta name="theme-color" content="#6CCDBD">
+<meta property="og:title" content="PocketMall — Boş bir arsaya kendi AVM'ni kur">
+<meta property="og:image" content="https://serkantkn.github.io/assets/img/pocketmall.jpg">
+<link rel="icon" href="../../assets/icons/pocketmall.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Truculenta:opsz,wght@12..72,700..900&family=Unbounded:wght@600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=9">
+<link rel="stylesheet" href="page.css?v=9">
+<!-- seo -->
+<link rel="canonical" href="https://serkantkn.github.io/projeler/pocketmall/">
+<meta property="og:url" content="https://serkantkn.github.io/projeler/pocketmall/">
+<meta property="og:site_name" content="Serkan Tiken">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:description" content="PocketMall: iPhone, iPad, Mac ve Android için izometrik AVM kurma ve yönetme oyunu. Dükkânları yap, kiracını seç, kat çık, otopark kaz. Beta kaydı çok yakında başlıyor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Serkan Tiken">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "PocketMall", "description": "PocketMall: iPhone, iPad, Mac ve Android için izometrik AVM kurma ve yönetme oyunu. Dükkânları yap, kiracını seç, kat çık, otopark kaz. Beta kaydı çok yakında başlıyor.", "url": "https://serkantkn.github.io/projeler/pocketmall/", "image": "https://serkantkn.github.io/assets/img/pocketmall.jpg", "operatingSystem": "iOS, iPadOS, macOS, Android", "applicationCategory": "GameApplication", "author": {"@type": "Person", "name": "Serkan Tiken", "url": "https://serkantkn.github.io/", "sameAs": ["https://github.com/serkantkn"]}, "inLanguage": ["tr", "en"], "genre": "Construction and management simulation", "gamePlatform": ["iOS", "iPadOS", "macOS", "Android"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Serkan Tiken", "item": "https://serkantkn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "PocketMall", "item": "https://serkantkn.github.io/projeler/pocketmall/"}]}]</script>
+<!-- /seo -->
+</head>
+<body>
+<main id="icerik">
+
+<section class="lot" id="lot">
+  <canvas id="mall" aria-hidden="true"></canvas>
+  <h1 id="name">PocketMall</h1>
+  <div class="pickr" id="pickr">
+    <h2><span lang="tr">Kiracını seç</span><span lang="en">Pick a tenant</span></h2>
+    <p id="tip"><span lang="tr">Sarı dükkân boş. Bir kiracı seç, dükkânı açılsın.</span><span lang="en">The yellow unit is empty. Pick a tenant for it.</span></p>
+    <div class="cards" role="group" aria-label="Kiracılar">
+      <button type="button" class="card" data-type="fashion"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Giyim</span><span lang="en">Fashion</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="bookstore"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Kitapçı</span><span lang="en">Bookshop</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="cafe"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Kafe</span><span lang="en">Café</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="grocery"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Market</span><span lang="en">Grocery</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="florist"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Çiçekçi</span><span lang="en">Florist</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="toys"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Oyuncak</span><span lang="en">Toys</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="arcade"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Oyun salonu</span><span lang="en">Arcade</span></b><small data-rent></small></button>
+      <button type="button" class="card" data-type="electronics"><canvas width="120" height="100" aria-hidden="true"></canvas><b><span lang="tr">Elektronik</span><span lang="en">Electronics</span></b><small data-rent></small></button>
+    </div>
+    <p class="till" aria-live="polite"><span lang="tr">Aylık kira</span><span lang="en">Monthly rent</span> <b id="rent">0</b> Coin</p>
+  </div>
+  <div class="say">
+    <p class="lede"><span lang="tr">Boş bir arsaya kendi AVM'ni kur</span><span lang="en">Build your own mall on an empty lot</span></p>
+    <p class="on"><span lang="tr">Beta kaydı çok yakında başlıyor: iPhone, iPad, Mac ve Android.</span><span lang="en">Beta sign-up opens very soon: iPhone, iPad, Mac and Android.</span></p>
+    <div class="acts"><a class="btn" href="#beta"><span lang="tr">Beta ne zaman?</span><span lang="en">When is the beta?</span></a><a class="go" href="#katlar"><span lang="tr">Katları gez</span><span lang="en">See the floors</span></a></div>
+  </div>
+</section>
+
+<section class="plot floors" id="katlar">
+  <i class="edge" data-seed="5"></i>
+  <div class="wrap">
+    <div class="head">
+      <h2><span lang="tr">Bodrumdan onuncu kata</span><span lang="en">From the basement to the tenth floor</span></h2>
+      <p><span lang="tr">AVM'n 10 kata ve 3 bodruma kadar büyür. Her katı istediğin gibi doldurursun; aşağıdaki beş kat oyundan. Asansörden birini seç.</span><span lang="en">Your mall grows to 10 floors and 3 basements, and you fill each one your way. The five floors below are from the game. Pick one on the lift.</span></p>
+    </div>
+    <div class="ride">
+      <div class="lift" role="tablist" aria-orientation="vertical" aria-label="Katlar">
+        <button type="button" role="tab" id="t0" aria-controls="f0" aria-selected="false" tabindex="-1"><i><span lang="tr">3</span><span lang="en">3</span></i><span><span lang="tr">Eğlence katı</span><span lang="en">Fun floor</span></span></button>
+        <button type="button" role="tab" id="t1" aria-controls="f1" aria-selected="false" tabindex="-1"><i><span lang="tr">2</span><span lang="en">2</span></i><span><span lang="tr">Yemek katı</span><span lang="en">Food floor</span></span></button>
+        <button type="button" role="tab" id="t2" aria-controls="f2" aria-selected="false" tabindex="-1"><i><span lang="tr">1</span><span lang="en">1</span></i><span><span lang="tr">Sinema katı</span><span lang="en">Cinema floor</span></span></button>
+        <button type="button" role="tab" id="t3" aria-controls="f3" aria-selected="true"><i><span lang="tr">Z</span><span lang="en">G</span></i><span><span lang="tr">Zemin kat</span><span lang="en">Ground floor</span></span></button>
+        <button type="button" role="tab" id="t4" aria-controls="f4" aria-selected="false" tabindex="-1"><i><span lang="tr">−1</span><span lang="en">−1</span></i><span><span lang="tr">Kapalı otopark</span><span lang="en">Covered parking</span></span></button>
+      </div>
+      <div class="panes">
+      <div class="floor-p" role="tabpanel" id="f0" aria-labelledby="t0" hidden><div class="shot"><img src="img/fun.webp" alt="" width="1440" height="900" loading="lazy" data-zoom></div><p><span lang="tr">Çocuk oyun alanı, oyun salonu, bowling ve buz pisti. Kuaför, banka ve spor salonu da aynı katta.</span><span lang="en">A kids' play area, an arcade, bowling and an ice rink. The hairdresser, the bank and the gym share the floor.</span></p></div>
+      <div class="floor-p" role="tabpanel" id="f1" aria-labelledby="t1" hidden><div class="shot"><img src="img/food.webp" alt="" width="1440" height="900" loading="lazy" data-zoom></div><p><span lang="tr">Dönerciden waffle'cıya 12 çeşit tezgâh. Müşteriler önünde sıraya girer, yemeğini alıp masaya oturur.</span><span lang="en">Twelve kinds of counter, from döner to waffles. Shoppers queue up, take their food and sit down at a table.</span></p></div>
+      <div class="floor-p" role="tabpanel" id="f2" aria-labelledby="t2" hidden><div class="shot"><img src="img/cinema.webp" alt="" width="1440" height="900" loading="lazy" data-zoom></div><p><span lang="tr">Salonları, gişeleri ve büfeyi sen yerleştirirsin. İstersen yanına bir de tiyatro sahnesi.</span><span lang="en">You place the halls, the ticket booths and the snack stand. Add a theatre stage if you like.</span></p></div>
+      <div class="floor-p" role="tabpanel" id="f3" aria-labelledby="t3"><div class="shot"><img lang="tr" src="img/tr/ground.webp" alt="" width="1440" height="900" loading="lazy" data-zoom><img lang="en" src="img/en/ground.webp" alt="" width="1440" height="900" loading="lazy" data-zoom></div><p><span lang="tr">39 mağaza türü: kitapçıdan kuyumcuya, marketten yapı markete. Kapıda güvenlik, koridorda temizlikçiler, arkada teknik oda.</span><span lang="en">39 kinds of store, from bookshop to jeweller, supermarket to hardware superstore. Guards at the doors, cleaners in the corridors, a technical room at the back.</span></p></div>
+      <div class="floor-p" role="tabpanel" id="f4" aria-labelledby="t4" hidden><div class="shot"><img src="img/garage.webp" alt="" width="1440" height="900" loading="lazy" data-zoom></div><p><span lang="tr">Alanı sürükle; araç yolları ve park yerleri kendiliğinden dizilsin. Sürücüler arabasını bırakıp yukarı çıkar, oto yıkama ek gelir getirir.</span><span lang="en">Drag out an area and the lanes and stalls lay themselves out. Drivers leave the car and head upstairs, and a car wash brings in extra income.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plot turn-s" id="yapi-market">
+  <i class="edge" data-seed="22"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><span lang="tr">Dört yönden bak</span><span lang="en">See it from four sides</span></h2>
+      <p><span lang="tr">Harita dört yöne de döner, arkada kalan köşe olmaz. Karşındaki yapı market, oyunun en büyük mağazası: içinde palet rafları, kereste, banyolar, kapılar ve bahçe reyonu var.</span><span lang="en">The map turns four ways, so no corner stays hidden. This hardware superstore is the biggest shop in the game, with pallet racks, timber, bathrooms, doors and a garden aisle.</span></p>
+      <div class="spin"><button type="button" class="rot" id="ccw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.5A7 7 0 1 1 5 12"/><path d="M3.5 7.5h5V2.6"/></svg><span class="sr"><span lang="tr">Sola döndür</span><span lang="en">Turn left</span></span></button><button type="button" class="rot" id="cw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5A7 7 0 1 0 19 12"/><path d="M20.5 7.5h-5V2.6"/></svg><span class="sr"><span lang="tr">Sağa döndür</span><span lang="en">Turn right</span></span></button><span><span lang="tr">Haritayı döndür</span><span lang="en">Turn the map</span></span></div>
+    </div>
+    <div class="view" id="view"><img class="on" src="img/turn0.webp" alt="Yapı marketin izometrik görünümü" width="1440" height="900" loading="lazy"><img src="img/turn1.webp" alt="" width="1440" height="900" loading="lazy"><img src="img/turn2.webp" alt="" width="1440" height="900" loading="lazy"><img src="img/turn3.webp" alt="" width="1440" height="900" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="plot host" id="ev-sahibi">
+  <i class="edge" data-seed="9"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><span lang="tr">Ev sahibi sensin</span><span lang="en">You are the landlord</span></h2>
+      <p><span lang="tr">Rafları kiracılar dizer, fiyatları onlar koyar. AVM'yi ayakta tutan kararlar sende.</span><span lang="en">Tenants stock the shelves and set the prices. The decisions that keep the mall running are yours.</span></p>
+      <dl>
+        <div><dt><span lang="tr">Kontratlar</span><span lang="en">Leases</span></dt><dd><span lang="tr">Kontratı biten kiracıyla uzat ya da adaylar arasından yenisini seç.</span><span lang="en">When a lease ends, renew it or choose someone new from the applicants.</span></dd></div>
+        <div><dt><span lang="tr">Personel</span><span lang="en">Staff</span></dt><dd><span lang="tr">Temizlikçi ve teknisyen al, güvenlik firmasıyla anlaş, her kata tuvalet aç.</span><span lang="en">Hire cleaners and technicians, sign a security firm, put toilets on every floor.</span></dd></div>
+        <div><dt><span lang="tr">Tanıtım ve kredi</span><span lang="en">Campaigns and loans</span></dt><dd><span lang="tr">El ilanı dağıt, radyoya çık, indirim günü yap. Paran yetmezse bankadan kredi çek.</span><span lang="en">Hand out flyers, go on the radio, run sale days. Short of money? Take a bank loan.</span></dd></div>
+        <div><dt><span lang="tr">Sürprizler</span><span lang="en">Surprises</span></dt><dd><span lang="tr">Su kaçağı, bozulan yürüyen merdiven, ünlü ziyareti ya da yakında açılan rakip bir AVM.</span><span lang="en">A water leak, a broken escalator, a celebrity visit or a rival mall opening nearby.</span></dd></div>
+      </dl>
+    </div>
+    <div class="ask-c" id="ask" aria-live="polite">
+      <p class="who"></p>
+      <p class="what"></p>
+      <div class="yn"><button type="button" class="yes"><span lang="tr">Kabul et</span><span lang="en">Accept</span></button><button type="button" class="no"><span lang="tr">Reddet</span><span lang="en">Refuse</span></button><button type="button" class="next" hidden><span lang="tr">Sıradaki talep</span><span lang="en">Next request</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="plot beta" id="beta">
+  <i class="edge" data-seed="61"></i>
+  <div class="wrap in">
+    <div class="call">
+      <h2><span lang="tr">Beta kaydı çok yakında başlıyor</span><span lang="en">Beta <span class="nb">sign-up</span> opens very soon</span></h2>
+      <p><span lang="tr">Kapılar henüz açılmadı, içeride son hazırlıklar sürüyor. Kayıt başladığında bağlantısı bu sayfada olacak.</span><span lang="en">The doors aren't open yet; the last touches are going on inside. When <span class="nb">sign-up</span> starts, the link will be on this page.</span></p>
+      <ul>
+        <li><b>iPhone, iPad</b> <span lang="tr">iOS 15 ve üstü</span><span lang="en">iOS 15 or later</span></li>
+        <li><b>Mac</b> <span lang="tr">macOS 13 ve üstü</span><span lang="en">macOS 13 or later</span></li>
+        <li><b>Android</b> <span lang="tr">Android 12 ve üstü</span><span lang="en">Android 12 or later</span></li>
+      </ul>
+      <p class="fair"><span lang="tr">Oyun ücretsiz, Türkçe ve İngilizce. Araya giren reklam yok; ödüllü reklamı ancak kendin istersen izlersin.</span><span lang="en">The game is free, in Turkish and English. No ads interrupt you; you only watch a rewarded ad if you choose to.</span></p>
+    </div>
+    <canvas id="queue" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+</main>
+<script src="../../assets/site.js?v=9"></script>
+<script src="../../assets/iso.js?v=9"></script>
+<script src="../../assets/mall.js?v=9"></script>
+<script src="page.js?v=9"></script>
+</body>
+</html>

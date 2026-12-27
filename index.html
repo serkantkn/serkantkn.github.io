@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serkan Tiken — Oyunlar ve uygulamalar</title>
-<meta name="description" content="Serkan Tiken'in oyunları ve uygulamaları: PocketFarm, Synapse, Zeta ve Runehold. Reklamsız, el yapımı, her cihazda.">
+<meta name="description" content="Serkan Tiken'in oyunları ve uygulamaları: PocketFarm, PocketMall, Synapse, Zeta ve Runehold. El yapımı, her cihazda.">
 <meta name="theme-color" content="#A9C867">
 <meta property="og:title" content="Serkan Tiken — Oyunlar ve uygulamalar">
-<meta property="og:description" content="PocketFarm, Synapse, Zeta ve Runehold tek bir yerde.">
+<meta property="og:description" content="PocketFarm, PocketMall, Synapse, Zeta ve Runehold tek bir yerde.">
 <meta property="og:image" content="https://serkantkn.github.io/assets/img/tarla.jpg">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
-<link rel="stylesheet" href="assets/home.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/home.css?v=9">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/">
 <meta property="og:url" content="https://serkantkn.github.io/">
@@ -51,6 +51,20 @@
     <div class="win"><img lang="tr" src="projeler/pocketfarm/img/tr/mac-farm.webp" alt="PocketFarm'ın Mac penceresi: ekili tarlalar, göl ve köprü" width="1440" height="900" loading="lazy"><img lang="en" src="projeler/pocketfarm/img/en/mac-farm.webp" alt="PocketFarm on the Mac: planted fields, the lake and a bridge" width="1440" height="900" loading="lazy"></div>
   </div>
   <canvas class="yard" id="yard" aria-hidden="true"></canvas>
+</section>
+
+<section class="plot pj p-mall">
+  <i class="edge" data-seed="27"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/pocketmall/index.html">PocketMall</a></h2>
+      <p class="lede"><span lang="tr">Boş bir arsaya kendi AVM'ni kur</span><span lang="en">Build your own mall on an empty lot</span></p>
+      <p><span lang="tr">Dükkânları yap, kiracılarını seç, kat çık, altına otopark kaz. Rafları kiracılar dizer; sen AVM'yi dolu, temiz ve keyifli tutarsın. Bir dükkâna dokun, kiracısı değişsin.</span><span lang="en">Put up the shops, pick your tenants, add floors, dig a car park underneath. Tenants stock the shelves; you keep the mall full, clean and pleasant. Tap a shop to swap its tenant.</span></p>
+      <p class="on"><span lang="tr">iPhone, iPad, Mac ve Android için, Godot 4 ile. Beta kaydı çok yakında başlıyor.</span><span lang="en">For iPhone, iPad, Mac and Android, made in Godot 4. Beta sign-up opens very soon.</span></p>
+      <div class="acts"><a class="btn" href="projeler/pocketmall/index.html"><span lang="tr">PocketMall'a git</span><span lang="en">Go to PocketMall</span></a></div>
+    </div>
+  </div>
+  <canvas id="arcade" aria-hidden="true"></canvas>
 </section>
 
 <section class="plot pj p-syn">
@@ -122,8 +136,8 @@
       <div class="txt">
         <h2><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></h2>
         <p><span lang="tr">Oyunlardaki her bina, hayvan ve simge Blender'da modellenip aynı ışıkla render edildi. Bu sayfadaki tarla, ahır, hatta dizüstü de öyle.</span><span lang="en">Every building, animal and icon in the games is modelled in Blender and rendered under the same light. So are the field, the barn and even the laptop on this page.</span></p>
-        <p><span lang="tr">Reklam, analiz ve izleyici koymuyorum. Hesap isteğe bağlı; verin cihazında kalır, istediğin an silebilirsin.</span><span lang="en">I don't put in ads, analytics or trackers. Accounts are optional; your data stays on your device and you can delete it any time.</span></p>
-        <p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod yazıyorum; telefon, tablet, Mac ve televizyonda aynı deneyim oluyor. Mac ve iPhone tarafında SwiftUI, Windows'ta WinUI, Runehold'da Godot var.</span><span lang="en">I write one codebase with Kotlin Multiplatform and Compose, so the experience is the same on phone, tablet, Mac and TV. SwiftUI joins in on Mac and iPhone, WinUI on Windows, and Godot runs Runehold.</span></p>
+        <p><span lang="tr">PocketFarm, Synapse, Zeta ve Runehold'da reklam, analiz ve izleyici yok. PocketMall'da reklamı yalnızca ödülü için kendin açarsan görürsün. Hesap isteğe bağlı; verin cihazında kalır, istediğin an silebilirsin.</span><span lang="en">PocketFarm, Synapse, Zeta and Runehold have no ads, analytics or trackers. In PocketMall you only see an ad if you open one yourself for its reward. Accounts are optional; your data stays on your device and you can delete it any time.</span></p>
+        <p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod yazıyorum; telefon, tablet, Mac ve televizyonda aynı deneyim oluyor. Mac ve iPhone tarafında SwiftUI, Windows'ta WinUI, Runehold ile PocketMall'da Godot var.</span><span lang="en">I write one codebase with Kotlin Multiplatform and Compose, so the experience is the same on phone, tablet, Mac and TV. SwiftUI joins in on Mac and iPhone, WinUI on Windows, and Godot runs Runehold and PocketMall.</span></p>
       </div>
     </div>
     <div class="ask">
@@ -135,8 +149,9 @@
 </section>
 
 </main>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/site.js?v=9"></script>
 <script src="assets/iso.js?v=8"></script>
-<script src="assets/home.js?v=8"></script>
+<script src="assets/mall.js?v=9"></script>
+<script src="assets/home.js?v=9"></script>
 </body>
 </html>

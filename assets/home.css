@@ -1,4 +1,4 @@
-/* the home page: a planted name, four plots, a workshop */
+/* the home page: a planted name, five plots, a workshop */
 .hero { position: relative; margin-top: -78px; padding-top: 78px; height: calc(47vw + 350px); min-height: 780px; max-height: 1240px; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
 .hero .say { position: absolute; left: max(var(--pad), calc((100vw - 1400px) / 2 + var(--pad))); bottom: 150px; width: min(430px, 31vw); }
@@ -21,8 +21,15 @@
 .p-farm .win img { width: 100%; border-radius: 12px; }
 .p-farm .yard { position: absolute; z-index: 2; left: 0; right: 0; bottom: 60px; width: 100%; height: 460px; pointer-events: none; }
 
+/* PocketMall: shop-window turquoise, two shops whose tenants you can swap */
+.p-mall { --g: #6CCDBD; --ink: #10233A; --cut-l: #C79A2A; --cut-r: #96701B; --btn: #232C5C; min-height: clamp(860px, 56vw, 1080px); padding-bottom: 150px; }
+.p-mall canvas { position: absolute; inset: var(--eh) 0 0; width: 100%; height: calc(100% - var(--eh)); }
+.p-mall .in { padding-top: 60px; pointer-events: none; }
+.p-mall .in > * { pointer-events: auto; }
+.p-mall .txt { width: 35%; }
+
 /* Synapse: the lake, a desk's worth of devices */
-.p-syn { --g: var(--gol); --ink: #fff; --cut-l: #C79A2A; --cut-r: #96701B; --btn: var(--basak); --btn-ink: #17291F; min-height: 940px; padding-bottom: 150px; }
+.p-syn { --g: var(--gol); --ink: #fff; --cut-l: #3F9C8E; --cut-r: #2F7D72; --btn: var(--basak); --btn-ink: #17291F; min-height: 940px; padding-bottom: 150px; }
 .p-syn canvas { position: absolute; inset: var(--eh) 0 0; width: 100%; height: calc(100% - var(--eh)); }
 .p-syn .in { display: flex; justify-content: flex-end; padding-top: 60px; pointer-events: none; }
 .p-syn .in > * { pointer-events: auto; }
@@ -88,11 +95,12 @@
   .hero .say { position: static; width: auto; max-width: 600px; padding-inline: var(--pad); }
   .p-farm .in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .p-farm .win { width: 110vw; }
-  .p-syn, .p-zeta, .p-rune { min-height: 0; padding-bottom: 130px; }
+  .p-mall, .p-syn, .p-zeta, .p-rune { min-height: 0; padding-bottom: 130px; }
   .p-syn .in { justify-content: flex-start; }
-  .p-syn .txt, .p-zeta .txt, .p-rune .txt { width: auto; max-width: 600px; }
-  .p-syn canvas, .p-rune canvas { position: relative; inset: auto; height: 84vw; }
+  .p-mall .txt, .p-syn .txt, .p-zeta .txt, .p-rune .txt { width: auto; max-width: 600px; }
+  .p-mall canvas, .p-syn canvas, .p-rune canvas { position: relative; inset: auto; height: 84vw; }
   .p-syn canvas { height: 60vw; margin-top: 30px; }
+  .p-mall canvas { height: 72vw; margin-top: 20px; }
   .floor { position: relative; left: 50%; top: 0; margin-left: calc(var(--u) * -4); --u: 13vw; margin-block: 6vw 2vw; }
   .shop .in, .ask { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ask { gap: 20px; }

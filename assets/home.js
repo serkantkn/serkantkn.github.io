@@ -177,6 +177,26 @@
     });
   });
 
+  /* ---------- two shops of PocketMall ---------- */
+  ST.once($("arcade"), function () {
+    MALL.scene($("arcade"), "projeler/pocketmall/img/scene/", {
+      units: 2, depth: 7, crowd: 6, each: 5, start: ["florist", "bookstore"], gate: [3.5, 4.5],
+      under: function (p) {
+        p.diamond(2.9, 7.75, 5.1, 1.7, "#4B4E56"); // a small car park at the door
+        for (var x = 0; x < 6; x++) p.diamond(3.02 + x * .96, 7.95, .06, 1.3, "#F4F0E6");
+      },
+      deco: [["mall_bench_2", 2, 6], ["planter_box_0", 1, 6], ["planter_box_0", 3, 6], ["indoor_tree_0", 7.4, 6.3], ["plant_tall_0", 5.2, 6.7], ["trash_bin_0", 5.8, 5.9], ["street_lamp_2", 1.2, 7.4], ["hedge_2", 2, 7.5], ["car_taxi_0", 3.53, 8.65], ["car_red_2", 4.5, 8.65], ["car_blue_0", 6.42, 8.65], ["car_van_2", 7.38, 8.65]],
+      layout: function (w, h) {
+        if (w > 1080) { var t = Math.min(w / 12.7, 150); return { mode: "wide", t: t, ox: w * .5 + t * 2.05 + Math.min(0, w - 1400) * .02, oy: Math.max(h * .17, t * .95) }; }
+        var u = w / 8.1; return { mode: "small", t: u, ox: 3.75 * u, oy: u * .8 };
+      }
+    }).then(function (m) {
+      var cv = $("arcade"), T = ["florist", "bookstore", "arcade", "fashion", "cafe", "toys", "grocery", "electronics"], n = 1;
+      cv.addEventListener("click", function (e) { var i = m.hit(e); if (i >= 0) { do n++; while (m.units.some(function (u) { return u.type === T[n % T.length]; })); m.fill(i, T[n % T.length]); } });
+      cv.addEventListener("pointermove", function (e) { cv.style.cursor = m.hit(e) >= 0 ? "pointer" : ""; });
+    });
+  }, .01);
+
   /* ---------- the desk: parcels hop along tiles between the phone and the Mac ---------- */
   ISO.load(S + "desk.json" + V).then(function (D) {
     var KINDS = ["p_clip", "p_photo", "p_bubble", "p_page"], run = [], n = 0, wait = .6, lit = {};
