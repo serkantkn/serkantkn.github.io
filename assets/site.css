@@ -5,6 +5,7 @@
    çayır  #A9C867  meadow   home, PocketFarm
    başak  #F4C93F  wheat    accents, the PocketFarm plot
    turkuaz #6CCDBD shop    PocketMall
+   yavruağzı #F7A98B peach  Yuva
    göl    #1C6A9A  lake     Synapse
    kar    #EDF2EE  snow     sheets, the Zeta plot
    bazalt #35302A  basalt   Runehold
@@ -60,7 +61,9 @@ a:hover { text-decoration-thickness: .16em; }
   .top { flex-wrap: wrap; padding-top: 16px; font-size: 16px; }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
 }
-@media (max-width: 420px) { .top nav { gap: 4px; font-size: clamp(13.5px, 3.95vw, 16px); } }
+@media (min-width: 761px) and (max-width: 860px) { .top { column-gap: 18px; font-size: 16px; } .top nav { gap: 16px; } .top .lang { margin-left: 4px; } }
+@media (max-width: 480px) { .top nav { gap: 4px; font-size: clamp(12.5px, 3.5vw, 16px); } }
+@media (max-width: 345px) { .top nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; font-size: 14px; } }
 
 /* ---------- buttons: a block you can press ---------- */
 .btn { --h: 5px; display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; padding: 13px 22px 14px; border-radius: 5px;
@@ -86,12 +89,13 @@ a:hover { text-decoration-thickness: .16em; }
 /* ---------- footer ---------- */
 .foot { background: var(--foot-g, var(--cam)); color: #E9F0E4; padding: 76px 0 40px; font-size: 17px; }
 .foot a { color: inherit; display: inline-block; padding: 7px 0; min-height: 40px; }
-.foot-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 32px; }
+.foot-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 32px; }
 .foot-list .nm { font: 800 28px/1.1 var(--display); text-decoration: none; padding: 5px 0; }
 .foot-list .nm:hover { text-decoration: underline; }
 .foot-list p { margin: 0; color: rgba(233, 240, 228, .8); }
 .foot-end { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 64px; }
-@media (max-width: 900px) { .foot-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1180px) { .foot-list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .foot-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 440px) { .foot-list { grid-template-columns: 1fr; gap: 26px; } }
 
 /* ---------- pictures opened large ---------- */

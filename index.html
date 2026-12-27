@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serkan Tiken — Oyunlar ve uygulamalar</title>
-<meta name="description" content="Serkan Tiken'in oyunları ve uygulamaları: PocketFarm, PocketMall, Synapse, Zeta ve Runehold. El yapımı, her cihazda.">
+<meta name="description" content="Serkan Tiken'in oyunları ve uygulamaları: PocketFarm, PocketMall, Yuva, Synapse, Zeta ve Runehold. El yapımı, her cihazda.">
 <meta name="theme-color" content="#A9C867">
 <meta property="og:title" content="Serkan Tiken — Oyunlar ve uygulamalar">
-<meta property="og:description" content="PocketFarm, PocketMall, Synapse, Zeta ve Runehold tek bir yerde.">
+<meta property="og:description" content="PocketFarm, PocketMall, Yuva, Synapse, Zeta ve Runehold tek bir yerde.">
 <meta property="og:image" content="https://serkantkn.github.io/assets/img/tarla.jpg">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
-<link rel="stylesheet" href="assets/home.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/home.css?v=10">
 <!-- seo -->
 <link rel="canonical" href="https://serkantkn.github.io/">
 <meta property="og:url" content="https://serkantkn.github.io/">
@@ -65,6 +65,20 @@
     </div>
   </div>
   <canvas id="arcade" aria-hidden="true"></canvas>
+</section>
+
+<section class="plot pj p-yuva">
+  <i class="edge" data-seed="22"></i>
+  <div class="wrap in">
+    <div class="txt">
+      <h2><a href="projeler/yuva/index.html">Yuva</a></h2>
+      <p class="lede"><span lang="tr">Bir ev, bir aile, küçük bir kasaba</span><span lang="en">A house, a family, a small town</span></p>
+      <p><span lang="tr">Aileni kur, evini duvarından çatısına kadar yap. Yemek pişirir, işe gider, komşularla tanışırlar; sen bazen yön verir, bazen yalnızca izlersin. Eve dokun, saat ilerlesin.</span><span lang="en">Create a family and build their house from the walls to the roof. They cook, go to work and meet the neighbours; you step in when you like, or just watch. Tap the house to move the clock on.</span></p>
+      <p class="on"><span lang="tr">Windows ve Android için, Godot 4 ile. Deneysel bir oyun: ilgi yetersiz kalırsa iptal edilebilir. Beta kaydı çok yakında başlıyor.</span><span lang="en">For Windows and Android, made in Godot 4. An experimental game that may be cancelled if there isn’t enough interest. Beta sign-up opens very soon.</span></p>
+      <div class="acts"><a class="btn" href="projeler/yuva/index.html"><span lang="tr">Yuva'ya git</span><span lang="en">Go to Yuva</span></a></div>
+    </div>
+  </div>
+  <button type="button" class="house" id="house"><span class="sr"><span lang="tr">Saati ilerlet</span><span lang="en">Move the clock on</span></span><img class="on" src="projeler/yuva/img/day-0-s.webp" alt="" width="1300" height="884" loading="lazy"><img data-src="projeler/yuva/img/day-1-s.webp" alt="" width="1300" height="884"><img data-src="projeler/yuva/img/day-2-s.webp" alt="" width="1300" height="884"><img data-src="projeler/yuva/img/day-3-s.webp" alt="" width="1300" height="884"><span class="at" aria-live="polite">07.48</span></button>
 </section>
 
 <section class="plot pj p-syn">
@@ -135,9 +149,9 @@
       </div>
       <div class="txt">
         <h2><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></h2>
-        <p><span lang="tr">Oyunlardaki her bina, hayvan ve simge Blender'da modellenip aynı ışıkla render edildi. Bu sayfadaki tarla, ahır, hatta dizüstü de öyle.</span><span lang="en">Every building, animal and icon in the games is modelled in Blender and rendered under the same light. So are the field, the barn and even the laptop on this page.</span></p>
+        <p><span lang="tr">PocketFarm, PocketMall ve Runehold'daki her bina, hayvan ve simge Blender'da modellenip aynı ışıkla render edildi. Bu sayfadaki tarla, ahır, hatta dizüstü de öyle. Yuva ise gerçek zamanlı üç boyutlu; buradaki ev oyunun içinden.</span><span lang="en">Every building, animal and icon in PocketFarm, PocketMall and Runehold is modelled in Blender and rendered under the same light. So are the field, the barn and even the laptop on this page. Yuva runs in real-time 3D; the house above is straight from the game.</span></p>
         <p><span lang="tr">PocketFarm, Synapse, Zeta ve Runehold'da reklam, analiz ve izleyici yok. PocketMall'da reklamı yalnızca ödülü için kendin açarsan görürsün. Hesap isteğe bağlı; verin cihazında kalır, istediğin an silebilirsin.</span><span lang="en">PocketFarm, Synapse, Zeta and Runehold have no ads, analytics or trackers. In PocketMall you only see an ad if you open one yourself for its reward. Accounts are optional; your data stays on your device and you can delete it any time.</span></p>
-        <p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod yazıyorum; telefon, tablet, Mac ve televizyonda aynı deneyim oluyor. Mac ve iPhone tarafında SwiftUI, Windows'ta WinUI, Runehold ile PocketMall'da Godot var.</span><span lang="en">I write one codebase with Kotlin Multiplatform and Compose, so the experience is the same on phone, tablet, Mac and TV. SwiftUI joins in on Mac and iPhone, WinUI on Windows, and Godot runs Runehold and PocketMall.</span></p>
+        <p><span lang="tr">Kotlin Multiplatform ve Compose ile tek kod yazıyorum; telefon, tablet, Mac ve televizyonda aynı deneyim oluyor. Mac ve iPhone tarafında SwiftUI, Windows'ta WinUI var; Runehold, PocketMall ve Yuva ise Godot ile çalışıyor.</span><span lang="en">I write one codebase with Kotlin Multiplatform and Compose, so the experience is the same on phone, tablet, Mac and TV. SwiftUI joins in on Mac and iPhone, WinUI on Windows, and Godot runs Runehold, PocketMall and Yuva.</span></p>
       </div>
     </div>
     <div class="ask">
@@ -149,9 +163,9 @@
 </section>
 
 </main>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 <script src="assets/iso.js?v=8"></script>
 <script src="assets/mall.js?v=9"></script>
-<script src="assets/home.js?v=9"></script>
+<script src="assets/home.js?v=10"></script>
 </body>
 </html>

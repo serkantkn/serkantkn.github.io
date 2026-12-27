@@ -332,4 +332,20 @@
       on = true; draw(); go();
     });
   }, .01);
+
+  /* ---------- Yuva: a tap moves the house on to the next part of the day ---------- */
+  (function () {
+    var box = $("house"), pics = box.querySelectorAll("img"), at = box.querySelector(".at"), h = 0;
+    var TIME = [["07", "48"], ["16", "00"], ["19", "21"], ["23", "00"]];
+    function load(i) { var p = pics[i]; if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } return p; }
+    function say() { at.textContent = TIME[h].join(document.documentElement.getAttribute("data-lang") === "en" ? ":" : "."); }
+    box.addEventListener("click", function () {
+      h = (h + 1) % 4; say();
+      var p = load(h), want = h, show = function () { if (want === h) pics.forEach(function (q, i) { q.classList.toggle("on", i === h); }); };
+      if (p.decode) p.decode().then(show, show); else show();
+      load((h + 1) % 4);
+    });
+    document.addEventListener("langchange", say); say();
+    ST.once(box, function () { load(1); });
+  })();
 })();

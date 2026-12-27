@@ -29,6 +29,7 @@
   var PROJECTS = [
     { id: "pocketfarm", name: "PocketFarm", tr: "Çiftlik oyunu", en: "Farming game", privacy: true },
     { id: "pocketmall", name: "PocketMall", tr: "AVM kurma oyunu", en: "Mall building game", privacy: true },
+    { id: "yuva", name: "Yuva", tr: "Yaşam oyunu, deneysel", en: "Life game, experimental" },
     { id: "synapse", name: "Synapse", tr: "Telefonla bilgisayar arasında köprü", en: "A bridge between phone and computer", privacy: true },
     { id: "zeta", name: "Zeta", tr: "Canlı karolu arayüz paketi", en: "Interface suite with live tiles", privacy: true },
     { id: "runehold", name: "Runehold", tr: "Aksiyon RPG", en: "Action RPG", privacy: true }
