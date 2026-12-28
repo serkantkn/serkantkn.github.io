@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeta · Kapalı beta — Serkan Tiken</title>
-<meta name="description" content="Zeta'nın Google Play kapalı betasına katıl: telefon ve tablet için canlı karolu arayüz paketi. Play'den kur, güncellemeler kendiliğinden gelsin.">
+<meta name="description" content="Zeta'nın Google Play kapalı betasına katıl: telefon, tablet ve televizyon için canlı karolu arayüz paketi. Play'den kur, güncellemeler kendiliğinden gelsin.">
 <meta name="theme-color" content="#004FEC">
 <meta property="og:title" content="Zeta — Google Play kapalı betası">
 <meta property="og:image" content="https://serkantkn.github.io/projeler/zeta/img/tablet-baslangic.jpg">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&family=Truculenta:opsz,wght@12..72,700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=10">
+<link rel="stylesheet" href="../../assets/site.css?v=11">
 <link rel="stylesheet" href="../../assets/doc.css?v=9">
 <link rel="preload" href="../../assets/doc.js?v=8" as="script">
 <!-- seo -->
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Zeta&#x27;nın Google Play kapalı betasına katıl: telefon ve tablet için canlı karolu arayüz paketi. Play&#x27;den kur, güncellemeler kendiliğinden gelsin.">
+<meta property="og:description" content="Zeta&#x27;nın Google Play kapalı betasına katıl: telefon, tablet ve televizyon için canlı karolu arayüz paketi. Play&#x27;den kur, güncellemeler kendiliğinden gelsin.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Serkan Tiken">
 <!-- /seo -->
@@ -46,7 +46,7 @@
 kurarsın, yeni sürümler kendiliğinden gelir ve Play'deki ilk sürümü birlikte biçimlendiririz.</p>
 
 <dl class="facts">
-  <div><dt>Android 9+</dt><dd>telefon ve tablet; televizyon bir sonraki betayla geliyor</dd></div>
+  <div><dt>Android 9+</dt><dd><span data-tv="review">telefon ve tablet; televizyon Google'ın incelemesinde</span><span data-tv="open">telefon, tablet, Android TV ve Google TV</span></dd></div>
   <div><dt>Pro açık</dt><dd>beta boyunca bütün Pro özellikleri ücretsiz</dd></div>
   <div><dt>14 gün</dt><dd>Google'ın kuralı: en az 12 kişi, 14 gün boyunca kurulu tutmalı</dd></div>
 </dl>
@@ -95,7 +95,7 @@ Sonra yukarıdaki 2. ve 3. adımlar.</p>
     <legend>Hangi cihazlarda deneyeceksin?</legend>
     <label class="check"><input type="checkbox" name="devices" value="Telefon"> Telefon</label>
     <label class="check"><input type="checkbox" name="devices" value="Tablet"> Tablet</label>
-    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small>bir sonraki betayla</small></span></label>
+    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small data-tv="review">Google inceliyor</small></span></label>
   </fieldset>
   <label class="check"><input type="checkbox" name="consent" required> Adresimin yalnızca beta için kullanılmasını ve beta bitince silinmesini kabul ediyorum (aşağıya bak).</label>
   <button class="btn" type="submit">Başvur</button>
@@ -111,8 +111,13 @@ Sonra yukarıdaki 2. ve 3. adımlar.</p>
 <ul>
   <li><strong>GitHub'dan kurduysan:</strong> Play sürümü aynı imzayı taşır; Zeta'yı kaldırmadan Play'den kurabilirsin,
   ayarların ve düzenin kalır. Bundan sonra güncellemeler Play'den gelir.</li>
-  <li><strong>Televizyon:</strong> Zeta'nın televizyon sürümü Google Play'e bir sonraki betayla geliyor. O zamana kadar
-  Android TV ve Google TV için son sürüm <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">GitHub'daki beta 9.1</a>.</li>
+  <li data-tv="review"><strong>Televizyon:</strong> Zeta'nın Android TV ve Google TV sürümü beta 12 ile Google Play'e gönderildi; Google'ın
+  televizyon incelemesi sürüyor. 1. ve 2. adımı şimdiden yapabilirsin, inceleme bitince televizyonuna da kurulur. O zamana kadar
+  televizyon için son sürüm <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">GitHub'daki beta 9.1</a>.</li>
+  <li data-tv="open"><strong>Televizyon:</strong> 1. ve 2. adımı telefonda ya da bilgisayarda, <strong>televizyonunda açık olan Google
+  hesabıyla</strong> yap. Sonra aynı hesapla Zeta'nın Play sayfasını aç, "Yükle"nin yanındaki cihaz listesinden televizyonunu seç; ya da
+  televizyonda Play Store'u açıp Zeta'yı ara. GitHub'dan beta 9.1 kuruluysa kaldırma, üstüne kurulur. Televizyonda Zeta sıradan bir
+  uygulama gibi açılır.</li>
   <li><strong>Geri bildirim:</strong> Hata ve öneriler için <a href="https://github.com/serkantkn/Zeta/issues">GitHub'da bir issue aç</a>
   ya da Play Store'daki uygulama sayfasından özel geri bildirim gönder.</li>
   <li><strong>Betadan çıkmak:</strong> Katılım sayfasındaki "Programdan ayrıl"a bas; gruptan da ayrılabilirsin. Kurulu Zeta çalışmaya devam eder.</li>
@@ -142,7 +147,7 @@ istersen <a href="mailto:serkantkn5@gmail.com">serkantkn5<wbr>@gmail.com</a>'a y
 Play, new versions arrive by themselves, and we shape Play's first release together.</p>
 
 <dl class="facts">
-  <div><dt>Android 9+</dt><dd>phone and tablet; TV comes with the next beta</dd></div>
+  <div><dt>Android 9+</dt><dd><span data-tv="review">phone and tablet; TV is under Google's review</span><span data-tv="open">phone, tablet, Android TV and Google TV</span></dd></div>
   <div><dt>Pro unlocked</dt><dd>every Pro feature is free during the beta</dd></div>
   <div><dt>14 days</dt><dd>Google's rule: at least 12 people keep it installed for 14 days</dd></div>
 </dl>
@@ -190,7 +195,7 @@ the testers' list by hand and send you the opt-in link (usually within a day or 
     <legend>Which devices will you try it on?</legend>
     <label class="check"><input type="checkbox" name="devices" value="Telefon"> Phone</label>
     <label class="check"><input type="checkbox" name="devices" value="Tablet"> Tablet</label>
-    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small>with the next beta</small></span></label>
+    <label class="check"><input type="checkbox" name="devices" value="Android TV / Google TV"> <span>Android TV / Google TV <small data-tv="review">under Google's review</small></span></label>
   </fieldset>
   <label class="check"><input type="checkbox" name="consent" required> I agree that my address is used only for the beta and deleted when it ends (see below).</label>
   <button class="btn" type="submit">Apply</button>
@@ -206,8 +211,12 @@ the testers' list by hand and send you the opt-in link (usually within a day or 
 <ul>
   <li><strong>If you installed it from GitHub:</strong> the Play version carries the same signature; install it from Play
   without uninstalling Zeta, and your settings and layout stay. From then on updates come from Play.</li>
-  <li><strong>TV:</strong> Zeta for television comes to Google Play with the next beta. Until then the latest version for
-  Android TV and Google TV is <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">beta 9.1 on GitHub</a>.</li>
+  <li data-tv="review"><strong>TV:</strong> Zeta for Android TV and Google TV went to Google Play with beta 12, and Google's TV review is under
+  way. You can do steps 1 and 2 now; once the review is done it installs on your TV too. Until then the latest version for a TV is
+  <a href="https://github.com/serkantkn/Zeta/releases/tag/v0.14.1_beta-9.1">beta 9.1 on GitHub</a>.</li>
+  <li data-tv="open"><strong>TV:</strong> do steps 1 and 2 on a phone or computer, <strong>with the Google account your TV is signed in
+  to</strong>. Then open Zeta's Play page with that account and pick your TV from the device list beside "Install", or open the Play Store
+  on the TV and search for Zeta. If you have beta 9.1 from GitHub, keep it: this installs over it. On a TV Zeta opens like any other app.</li>
   <li><strong>Feedback:</strong> for bugs and ideas, <a href="https://github.com/serkantkn/Zeta/issues">open an issue on GitHub</a>
   or send private feedback from the app's page on the Play Store.</li>
   <li><strong>Leaving the beta:</strong> press "Leave the program" on the opt-in page; you can leave the group too. The Zeta you have keeps working.</li>
@@ -308,7 +317,7 @@ var BETA = {
   });
 })();
 </script>
-<script src="../../assets/site.js?v=11"></script>
+<script src="../../assets/site.js?v=12"></script>
 <script src="../../assets/doc.js?v=8"></script>
 </body>
 </html>

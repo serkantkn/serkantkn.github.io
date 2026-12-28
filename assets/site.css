@@ -26,6 +26,7 @@
 html { background: var(--g); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--g); font: 400 18px/1.55 var(--text); overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 html[data-lang="tr"] [lang="en"]:not(html), html[data-lang="en"] [lang="tr"]:not(html) { display: none !important; }
+html:not([data-zeta-tv="open"]) [data-tv="open"], html[data-zeta-tv="open"] [data-tv="review"] { display: none !important; }
 main { overflow-x: clip; }
 img, video, canvas, svg { max-width: 100%; display: block; }
 img { height: auto; }

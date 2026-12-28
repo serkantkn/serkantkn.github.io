@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   var root = document.documentElement;
+  // Zeta on televisions in the Play beta: false while Google reviews it, true once it is approved. THE ONE LINE TO CHANGE.
+  var ZETA_TV_OPEN = false;
+  root.setAttribute("data-zeta-tv", ZETA_TV_OPEN ? "open" : "review");
   var R = root.getAttribute("data-root") || "";
   var page = root.getAttribute("data-page") || "home";
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
