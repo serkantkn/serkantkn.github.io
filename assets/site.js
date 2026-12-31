@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  // Zeta on televisions in the Play beta: false while Google reviews it, true once it is approved. THE ONE LINE TO CHANGE.
-  var ZETA_TV_OPEN = false;
+  // Zeta on televisions in the Play beta: false while Google reviews it, true once it is approved (it was, on 28 December 2026).
+  var ZETA_TV_OPEN = true;
   root.setAttribute("data-zeta-tv", ZETA_TV_OPEN ? "open" : "review");
   var R = root.getAttribute("data-root") || "";
   var page = root.getAttribute("data-page") || "home";
